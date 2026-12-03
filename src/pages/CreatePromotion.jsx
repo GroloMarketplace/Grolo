@@ -169,7 +169,7 @@ export default function CreatePromotion() {
           <div className="rounded-lg border border-[#DCEBE0] bg-[#F5FFF6] p-4">
             <p className="text-[14px] font-semibold">Continue your unfinished draft?</p>
             <div className="mt-3 flex gap-2">
-              <button type="button" onClick={() => setDraftChoice("resume")} className="flex-1 rounded-lg bg-[#498467] py-2 text-[13px] font-medium text-white">Resume Draft</button>
+              <button type="button" onClick={() => setDraftChoice("resume")} className="flex-1 rounded-lg bg-brand py-2 text-[13px] font-medium text-white">Resume Draft</button>
               <button type="button" onClick={() => { clearLocalDraft(draftKey); setDraftChoice("discard"); }} className="flex-1 rounded-lg border border-[#E6E6E6] py-2 text-[13px] font-medium">Discard Draft</button>
             </div>
           </div>
@@ -179,7 +179,7 @@ export default function CreatePromotion() {
           <input
             value={formData.title}
             onChange={(event) => updateField("title", event.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467]"
+            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
             placeholder="e.g. Weekend harvest special"
             required
           />
@@ -190,7 +190,7 @@ export default function CreatePromotion() {
           <select
             value={formData.type}
             onChange={(event) => updateField("type", event.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467]"
+            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
           >
             {PROMOTION_TYPES.map((type) => (
               <option key={type.value} value={type.value}>{type.label}</option>
@@ -213,7 +213,7 @@ export default function CreatePromotion() {
                 step="0.01"
                 value={formData.value}
                 onChange={(event) => updateField("value", event.target.value)}
-                className="w-full px-4 pl-8 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467]"
+                className="w-full px-4 pl-8 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
                 required
               />
             </div>
@@ -233,12 +233,12 @@ export default function CreatePromotion() {
               {sellerProducts.map((product) => {
                 const selected = formData.productIds.includes(product.id);
                 return (
-                  <label key={product.id} className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 ${selected ? "border-[#498467] bg-[#F5FFF6]" : "border-[#E6E6E6]"}`}>
+                  <label key={product.id} className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 ${selected ? "border-brand bg-[#F5FFF6]" : "border-[#E6E6E6]"}`}>
                     <input
                       type="checkbox"
                       checked={selected}
                       onChange={() => toggleProduct(product.id)}
-                      className="h-4 w-4 accent-[#498467]"
+                      className="h-4 w-4 accent-brand"
                     />
                     <span className="text-[14px]">{product.name}</span>
                   </label>
@@ -262,7 +262,7 @@ export default function CreatePromotion() {
               type="date"
               value={formData.startsAt}
               onChange={(event) => updateField("startsAt", event.target.value)}
-              className="w-full px-3 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467]"
+              className="w-full px-3 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
               required
             />
           </div>
@@ -273,7 +273,7 @@ export default function CreatePromotion() {
               type="date"
               value={formData.endsAt}
               onChange={(event) => updateField("endsAt", event.target.value)}
-              className="w-full px-3 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467]"
+              className="w-full px-3 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
             />
           </div>
         </div>
@@ -283,7 +283,7 @@ export default function CreatePromotion() {
         <button
           type="submit"
           disabled={formData.productIds.length === 0}
-          className="w-full bg-[#498467] text-white py-3 rounded-lg font-medium text-[16px] disabled:opacity-50"
+          className="w-full bg-brand text-white py-3 rounded-lg font-medium text-[16px] disabled:opacity-50"
         >
           {isEditing ? "Save Promotion" : "Publish Promotion"}
         </button>

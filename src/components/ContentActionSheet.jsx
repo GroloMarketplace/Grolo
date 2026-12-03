@@ -111,7 +111,7 @@ function Action({ label, onClick, danger, icon }) {
 }
 
 function InfoView({ title, onBack, children }) {
-  return <div><button type="button" onClick={onBack} className="mb-4 text-[14px] font-medium text-[#498467]">Back</button><h2 className="text-[18px] font-semibold">{title}</h2><div className="mt-3">{children}</div></div>;
+  return <div><button type="button" onClick={onBack} className="mb-4 text-[14px] font-medium text-brand">Back</button><h2 className="text-[18px] font-semibold">{title}</h2><div className="mt-3">{children}</div></div>;
 }
 
 function FlagIcon() {

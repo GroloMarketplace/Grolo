@@ -93,7 +93,7 @@ export default function CommunityImpact() {
     <MobileScreenLayout>
       <Header title="Community Impact" onBack={() => navigate(-1)} />
       <div ref={scrollRef} className="overflow-y-auto flex-1 no-scrollbar px-4 py-6">
-        <div className="rounded-lg bg-[#498467] p-5 text-white">
+        <div className="rounded-lg bg-brand p-5 text-white">
           <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
             <SproutIcon />
           </div>
@@ -109,7 +109,7 @@ export default function CommunityImpact() {
             {impactStats.map((stat) => (
               <div key={stat.label} className="rounded-lg border border-[#E6E6E6] bg-white p-3">
                 <ImpactIcon type={stat.icon} size={20} />
-                <div className="mt-2 text-[22px] font-semibold text-[#498467]">{stat.value}</div>
+                <div className="mt-2 text-[22px] font-semibold text-brand">{stat.value}</div>
                 <div className="text-[12px] leading-[130%] text-[#828282]">{stat.label}</div>
               </div>
             ))}
@@ -138,7 +138,7 @@ export default function CommunityImpact() {
               <div key={badge.name} className="rounded-lg border border-[#E6E6E6] p-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#CFF7D3] text-[#498467]">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#CFF7D3] text-brand">
                       <BadgeIcon />
                     </div>
                     <span className="text-[14px] font-semibold">{badge.name}</span>
@@ -147,7 +147,7 @@ export default function CommunityImpact() {
                 </div>
                 <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#E6E6E6]">
                   <div
-                    className="h-full rounded-full bg-[#498467]"
+                    className="h-full rounded-full bg-brand"
                     style={{ width: `${Math.min((badge.value / badge.goal) * 100, 100)}%` }}
                   />
                 </div>

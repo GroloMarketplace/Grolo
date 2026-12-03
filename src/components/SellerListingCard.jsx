@@ -65,11 +65,11 @@ export default function SellerListingCard({ product, onDelete, onRestore, onPerm
   };
 
   const statusColors = {
-    Active: "bg-[#498467] text-white",
+    Active: "bg-brand text-white",
     Sold: "bg-[#828282] text-white",
     Draft: "bg-[#E6E6E6] text-black",
     Archived: "bg-[#E6E6E6] text-[#4F4F4F]",
-    "Accepting New Clients": "bg-[#498467] text-white",
+    "Accepting New Clients": "bg-brand text-white",
     "Limited Availability": "bg-[#F5A623] text-white",
     "Waitlist Available": "bg-[#6B7280] text-white",
     "Temporarily Not Accepting New Clients": "bg-[#828282] text-white",
@@ -166,10 +166,10 @@ export default function SellerListingCard({ product, onDelete, onRestore, onPerm
 
         <div className="flex gap-2 mt-1">
           {archived ? <>
-            <button type="button" onClick={() => onRestore?.(product.id)} className="flex-1 text-[12px] font-medium text-[#498467] border border-[#498467] rounded py-1">Restore</button>
+            <button type="button" onClick={() => onRestore?.(product.id)} className="flex-1 text-[12px] font-medium text-brand border border-brand rounded py-1">Restore</button>
             <button type="button" onClick={() => handleDeleteClick(true)} className="flex-1 text-[12px] font-medium text-red-500 border border-red-500 rounded py-1">Delete Permanently</button>
           </> : <>
-            <button onClick={handleEdit} className="flex-1 text-[12px] font-medium text-[#498467] border border-[#498467] rounded py-1">Edit</button>
+            <button onClick={handleEdit} className="flex-1 text-[12px] font-medium text-brand border border-brand rounded py-1">Edit</button>
             <button onClick={() => handleDeleteClick()} className="flex-1 text-[12px] font-medium text-red-500 border border-red-500 rounded py-1">Delete</button>
           </>}
         </div>

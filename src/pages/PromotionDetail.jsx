@@ -47,7 +47,7 @@ export default function PromotionDetail() {
           <span className="text-[12px] text-[#6B756F]">{daysRemaining === null ? "No end date" : daysRemaining <= 0 ? "Ends today" : `${daysRemaining} days remaining`}</span>
         </div>
         <h1 className="mt-3 text-[26px] font-bold tracking-[-0.5px]">{promotion.title}</h1>
-        <p className="mt-1 text-[16px] font-semibold text-[#498467]">{promotionDisplayLabel(promotion)}</p>
+        <p className="mt-1 text-[16px] font-semibold text-brand">{promotionDisplayLabel(promotion)}</p>
         {seller?.name && <p className="mt-2 text-[14px] font-medium text-[#6B756F]">{seller.name}</p>}
         {promotion.endsAt && <p className="mt-1 text-[13px] text-[#828282]">Expires {new Date(`${promotion.endsAt}T00:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</p>}
 
@@ -60,9 +60,9 @@ export default function PromotionDetail() {
               <img src={promotedContentImage({ listing, promotion })} alt="" className="h-14 w-14 shrink-0 rounded-lg object-cover" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15px] font-semibold">{listing.name}</span>
-                <span className="mt-0.5 block text-[13px] text-[#498467]">View discounted listing</span>
+                <span className="mt-0.5 block text-[13px] text-brand">View discounted listing</span>
               </span>
-              <span className="text-[#498467]">›</span>
+              <span className="text-brand">›</span>
             </button>
           ))}
         </div>

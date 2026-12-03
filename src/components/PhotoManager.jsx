@@ -110,7 +110,7 @@ export default function PhotoManager({ photos, onChange, label = "Photos" }) {
                   <button
                     type="button"
                     onClick={() => makeCover(index)}
-                    className="w-fit text-[12px] text-[#498467] font-medium"
+                    className="w-fit text-[12px] text-brand font-medium"
                   >
                     Make cover
                   </button>

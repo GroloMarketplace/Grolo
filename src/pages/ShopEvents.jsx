@@ -17,7 +17,7 @@ export default function ShopEvents() {
         <div className="px-4 py-4">
           <button
             onClick={() => navigate("/create-event")}
-            className="w-full bg-[#498467] text-white py-3 rounded-lg text-[14px] font-medium"
+            className="w-full bg-brand text-white py-3 rounded-lg text-[14px] font-medium"
           >
             + New Event
           </button>

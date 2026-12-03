@@ -166,17 +166,17 @@ function ShareMenu({ onRecipients, onCopy }) {
 function RecipientView({ items, query, setQuery, selected, onToggle, onSend, onBack }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <button type="button" onClick={onBack} className="mb-3 shrink-0 text-left text-[14px] font-medium text-[#498467]">Back</button>
+      <button type="button" onClick={onBack} className="mb-3 shrink-0 text-left text-[14px] font-medium text-brand">Back</button>
       <h2 className="shrink-0 text-[18px] font-semibold">Send to people and stores</h2>
-      <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search people and stores..." className="mt-3 shrink-0 rounded-lg border border-[#E6E6E6] px-3 py-2.5 text-[14px] outline-none focus:border-[#498467]" />
+      <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search people and stores..." className="mt-3 shrink-0 rounded-lg border border-[#E6E6E6] px-3 py-2.5 text-[14px] outline-none focus:border-brand" />
       <div className="mt-3 min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div className="flex flex-col gap-2 pb-2">
           {items.length === 0 && <p className="py-8 text-center text-[14px] text-[#828282]">No people or stores found.</p>}
           {items.map((item) => {
             const isSelected = selected.includes(item.id);
             return (
-              <button key={item.id} type="button" onClick={() => onToggle(item)} className={`flex items-center gap-3 rounded-lg border px-3 py-3 text-left text-[14px] ${isSelected ? "border-[#498467] bg-[#F5FFF6] text-[#498467]" : "border-[#E6E6E6]"}`}>
-                {item.image ? <img src={item.image} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" /> : <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DCEBE0] text-[11px] font-semibold text-[#498467]">{item.name.slice(0, 1).toUpperCase()}</span>}
+              <button key={item.id} type="button" onClick={() => onToggle(item)} className={`flex items-center gap-3 rounded-lg border px-3 py-3 text-left text-[14px] ${isSelected ? "border-brand bg-[#F5FFF6] text-brand" : "border-[#E6E6E6]"}`}>
+                {item.image ? <img src={item.image} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" /> : <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DCEBE0] text-[11px] font-semibold text-brand">{item.name.slice(0, 1).toUpperCase()}</span>}
                 <span className="min-w-0 flex-1"><span className="block truncate font-medium">{item.name}</span>{item.summary && <span className="block truncate text-[12px] text-[#828282]">{item.summary}</span>}</span>
                 {item.kind === "store" && <span className="text-[11px] text-[#828282]">Store</span>}
               </button>
@@ -184,7 +184,7 @@ function RecipientView({ items, query, setQuery, selected, onToggle, onSend, onB
           })}
         </div>
       </div>
-      <button type="button" disabled={selected.length !== 1} onClick={onSend} className="mt-3 shrink-0 rounded-lg bg-[#498467] py-3 text-[14px] font-medium text-white disabled:opacity-50">Send</button>
+      <button type="button" disabled={selected.length !== 1} onClick={onSend} className="mt-3 shrink-0 rounded-lg bg-brand py-3 text-[14px] font-medium text-white disabled:opacity-50">Send</button>
     </div>
   );
 }

@@ -1,7 +1,13 @@
 @import "tailwindcss";
 
+@theme {
+  /* Official Grolo brand green, sampled from the logo artwork (#098863). */
+  --color-brand: #098863;
+  /* ~20% darker for hover/active states; contrast vs white stays above WCAG AA. */
+  --color-brand-hover: #076d4f;
+}
+
 :root {
-  --color-brand: #498467;
   --color-brand-dark: #2c2c2c;
   --color-accent: #b56576;
   --color-text-default: #1e1e1e;

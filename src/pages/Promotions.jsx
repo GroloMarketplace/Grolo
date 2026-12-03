@@ -47,12 +47,12 @@ export default function Promotions() {
       <Header title="Promotions" onBack={() => navigate(-1)} />
       <div className="flex-1 overflow-y-auto px-4 py-5 no-scrollbar">
         <p className="text-[14px] text-[#828282]">Active promotions from {seller.name}</p>
-        {message && <p role="status" className="mt-3 rounded-lg bg-[#F5FFF6] px-3 py-2 text-[13px] text-[#498467]">{message}</p>}
+        {message && <p role="status" className="mt-3 rounded-lg bg-[#F5FFF6] px-3 py-2 text-[13px] text-brand">{message}</p>}
         {promotions.length === 0 ? (
           <div className="py-12 text-center">
             <p className="text-[18px] font-semibold">No promotions yet.</p>
             <p className="mt-2 text-[14px] text-[#828282]">Create your first promotion to bring attention to your listings.</p>
-            <button type="button" onClick={() => navigate("/create-promotion")} className="mt-4 rounded-lg bg-[#498467] px-4 py-2.5 text-[13px] font-medium text-white">+ Create Promotion</button>
+            <button type="button" onClick={() => navigate("/create-promotion")} className="mt-4 rounded-lg bg-brand px-4 py-2.5 text-[13px] font-medium text-white">+ Create Promotion</button>
           </div>
         ) : (
           <div className="mt-4 flex flex-col gap-3">
@@ -60,19 +60,19 @@ export default function Promotions() {
               const promotionListings = listings.filter((listing) => listingMatchesPromotion(promotion, listing));
               const primaryListing = promotionListings[0];
               return (
-                <article key={promotion.id} className="relative rounded-xl border border-[#F3D38A] bg-gradient-to-br from-[#FFFDF5] to-[#F5FFF6] p-5 shadow-[0_5px_18px_rgba(73,132,103,0.14)]">
+                <article key={promotion.id} className="relative rounded-xl border border-[#F3D38A] bg-gradient-to-br from-[#FFFDF5] to-[#F5FFF6] p-5 shadow-[0_5px_18px_rgba(9,136,99,0.14)]">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2"><PromotionBadge promotion={promotion} /><span className="text-[12px] font-medium text-[#6B756F]">{promotionUrgencyLabel(promotion)}</span></div>
 
                   </div>
                   <h2 className="mt-4 text-[21px] font-bold">{promotion.title}</h2>
-                  <p className="mt-1 text-[15px] font-semibold text-[#498467]">{promotionDisplayLabel(promotion)}</p>
+                  <p className="mt-1 text-[15px] font-semibold text-brand">{promotionDisplayLabel(promotion)}</p>
                   <p className="mt-1 text-[12px] text-[#6B756F]">{promotionDaysRemaining(promotion) === null ? "No end date" : `${promotionDaysRemaining(promotion)} days remaining`}</p>
                   <p className="mt-2 text-[14px] font-semibold text-[#355F45]">{seller.name}</p>
                   <DistanceLabel content={seller} className="mt-1 block" />
                   <div className="mt-4 text-[13px] font-medium text-[#828282]">Attached listings:</div>
                   <div className="mt-2 flex flex-col gap-2 text-[14px] text-[#4F4F4F]">
-                    {promotionListings.length > 0 ? promotionListings.map((listing) => <button type="button" key={listing.id} onClick={() => navigate(`/product/${listing.id}`)} className="flex items-center gap-3 rounded-lg bg-white/70 p-2 text-left hover:bg-white"><img src={listing.image || listing.images?.[0]} alt="" className="h-12 w-12 rounded-md bg-[#EEF5F0] object-cover" /><span className="flex-1 font-medium">{listing.name}</span><ExternalLink className="h-4 w-4 text-[#498467]" /></button>) : <div className="rounded-lg bg-white/60 p-3">No current listings</div>}
+                    {promotionListings.length > 0 ? promotionListings.map((listing) => <button type="button" key={listing.id} onClick={() => navigate(`/product/${listing.id}`)} className="flex items-center gap-3 rounded-lg bg-white/70 p-2 text-left hover:bg-white"><img src={listing.image || listing.images?.[0]} alt="" className="h-12 w-12 rounded-md bg-[#EEF5F0] object-cover" /><span className="flex-1 font-medium">{listing.name}</span><ExternalLink className="h-4 w-4 text-brand" /></button>) : <div className="rounded-lg bg-white/60 p-3">No current listings</div>}
                   </div>
                 </article>
               );

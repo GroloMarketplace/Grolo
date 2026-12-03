@@ -111,13 +111,13 @@ export default function Messages() {
             onClick={() => { tabRef.current = tabName; setTab(tabName); saveMessagesState(tabName); }}
             className={`px-3 py-1.5 rounded-md text-[14px] font-medium border relative ${
               tab === tabName
-                ? "bg-[#498467] text-white border-[#498467]"
+                ? "bg-brand text-white border-brand"
                 : "bg-white text-black/90 border-[#E6E6E6]"
             }`}
           >
             {tabName}
             {unreadCountFor(tabName) > 0 && (
-              <span className="absolute -top-1 -right-1 bg-[#498467] text-white text-[10px] font-medium px-1.5 py-0.5 rounded-full">
+              <span className="absolute -top-1 -right-1 bg-brand text-white text-[10px] font-medium px-1.5 py-0.5 rounded-full">
                 {unreadCountFor(tabName)}
               </span>
             )}
@@ -132,7 +132,7 @@ export default function Messages() {
             <h2 className="text-[18px] font-semibold">Messages</h2>
             <p className="mt-2 text-[14px] text-[#828282]">No conversations yet.</p>
             <p className="mt-1 text-[13px] text-[#828282]">Connect with local buyers and sellers to start chatting.</p>
-            <button type="button" onClick={() => navigate("/")} className="mt-4 rounded-lg bg-[#498467] px-4 py-2.5 text-[13px] font-medium text-white">Explore Community</button>
+            <button type="button" onClick={() => navigate("/")} className="mt-4 rounded-lg bg-brand px-4 py-2.5 text-[13px] font-medium text-white">Explore Community</button>
           </div>
         ) : (
           filteredMessages.map((m) => (
@@ -181,10 +181,10 @@ function MessageRow({ message, orders, navigate, getSellerProfile, buyerProfile,
             <OfficialBadge accountId={participantId} />
           </div>
           {(participantProfile.location || message.location) && <div className="mt-0.5 flex items-center gap-1 truncate text-[12px] text-[#828282]"><OutlineIcon name="location" size={12} />{formatLocation(participantProfile) || formatLocation(message.location)}</div>}
-          <div className="mt-0.5 truncate text-[13px] font-medium text-[#498467]">{listingTitle}</div>
+          <div className="mt-0.5 truncate text-[13px] font-medium text-brand">{listingTitle}</div>
           <p className="mt-1 line-clamp-1 text-[13px] text-[#666]">{latestMessage?.text || "No messages yet"}</p>
           {isOrderConversation && <div className={`mt-1 flex min-w-0 items-center gap-1 text-[12px] ${getOrderStatusClass(orderStatus)}`}><span className="truncate">{orderStatus ? getOrderStatusLabel(orderStatus) : "Order"}</span><span aria-hidden="true">•</span><span className="shrink-0">Order #{String(orderNumber ?? "").replace(/^#/, "")}</span></div>}
-          {isTradeConversation(message) && <div className="mt-1 flex items-center gap-1 text-[12px] font-medium text-[#498467]"><OutlineIcon name="trade" size={12} />Trade Proposal</div>}
+          {isTradeConversation(message) && <div className="mt-1 flex items-center gap-1 text-[12px] font-medium text-brand"><OutlineIcon name="trade" size={12} />Trade Proposal</div>}
         </div>
       </button>
       <div className="flex shrink-0 flex-col items-end gap-2">

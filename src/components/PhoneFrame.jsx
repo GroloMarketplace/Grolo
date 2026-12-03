@@ -11,7 +11,7 @@ export default function PhoneFrame({ children, hideTabBar, backgroundColor = "bg
   const { toast: savedToast } = useSavedItems();
   const { handleTouchStart, handleTouchMove, handleTouchEnd, swipeOffset, isSwiping } = useSwipeBack();
   const isMobileChat = typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && pathname.startsWith("/messages/");
-  const activeToast = toast ? { message: toast.message, visible: toast.visible, style: "bg-[#498467]" } : savedToast ? { message: savedToast, visible: true, style: "bg-[#1E1E1E]" } : null;
+  const activeToast = toast ? { message: toast.message, visible: toast.visible, style: "bg-brand" } : savedToast ? { message: savedToast, visible: true, style: "bg-[#1E1E1E]" } : null;
   return (
     <div className={`${isMobileChat ? "min-h-[100dvh]" : "min-h-[100svh]"} w-full bg-[#efefef]`}>
       <div

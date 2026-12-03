@@ -5,7 +5,7 @@ function OfficialCheckIcon({ className = "h-4 w-4" }) {
     <svg aria-hidden="true" viewBox="0 0 24 24" className={className}>
       <path
         d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 5.1-5.1 1.4 1.4-6.5 6.5Z"
-        fill="#498467"
+        fill="#098863"
       />
     </svg>
   );

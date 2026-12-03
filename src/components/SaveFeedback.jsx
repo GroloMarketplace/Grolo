@@ -56,7 +56,7 @@ export function SaveToast({ status, errorMessage, lastSavedAt }) {
   if (status !== "success" && status !== "error") return null;
   const message = status === "success" ? "Changes saved successfully" : errorMessage || "Unable to save changes.";
   return (
-    <div role={status === "error" ? "alert" : "status"} className={`fixed bottom-6 left-1/2 z-[120] -translate-x-1/2 rounded-full px-4 py-2 text-[13px] font-medium text-white shadow-lg ${status === "error" ? "bg-[#B84A3A]" : "bg-[#498467]"}`}>
+    <div role={status === "error" ? "alert" : "status"} className={`fixed bottom-6 left-1/2 z-[120] -translate-x-1/2 rounded-full px-4 py-2 text-[13px] font-medium text-white shadow-lg ${status === "error" ? "bg-[#B84A3A]" : "bg-brand"}`}>
       {message}
       {status === "success" && lastSavedAt && <span className="ml-2 opacity-80">Last saved: {lastSavedAt.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>}
     </div>

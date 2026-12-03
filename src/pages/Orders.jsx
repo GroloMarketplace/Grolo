@@ -116,8 +116,8 @@ function OrderRow({ order, product, reviewed, navigate }) {
         </div>
         <div className="text-[14px] font-semibold">${order.total.toFixed(2)}</div>
       </div>
-      {isCompleted && !reviewed && <button onClick={(event) => { event.stopPropagation(); navigate(`/leave-review/${product.id}`); }} className="mt-3 w-full rounded-lg bg-[#498467] py-2.5 text-[14px] font-medium text-white">Leave Review</button>}
-      {isCompleted && reviewed && <button onClick={(event) => { event.stopPropagation(); navigate(`/product/${product.id}/reviews`); }} className="mt-3 w-full rounded-lg border border-[#498467] py-2.5 text-[14px] font-medium text-[#498467]">View Your Review</button>}
+      {isCompleted && !reviewed && <button onClick={(event) => { event.stopPropagation(); navigate(`/leave-review/${product.id}`); }} className="mt-3 w-full rounded-lg bg-brand py-2.5 text-[14px] font-medium text-white">Leave Review</button>}
+      {isCompleted && reviewed && <button onClick={(event) => { event.stopPropagation(); navigate(`/product/${product.id}/reviews`); }} className="mt-3 w-full rounded-lg border border-brand py-2.5 text-[14px] font-medium text-brand">View Your Review</button>}
     </div>
   );
 }

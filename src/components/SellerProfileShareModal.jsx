@@ -86,12 +86,12 @@ export default function SellerProfileShareModal({ seller, profile, onClose }) {
         <div className="rounded-xl border border-[#E6E6E6] bg-[#F8FCF8] p-4 text-center">
           {qrCode ? <img src={qrCode} alt={`QR code for ${profile.name}'s Grolo profile`} className="mx-auto h-48 w-48 rounded-lg bg-white p-2" /> : <div className="mx-auto flex h-48 w-48 items-center justify-center rounded-lg bg-white text-[13px] text-[#828282]">Generating QR code...</div>}
           <p className="mt-3 text-[14px] font-medium">Scan to visit {profile.name}</p>
-          <button type="button" onClick={downloadQrCode} disabled={!qrCode} className="mt-2 text-[13px] font-medium text-[#498467] disabled:opacity-50">Download QR code</button>
+          <button type="button" onClick={downloadQrCode} disabled={!qrCode} className="mt-2 text-[13px] font-medium text-brand disabled:opacity-50">Download QR code</button>
         </div>
 
         <div className="mt-4 flex gap-2">
-          <button type="button" onClick={copyProfileLink} className="flex-1 rounded-lg bg-[#498467] py-3 text-[14px] font-medium text-white">Copy Profile Link</button>
-          <button type="button" onClick={() => openShareTarget("Native share")} className="flex-1 rounded-lg border border-[#498467] py-3 text-[14px] font-medium text-[#498467]">Share</button>
+          <button type="button" onClick={copyProfileLink} className="flex-1 rounded-lg bg-brand py-3 text-[14px] font-medium text-white">Copy Profile Link</button>
+          <button type="button" onClick={() => openShareTarget("Native share")} className="flex-1 rounded-lg border border-brand py-3 text-[14px] font-medium text-brand">Share</button>
         </div>
 
         <div className="mt-4 rounded-lg border border-[#E6E6E6] px-3 py-2">
@@ -100,9 +100,9 @@ export default function SellerProfileShareModal({ seller, profile, onClose }) {
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-2">
-          {["Instagram", "Facebook", "X", "Messages", "Email"].map((target) => <button key={target} type="button" onClick={() => openShareTarget(target)} className="rounded-lg border border-[#E6E6E6] px-3 py-3 text-left text-[14px] font-medium hover:border-[#498467] hover:bg-[#F8FCF8]">Share via {target}</button>)}
+          {["Instagram", "Facebook", "X", "Messages", "Email"].map((target) => <button key={target} type="button" onClick={() => openShareTarget(target)} className="rounded-lg border border-[#E6E6E6] px-3 py-3 text-left text-[14px] font-medium hover:border-brand hover:bg-[#F8FCF8]">Share via {target}</button>)}
         </div>
-        {status && <p className="mt-3 text-center text-[13px] font-medium text-[#498467]" role="status">{status}</p>}
+        {status && <p className="mt-3 text-center text-[13px] font-medium text-brand" role="status">{status}</p>}
       </div>
     </div>,
     document.body,

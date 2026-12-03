@@ -71,7 +71,7 @@ export default function EventDetail() {
             {seller && (
               <button
                 onClick={() => navigate(`/seller/${seller.id}`)}
-                className="w-fit text-[16px] text-[#498467] hover:underline"
+                className="w-fit text-[16px] text-brand hover:underline"
               >
                 {seller.name}
               </button>
@@ -99,7 +99,7 @@ export default function EventDetail() {
           {seller && (
             <button
               onClick={() => navigate(`/seller/${seller.id}`)}
-              className="w-full bg-[#498467] text-white py-3 rounded-lg font-medium text-[16px]"
+              className="w-full bg-brand text-white py-3 rounded-lg font-medium text-[16px]"
             >
               View Store
             </button>

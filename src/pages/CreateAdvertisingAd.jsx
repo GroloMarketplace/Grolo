@@ -13,7 +13,7 @@ const AD_TYPES = ["Store", "Product", "Event", "Promotion"];
 const BADGE_LABELS = ["New Listing", "Top Seller", "Featured", "Trending", "Community Spotlight"];
 
 function fieldClassName() {
-  return "w-full rounded-lg border border-[#E6E6E6] px-3 py-2.5 text-[14px] outline-none focus:border-[#498467]";
+  return "w-full rounded-lg border border-[#E6E6E6] px-3 py-2.5 text-[14px] outline-none focus:border-brand";
 }
 
 function getDestinationRoute(type, destinationId) {
@@ -128,7 +128,7 @@ export default function CreateAdvertisingAd() {
             <p className="font-semibold text-[#1F2D27]">{COMMUNITY_SPOTLIGHT_PLAN.trialLabel} · {COMMUNITY_SPOTLIGHT_PLAN.priceLabel}</p>
             <p className="mt-1">Get discovered by local shoppers. {COMMUNITY_SPOTLIGHT_PLAN.cancellationLabel}</p>
             <ul className="mt-3 grid gap-1 text-[12px]">
-              {COMMUNITY_SPOTLIGHT_PLAN.benefits.slice(0, 3).map((benefit) => <li key={benefit} className="flex gap-2"><span aria-hidden="true" className="font-semibold text-[#498467]">✓</span><span>{benefit}</span></li>)}
+              {COMMUNITY_SPOTLIGHT_PLAN.benefits.slice(0, 3).map((benefit) => <li key={benefit} className="flex gap-2"><span aria-hidden="true" className="font-semibold text-brand">✓</span><span>{benefit}</span></li>)}
             </ul>
           </div>
 
@@ -175,7 +175,7 @@ export default function CreateAdvertisingAd() {
             </FormField>
           </div>
           <p className="-mt-3 text-[12px] text-[#828282]">Each promotion may run for up to 14 days.</p>
-          {formError && <div role="alert" className="rounded-lg bg-[#FFF4E5] px-3 py-3 text-[13px] text-[#8A4B08]"><p>{formError}</p>{activeCampaign && <div className="mt-3 flex flex-col gap-2"><button type="button" onClick={() => navigate(`/my-shop/advertising/create?adId=${activeCampaign.id}`)} className="rounded-lg bg-[#498467] px-3 py-2 text-[13px] font-semibold text-white">Edit Current Campaign</button><button type="button" onClick={() => { cancelAd(activeCampaign.id); setActiveCampaign(null); setFormError(""); }} className="rounded-lg border border-[#498467] px-3 py-2 text-[13px] font-semibold text-[#498467]">Cancel Current Campaign</button></div>}</div>}
+          {formError && <div role="alert" className="rounded-lg bg-[#FFF4E5] px-3 py-3 text-[13px] text-[#8A4B08]"><p>{formError}</p>{activeCampaign && <div className="mt-3 flex flex-col gap-2"><button type="button" onClick={() => navigate(`/my-shop/advertising/create?adId=${activeCampaign.id}`)} className="rounded-lg bg-brand px-3 py-2 text-[13px] font-semibold text-white">Edit Current Campaign</button><button type="button" onClick={() => { cancelAd(activeCampaign.id); setActiveCampaign(null); setFormError(""); }} className="rounded-lg border border-brand px-3 py-2 text-[13px] font-semibold text-brand">Cancel Current Campaign</button></div>}</div>}
 
           <section className="rounded-lg border border-[#E6E6E6] p-3">
             <h2 className="text-[16px] font-semibold">Preview ad</h2>
@@ -185,7 +185,7 @@ export default function CreateAdvertisingAd() {
             </div>
           </section>
 
-          <button type="submit" className="w-full rounded-lg bg-[#498467] py-3 text-[16px] font-medium text-white">{editingAd ? "Save Changes" : "Start Free Trial"}</button>
+          <button type="submit" className="w-full rounded-lg bg-brand py-3 text-[16px] font-medium text-white">{editingAd ? "Save Changes" : "Start Free Trial"}</button>
         </form>
       </div>
     </MobileScreenLayout>

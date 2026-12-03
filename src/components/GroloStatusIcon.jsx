@@ -11,5 +11,5 @@ const ICON_NAMES = {
 
 export default function GroloStatusIcon({ name, className = "h-6 w-6", size }) {
   if (!ICON_NAMES[name]) return <OutlineIcon name={name} size={size ?? 18} className={className} />;
-  return <TrustLevelIcon name={ICON_NAMES[name]} className={className} color={name === "trophy" ? "#D7A84B" : "#498467"} />;
+  return <TrustLevelIcon name={ICON_NAMES[name]} className={className} color={name === "trophy" ? "#D7A84B" : "#098863"} />;
 }

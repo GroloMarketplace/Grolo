@@ -12,7 +12,7 @@ const IMPACT_ICON_PATHS = {
   user: "M10 10a3.3 3.3 0 1 0 0-6.7 3.3 3.3 0 0 0 0 6.7Zm-5 6.7v-.8a5 5 0 0 1 10 0v.8",
 };
 
-export default function ImpactIcon({ type, size = 20, className = "text-[#498467]" }) {
+export default function ImpactIcon({ type, size = 20, className = "text-brand" }) {
   const path = IMPACT_ICON_PATHS[type] ?? IMPACT_ICON_PATHS.star;
   return (
     <svg width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true" className={className}>

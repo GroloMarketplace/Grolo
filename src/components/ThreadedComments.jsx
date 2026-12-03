@@ -68,7 +68,7 @@ export default function ThreadedComments({
       <form onSubmit={handleSubmit} className="shrink-0 border-t border-[#E6E6E6] bg-white px-4 py-3">
         {replyTo && <div className="mb-2 flex items-center justify-between gap-3 text-[12px] text-[#828282]">
           <span>Replying to <span className="font-medium text-black">{replyTo.username}</span><br /><span className="text-black">“{replyTo.text}”</span></span>
-          <button type="button" onClick={() => { setReplyTo(null); onReplyChange?.(null); }} className="shrink-0 font-medium text-[#498467]">Cancel</button>
+          <button type="button" onClick={() => { setReplyTo(null); onReplyChange?.(null); }} className="shrink-0 font-medium text-brand">Cancel</button>
         </div>}
         <div className="flex items-center gap-2">
           <img src={currentUser.avatar} alt="Your profile" className="h-8 w-8 rounded-full object-cover" />
@@ -77,9 +77,9 @@ export default function ThreadedComments({
             value={text}
             onChange={(event) => setText(event.target.value)}
             placeholder={replyTo ? "Type your reply..." : "Add a comment..."}
-            className="min-w-0 flex-1 rounded-full bg-[#F5F5F5] px-4 py-2.5 text-[14px] outline-none focus:ring-1 focus:ring-[#498467]"
+            className="min-w-0 flex-1 rounded-full bg-[#F5F5F5] px-4 py-2.5 text-[14px] outline-none focus:ring-1 focus:ring-brand"
           />
-          <button type="submit" className="text-[14px] font-semibold text-[#498467]">Send</button>
+          <button type="submit" className="text-[14px] font-semibold text-brand">Send</button>
         </div>
       </form>
     </>
@@ -92,7 +92,7 @@ function CommentBranch({ comment, depth, highlightedCommentId, commentRefs, onRe
   const highlighted = String(comment.id) === String(highlightedCommentId);
 
   return (
-    <div ref={(element) => { commentRefs.current[comment.id] = element; }} className={`w-full rounded-lg p-2 ${highlighted ? "bg-[#498467]/15" : ""}`}>
+    <div ref={(element) => { commentRefs.current[comment.id] = element; }} className={`w-full rounded-lg p-2 ${highlighted ? "bg-brand/15" : ""}`}>
       <div className="grid w-full grid-cols-[minmax(0,1fr)_2.5rem] gap-2">
         <div className={`${depth ? "border-l border-[#E6E6E6] pl-3" : ""} flex min-w-0 gap-3`} style={depth ? { marginLeft: `${depth * 32}px` } : undefined}>
           <img src={comment.avatar} alt={comment.username} className="h-8 w-8 shrink-0 rounded-full object-cover" />
@@ -113,7 +113,7 @@ function CommentBranch({ comment, depth, highlightedCommentId, commentRefs, onRe
               setLiked(liked);
               setLikes((value) => value + (nextLiked ? -1 : 1));
             }
-          }} className={`flex min-h-8 min-w-8 flex-col items-center justify-center text-[19px] leading-none transition-transform active:scale-125 ${liked ? "text-[#498467]" : "text-[#828282]"}`}>
+          }} className={`flex min-h-8 min-w-8 flex-col items-center justify-center text-[19px] leading-none transition-transform active:scale-125 ${liked ? "text-brand" : "text-[#828282]"}`}>
             <HeartIcon filled={liked} />
             {likes > 0 && <span className="mt-0.5 text-[11px] leading-none">{likes}</span>}
           </button>
@@ -153,7 +153,7 @@ function findComment(comments, id) {
 
 function HeartIcon({ filled }) {
   return (
-    <svg width="15" height="15" viewBox="0 0 20 20" fill={filled ? "#498467" : "none"}>
+    <svg width="15" height="15" viewBox="0 0 20 20" fill={filled ? "#098863" : "none"}>
       <path d="M17.37 3.84a4.13 4.13 0 0 0-6.49-.5L10 4.22l-.88-.88a4.13 4.13 0 0 0-6.13 5.5l.63.88L10 17.19l6.48-6.48.63-.88a4.13 4.13 0 0 0 .26-6.49Z" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );

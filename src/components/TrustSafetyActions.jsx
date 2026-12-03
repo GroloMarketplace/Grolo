@@ -80,13 +80,13 @@ export default function TrustSafetyActions({ contentType, targetType, contentId,
         {hideItem && <button type="button" onClick={(event) => { event.stopPropagation(); setMenuOpen(false); setConfirmingHide(true); }} className="block w-full rounded-md px-3 py-2 text-left text-[13px] text-[#4F5B51] hover:bg-[#F5F5F5]">🚫 Don't show on my feed</button>}
         <button type="button" onClick={(event) => { event.stopPropagation(); setMenuOpen(false); setOpen(true); }} className="block w-full rounded-md px-3 py-2 text-left text-[13px] text-[#4F5B51] hover:bg-[#F5F5F5]">{resolvedContentType === "user" ? "Report User" : "Report"}</button>
       </div>}
-      {message && <span role="status" className="ml-2 text-[12px] text-[#498467]">{message}</span>}
+      {message && <span role="status" className="ml-2 text-[12px] text-brand">{message}</span>}
       {confirmingBlock && createPortal(<div className="fixed inset-0 z-[120] flex items-end bg-black/30 sm:items-center sm:justify-center" onClick={() => setConfirmingBlock(false)} role="presentation">
         <div onClick={(event) => event.stopPropagation()} className="w-full rounded-t-2xl bg-white px-5 pt-5 shadow-2xl sm:max-w-[360px] sm:rounded-2xl" style={{ paddingBottom: "calc(1.25rem + env(safe-area-inset-bottom))" }} role="alertdialog" aria-modal="true" aria-labelledby="block-user-title">
           <h2 id="block-user-title" className="text-[17px] font-semibold text-[#1F2D27]">Block this user?</h2>
           <p className="mt-2 text-[13px] leading-[140%] text-[#4F4F4F]">They will no longer be able to see your profile, listings, or messages, and you won't see theirs. You can unblock them anytime from Blocked Users in settings.</p>
           <div className="mt-4 flex gap-3">
-            <button type="button" onClick={() => setConfirmingBlock(false)} className="flex-1 rounded-lg border border-[#498467] py-3 text-[14px] font-medium text-[#498467]">Cancel</button>
+            <button type="button" onClick={() => setConfirmingBlock(false)} className="flex-1 rounded-lg border border-brand py-3 text-[14px] font-medium text-brand">Cancel</button>
             <button type="button" onClick={(event) => { event.stopPropagation(); void toggleBlock(); }} className="flex-1 rounded-lg bg-[#B42318] py-3 text-[14px] font-medium text-white">Block User</button>
           </div>
         </div>
@@ -96,8 +96,8 @@ export default function TrustSafetyActions({ contentType, targetType, contentId,
           <h2 id="hide-item-title" className="text-[17px] font-semibold text-[#1F2D27]">Hide this item from your Home feed?</h2>
           <p className="mt-2 text-[13px] leading-[140%] text-[#4F4F4F]">It won't appear in your Home feed again. This isn't a report and the creator won't be notified.</p>
           <div className="mt-4 flex gap-3">
-            <button type="button" onClick={() => setConfirmingHide(false)} className="flex-1 rounded-lg border border-[#498467] py-3 text-[14px] font-medium text-[#498467]">Cancel</button>
-            <button type="button" onClick={(event) => { event.stopPropagation(); void confirmHide(); }} className="flex-1 rounded-lg bg-[#498467] py-3 text-[14px] font-medium text-white">Hide</button>
+            <button type="button" onClick={() => setConfirmingHide(false)} className="flex-1 rounded-lg border border-brand py-3 text-[14px] font-medium text-brand">Cancel</button>
+            <button type="button" onClick={(event) => { event.stopPropagation(); void confirmHide(); }} className="flex-1 rounded-lg bg-brand py-3 text-[14px] font-medium text-white">Hide</button>
           </div>
         </div>
       </div>, document.body)}
@@ -109,8 +109,8 @@ export default function TrustSafetyActions({ contentType, targetType, contentId,
             <label className="mt-3 flex flex-col gap-2 text-[14px] font-medium">Additional details <span className="text-[12px] font-normal text-[#777]">Optional</span><textarea value={description} onChange={(event) => setDescription(event.target.value)} rows={5} maxLength={1000} className="resize-none rounded-lg border border-[#E0E0E0] px-3 py-2 font-normal" /></label>
           </div>
           <div className="flex shrink-0 gap-3 border-t border-[#E6ECE8] bg-white px-5 py-3" style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}>
-            <button type="button" onClick={() => setOpen(false)} className="flex-1 rounded-lg border border-[#498467] py-3 text-[14px] font-medium text-[#498467]">Cancel</button>
-            <button type="submit" disabled={submitting} className="flex-1 rounded-lg bg-[#498467] py-3 text-[14px] font-medium text-white disabled:opacity-60">{submitting ? "Submitting..." : "Submit report"}</button>
+            <button type="button" onClick={() => setOpen(false)} className="flex-1 rounded-lg border border-brand py-3 text-[14px] font-medium text-brand">Cancel</button>
+            <button type="submit" disabled={submitting} className="flex-1 rounded-lg bg-brand py-3 text-[14px] font-medium text-white disabled:opacity-60">{submitting ? "Submitting..." : "Submit report"}</button>
           </div>
         </form>
       </div>, document.body)}

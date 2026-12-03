@@ -113,7 +113,7 @@ export default function EditEvent() {
             type="text"
             value={formData.title}
             onChange={(e) => update("title", e.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] text-[14px]"
+            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand text-[14px]"
             placeholder="Enter event title"
             required
           />
@@ -124,7 +124,7 @@ export default function EditEvent() {
           <select
             value={formData.type}
             onChange={(e) => update("type", e.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] text-[14px]"
+            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand text-[14px]"
             required
           >
             <option value="">Select event type</option>
@@ -142,7 +142,7 @@ export default function EditEvent() {
             type="date"
             value={formData.date}
             onChange={(e) => update("date", e.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] text-[14px]"
+            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand text-[14px]"
             required
           />
         </div>
@@ -154,7 +154,7 @@ export default function EditEvent() {
               type="time"
               value={formData.startTime}
               onChange={(e) => update("startTime", e.target.value)}
-              className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] text-[14px]"
+              className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand text-[14px]"
               required
             />
           </div>
@@ -164,7 +164,7 @@ export default function EditEvent() {
               type="time"
               value={formData.endTime}
               onChange={(e) => update("endTime", e.target.value)}
-              className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] text-[14px]"
+              className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand text-[14px]"
               required
             />
           </div>
@@ -178,7 +178,7 @@ export default function EditEvent() {
             value={formData.description}
             onChange={(e) => update("description", e.target.value)}
             rows="4"
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] resize-none text-[14px]"
+            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand resize-none text-[14px]"
             placeholder="Describe your event..."
             required
           />
@@ -204,7 +204,7 @@ export default function EditEvent() {
                 <button
                   type="button"
                   onClick={openImagePicker}
-                  className="flex-1 rounded-lg border border-[#498467] py-2.5 text-[14px] font-medium text-[#498467]"
+                  className="flex-1 rounded-lg border border-brand py-2.5 text-[14px] font-medium text-brand"
                 >
                   Change Image
                 </button>
@@ -242,7 +242,7 @@ export default function EditEvent() {
             min="0"
             value={formData.capacity}
             onChange={(e) => update("capacity", e.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] text-[14px]"
+            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand text-[14px]"
             placeholder="Maximum attendees (leave blank for unlimited)"
           />
         </div>
@@ -252,7 +252,7 @@ export default function EditEvent() {
           <select
             value={formData.visibility}
             onChange={(e) => update("visibility", e.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] text-[14px]"
+            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand text-[14px]"
           >
             {VISIBILITY_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -272,7 +272,7 @@ export default function EditEvent() {
           </button>
           <button
             type="submit"
-            className="flex-1 rounded-lg bg-[#498467] py-3 text-[16px] font-medium text-white"
+            className="flex-1 rounded-lg bg-brand py-3 text-[16px] font-medium text-white"
           >
             Save Changes
           </button>

@@ -237,7 +237,7 @@ export default function Chat() {
             />
           </svg>
         </button>
-        <button type="button" onClick={openParticipantProfile} aria-label={`Open ${conversationProfile.name} profile`} className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#498467]">
+        <button type="button" onClick={openParticipantProfile} aria-label={`Open ${conversationProfile.name} profile`} className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
           <ProfileAvatar profile={conversationProfile} size="w-8 h-8" />
         </button>
         <div className="min-w-0 flex-1">
@@ -248,7 +248,7 @@ export default function Chat() {
           {isOrderThread && currentOrderContext ? (
             <div className={`text-[12px] ${getOrderStatusClass(currentOrderContext.status)}`}>{getOrderStatusLabel(currentOrderContext.status)} · Order {currentOrderContext.orderNumber}</div>
           ) : isTradeThread ? (
-            <div className="flex items-center gap-1 text-[12px] font-medium text-[#498467]">
+            <div className="flex items-center gap-1 text-[12px] font-medium text-brand">
               <OutlineIcon name="trade" size={12} />
               Trade Proposal
             </div>
@@ -274,7 +274,7 @@ export default function Chat() {
               <p className="text-[14px] text-[#828282] truncate">{currentOrderContext.storeName}</p>
               <p className="text-[13px] text-[#4F4F4F]">Order {currentOrderContext.orderNumber}</p>
               <p className="text-[13px] text-[#4F4F4F]">Qty: {currentOrderContext.quantity}</p>
-              <div className="flex flex-wrap gap-x-2 text-[12px] text-[#498467]"><span>{currentOrderContext.fulfillmentMethod === "delivery" ? "Delivery" : "Pickup"}</span><span className={getOrderStatusClass(currentOrderContext.status)}>{getOrderStatusLabel(currentOrderContext.status)}</span></div>
+              <div className="flex flex-wrap gap-x-2 text-[12px] text-brand"><span>{currentOrderContext.fulfillmentMethod === "delivery" ? "Delivery" : "Pickup"}</span><span className={getOrderStatusClass(currentOrderContext.status)}>{getOrderStatusLabel(currentOrderContext.status)}</span></div>
             </div>
           </button>
         ) : isTradeThread && tradeProposal ? (
@@ -319,7 +319,7 @@ export default function Chat() {
             )}
             {tradeStatus === "accepted" && <p className="text-[13px] font-medium text-[#356B4A]">Trade Accepted</p>}
             {tradeStatus === "declined" && <p className="text-[13px] font-medium text-[#B42318]">Trade Declined</p>}
-            {isTradeSeller && tradeStatus === "pending" && <div className="flex gap-2"><button type="button" onClick={() => handleTradeResponse("accept")} className="flex-1 rounded-lg bg-[#498467] py-2 text-[13px] font-medium text-white">Accept</button><button type="button" onClick={() => handleTradeResponse("decline")} className="flex-1 rounded-lg border border-red-400 py-2 text-[13px] font-medium text-red-500">Decline</button></div>}
+            {isTradeSeller && tradeStatus === "pending" && <div className="flex gap-2"><button type="button" onClick={() => handleTradeResponse("accept")} className="flex-1 rounded-lg bg-brand py-2 text-[13px] font-medium text-white">Accept</button><button type="button" onClick={() => handleTradeResponse("decline")} className="flex-1 rounded-lg border border-red-400 py-2 text-[13px] font-medium text-red-500">Decline</button></div>}
           </div>
         ) : listing ? (
           <button
@@ -335,8 +335,8 @@ export default function Chat() {
               {serviceContext && <span className="text-[12px] font-medium text-[#B56576]">In Services</span>}
               <h4 className="text-[16px] font-semibold truncate">{listing.name}</h4>
               <p className="text-[14px] text-[#828282] truncate">{seller.name}</p>
-              <p className="text-[16px] font-semibold text-[#498467]">{formatListingPrice(listing)}</p>
-              {serviceContext ? <span className="text-[12px] text-[#498467]">View Service Listing</span> : <div className="flex flex-wrap gap-x-2 text-[12px] text-[#498467]"><span>View Listing</span>{(!Array.isArray(listing.variants) || listing.variants.length === 0) && listing.quantityAvailable != null && <span>Available: {listing.quantityAvailable}</span>}{listing.availableForTrade && <span>Open to Trade</span>}</div>}
+              <p className="text-[16px] font-semibold text-brand">{formatListingPrice(listing)}</p>
+              {serviceContext ? <span className="text-[12px] text-brand">View Service Listing</span> : <div className="flex flex-wrap gap-x-2 text-[12px] text-brand"><span>View Listing</span>{(!Array.isArray(listing.variants) || listing.variants.length === 0) && listing.quantityAvailable != null && <span>Available: {listing.quantityAvailable}</span>}{listing.availableForTrade && <span>Open to Trade</span>}</div>}
             </div>
           </button>
         ) : (
@@ -352,7 +352,7 @@ export default function Chat() {
             <div className="flex-1 flex flex-col justify-center">
               <h4 className="text-[16px] font-semibold">{seller.name}</h4>
               <p className="flex items-center gap-1 text-[13px] text-[#828282]"><OutlineIcon name="location" size={14} />{formatLocation(seller)}</p>
-              <p className="text-[16px] font-semibold text-[#498467]">Active Listings</p>
+              <p className="text-[16px] font-semibold text-brand">Active Listings</p>
             </div>
           </button>
         )}
@@ -366,7 +366,7 @@ export default function Chat() {
               <div
                 className={`w-fit max-w-[75%] whitespace-pre-wrap break-words px-4 py-2 rounded-2xl text-[14px] font-medium leading-5 ${
                   message.from === "me"
-                    ? "bg-[#498467] text-white rounded-br-md"
+                    ? "bg-brand text-white rounded-br-md"
                     : "bg-[#E9E9EB] text-black rounded-bl-md"
                 }`}
               >
@@ -402,7 +402,7 @@ export default function Chat() {
                 onClick={() => updateTradeDraft(tradeItem)}
                 className={`rounded-full border px-3 py-1 text-[12px] transition-colors ${
                   selectedTradeItem === tradeItem
-                    ? "border-[#498467] bg-[#498467] text-white"
+                    ? "border-brand bg-brand text-white"
                     : "border-[#D9D9D9] bg-[#F5F5F5] text-[#4F4F4F]"
                 }`}
               >
@@ -440,7 +440,7 @@ export default function Chat() {
             placeholder="Message..."
             className="min-h-6 max-h-[120px] flex-1 resize-none overflow-y-hidden break-words text-[16px] leading-5 text-[#828282] outline-none"
           />
-          <button type="button" onClick={handleSend} disabled={blocked || !user || !conversationUUID || !conversationReady || sending} aria-label="Send message" className="mb-1 shrink-0 text-[#498467] disabled:opacity-50">
+          <button type="button" onClick={handleSend} disabled={blocked || !user || !conversationUUID || !conversationReady || sending} aria-label="Send message" className="mb-1 shrink-0 text-brand disabled:opacity-50">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path
                 d="M3 20V4l19 8-19 8Z"

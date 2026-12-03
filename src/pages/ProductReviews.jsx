@@ -49,7 +49,7 @@ export default function ProductReviews() {
             </div>
           )}
           <div className="flex items-center gap-3">
-            <div className="text-[32px] font-semibold text-[#498467]">{average}</div>
+            <div className="text-[32px] font-semibold text-brand">{average}</div>
             <div>
               <StarRating rating={average} />
               <div className="text-[12px] text-[#828282] mt-1">
@@ -60,7 +60,7 @@ export default function ProductReviews() {
           {canReviewProduct(id) && (
             <button
               onClick={() => navigate(`/leave-review/${id}`)}
-              className="w-full mt-4 bg-[#498467] text-white py-2.5 rounded-lg text-[14px] font-medium"
+              className="w-full mt-4 bg-brand text-white py-2.5 rounded-lg text-[14px] font-medium"
             >
               Leave Review
             </button>
@@ -74,7 +74,7 @@ export default function ProductReviews() {
               key={f}
               onClick={() => setFilter(f)}
               className={`px-3 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap ${
-                filter === f ? "bg-[#498467] text-white" : "bg-[#F5F5F5] text-black"
+                filter === f ? "bg-brand text-white" : "bg-[#F5F5F5] text-black"
               }`}
             >
               {f}
@@ -88,7 +88,7 @@ export default function ProductReviews() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="text-[12px] text-[#498467] font-medium outline-none bg-transparent"
+            className="text-[12px] text-brand font-medium outline-none bg-transparent"
           >
             {sortOptions.map((option) => (
               <option key={option} value={option}>

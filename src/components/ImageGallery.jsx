@@ -55,7 +55,7 @@ export default function ImageGallery({ images, alt, className = "" }) {
                 onClick={() => scrollToIndex(i)}
                 className={`rounded-full transition-all ${
                   i === index
-                    ? "w-4 h-1.5 bg-[#498467]"
+                    ? "w-4 h-1.5 bg-brand"
                     : "w-1.5 h-1.5 bg-[#D9D9D9]"
                 }`}
               />

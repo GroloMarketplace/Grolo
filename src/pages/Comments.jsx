@@ -155,7 +155,7 @@ function OriginalContent({ content, profile }) {
         <div className="flex items-center gap-2">
           <img src={seller?.avatar} alt={seller?.name} className="h-8 w-8 rounded-full object-cover" />
           <div>
-            <div className="flex items-center gap-1 text-[14px] font-semibold text-[#498467]">{seller?.name}<OfficialBadge accountId={event?.sellerId} /></div>
+            <div className="flex items-center gap-1 text-[14px] font-semibold text-brand">{seller?.name}<OfficialBadge accountId={event?.sellerId} /></div>
             <div className="text-[12px] text-[#828282]">{formatEventDate(event.date)}</div>
           </div>
         </div>
@@ -179,7 +179,7 @@ function OriginalContent({ content, profile }) {
       <div className="flex items-center gap-2">
         <img src={postAvatar} alt={post.name} className="h-8 w-8 rounded-full object-cover" />
         <div>
-          <div className="flex items-center gap-1 text-[14px] font-semibold text-[#498467]">{post.name}<OfficialBadge accountId={post.sellerId ?? post.authorId} /></div>
+          <div className="flex items-center gap-1 text-[14px] font-semibold text-brand">{post.name}<OfficialBadge accountId={post.sellerId ?? post.authorId} /></div>
           <div className="text-[12px] text-[#828282]">{post.time}</div>
         </div>
       </div>

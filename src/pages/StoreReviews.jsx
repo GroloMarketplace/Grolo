@@ -107,7 +107,7 @@ export default function StoreReviews() {
         <div className="p-4 border-b border-[#E6E6E6]">
           <div className="flex items-center gap-6">
             <div className="text-center">
-              <div className="text-[48px] font-semibold text-[#498467]">
+              <div className="text-[48px] font-semibold text-brand">
                 {averageRating}
               </div>
               <div className="flex justify-center gap-0.5 mt-1">
@@ -124,7 +124,7 @@ export default function StoreReviews() {
         </div>
         {hasReputation && (
           <div className="px-4 py-3 border-b border-[#E6E6E6]">
-            <div className="mb-2 flex items-center gap-2 text-[13px] font-medium text-[#498467]">
+            <div className="mb-2 flex items-center gap-2 text-[13px] font-medium text-brand">
               Seller reputation
             </div>
             <ReputationSummary snapshot={reputationSnapshot} audience="seller" sellerId={resolvedStoreId} foundingMember={Boolean(storeProfile?.founding_member) || Boolean(storeProfile?.foundingMember)} memberSince={storeProfile?.created_at ?? storeProfile?.createdAt} storeCreatedAt={storeProfile?.store_opened_at ?? storeProfile?.storeOpenedAt} compact className="border-0 p-0" />
@@ -139,7 +139,7 @@ export default function StoreReviews() {
               onClick={() => setFilter(f)}
               className={`px-3 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap ${
                 filter === f
-                  ? "bg-[#498467] text-white"
+                  ? "bg-brand text-white"
                   : "bg-[#F5F5F5] text-black"
               }`}
             >
@@ -154,7 +154,7 @@ export default function StoreReviews() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="text-[12px] text-[#498467] font-medium outline-none bg-transparent"
+            className="text-[12px] text-brand font-medium outline-none bg-transparent"
           >
             {sortOptions.map((option) => (
               <option key={option} value={option}>

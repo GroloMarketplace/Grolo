@@ -5,14 +5,14 @@ export default function CommunityImpactCard() {
 
   return (
     <button type="button" onClick={() => navigate("/community-impact")} aria-label="View Community Impact" className="flex min-h-14 w-full items-center justify-between rounded-lg border border-[#CFF7D3] bg-[#F5FFF6] px-3 py-2 text-left shadow-sm transition-colors hover:bg-[#ECFBEF] active:bg-[#CFF7D3]">
-      <span className="flex items-center gap-2 text-[#02542D]"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#CFF7D3] text-[#498467]"><SproutIcon /></span><span className="text-[14px] font-semibold">Your Community Impact</span></span>
+      <span className="flex items-center gap-2 text-[#02542D]"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#CFF7D3] text-brand"><SproutIcon /></span><span className="text-[14px] font-semibold">Your Community Impact</span></span>
       <ChevronIcon />
     </button>
   );
 }
 
 function ChevronIcon() {
-  return <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="mr-1 shrink-0 text-[#498467]"><path d="m6 3 5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+  return <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="mr-1 shrink-0 text-brand"><path d="m6 3 5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
 function SproutIcon() {

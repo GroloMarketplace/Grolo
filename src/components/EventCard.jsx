@@ -11,7 +11,7 @@ import OfficialBadge from "./OfficialBadge";
 import { formatLocation } from "../data/locations";
 
 const BADGE_STYLES = {
-  Today: "bg-[#498467] text-white",
+  Today: "bg-brand text-white",
   Upcoming: "bg-[#CFF7D3] text-[#02542D]",
   Past: "bg-[#F5F5F5] text-[#828282]",
 };
@@ -39,7 +39,7 @@ export default function EventCard({ event, showStore }) {
         <div className="flex items-center gap-2 min-w-0">
           <span className="min-w-0 truncate text-[14px] font-semibold">{event.title}</span>
         </div>
-        <span className="text-[12px] text-[#498467] font-medium">
+        <span className="text-[12px] text-brand font-medium">
           {event.type}
         </span>
         {showStore && (

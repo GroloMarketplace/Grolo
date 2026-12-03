@@ -68,7 +68,7 @@ export default function GroloStatuses() {
                   <h3 className="text-[16px] font-semibold">{status.name}</h3>
                 </div>
                 <p className="mt-2 text-[14px] leading-[140%] text-[#4F4F4F]">{status.description}</p>
-                <p className="mt-2 text-[13px] leading-[140%] text-[#498467]"><span className="font-medium">Benefit:</span> {status.benefit}</p>
+                <p className="mt-2 text-[13px] leading-[140%] text-brand"><span className="font-medium">Benefit:</span> {status.benefit}</p>
               </button>
             ))}
           </div>

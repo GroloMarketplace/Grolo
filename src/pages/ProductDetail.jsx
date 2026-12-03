@@ -169,7 +169,7 @@ export default function ProductDetail() {
               {promotion && (
                 <div className="flex flex-col items-start gap-1">
                   <PromotionBadge promotion={promotion} />
-                  <span className="text-[14px] font-medium text-[#498467]">
+                  <span className="text-[14px] font-medium text-brand">
                     {promotion.title}
                   </span>
                 </div>
@@ -177,10 +177,10 @@ export default function ProductDetail() {
               <div className="flex flex-wrap items-baseline gap-3">
                 {hasDiscount ? (
                   <>
-                    <span className="text-[24px] font-bold text-[#498467]">${discountedPrice.toFixed(2)}</span>
+                    <span className="text-[24px] font-bold text-brand">${discountedPrice.toFixed(2)}</span>
                     <span className="text-[16px] text-[#757575] line-through">${originalPrice.toFixed(2)}</span>
                   </>
-                ) : isService ? <span className="text-[24px] font-bold text-[#498467]">{formatListingPrice(product)}</span> : <>
+                ) : isService ? <span className="text-[24px] font-bold text-brand">{formatListingPrice(product)}</span> : <>
                   <span className="text-[24px] font-bold">$</span>
                   <span className="text-[48px] font-bold leading-none">{Math.floor(Number(product.price) || 0)}</span>
                 </>}
@@ -189,7 +189,7 @@ export default function ProductDetail() {
                 <button
                   type="button"
                   onClick={handleMessageSeller}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#498467] bg-white py-3 text-[16px] font-medium text-[#498467] transition-colors hover:bg-[#F5FFF6]"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-brand bg-white py-3 text-[16px] font-medium text-brand transition-colors hover:bg-[#F5FFF6]"
                 >
                   Message Seller
                 </button>
@@ -201,7 +201,7 @@ export default function ProductDetail() {
               <>
                 <button
                   onClick={() => navigate(`/seller/${seller.id}`)}
-                  className="text-[#498467] hover:underline"
+                  className="text-brand hover:underline"
                 >
                   {product.shop}
                 </button>
@@ -227,7 +227,7 @@ export default function ProductDetail() {
           >
             <StarRating rating={average} size={20} />
             <span className="text-[16px] font-semibold">{average}</span>
-            <span className="text-[16px] text-[#498467] underline">
+            <span className="text-[16px] text-brand underline">
               ({count} Reviews)
             </span>
           </button>
@@ -248,7 +248,7 @@ export default function ProductDetail() {
             {variants.length > 0 && <div className="flex flex-col gap-2 rounded-lg border border-[#E6E6E6] p-4">
               <span className="text-[16px] font-semibold">Choose an option</span>
               <div className="flex flex-col gap-2">
-                {variants.map((variant) => <button key={variant.name} type="button" onClick={() => { setSelectedVariant(variant); setVariantError(""); }} className={`flex items-center justify-between rounded-lg border px-3 py-3 text-left ${selectedVariant?.name === variant.name ? "border-[#498467] bg-[#F5FFF6]" : "border-[#E6E6E6]"}`}><span className="text-[14px] font-medium">{variant.name}</span><span className="text-[14px] text-[#498467]">${Number(variant.price).toFixed(2)}</span></button>)}
+                {variants.map((variant) => <button key={variant.name} type="button" onClick={() => { setSelectedVariant(variant); setVariantError(""); }} className={`flex items-center justify-between rounded-lg border px-3 py-3 text-left ${selectedVariant?.name === variant.name ? "border-brand bg-[#F5FFF6]" : "border-[#E6E6E6]"}`}><span className="text-[14px] font-medium">{variant.name}</span><span className="text-[14px] text-brand">${Number(variant.price).toFixed(2)}</span></button>)}
               </div>
               {variantError && <p role="alert" className="text-[13px] text-[#B42318]">{variantError}</p>}
             </div>}
@@ -259,18 +259,18 @@ export default function ProductDetail() {
                 <div className="h-10 flex items-center justify-between rounded-lg border border-[#D9D9D9] px-4">
                   <button type="button" aria-label="Decrease quantity" onClick={() => setQuantity((value) => Math.max(1, value - 1))} disabled={quantity === 1} className="text-[20px] disabled:opacity-40">−</button>
                   <span className="text-[16px]">{quantity}</span>
-                  <button type="button" aria-label="Increase quantity" onClick={() => setQuantity((value) => Math.min(available, value + 1))} disabled={quantity >= available} className="text-[20px] text-[#498467] disabled:opacity-40">+</button>
+                  <button type="button" aria-label="Increase quantity" onClick={() => setQuantity((value) => Math.min(available, value + 1))} disabled={quantity >= available} className="text-[20px] text-brand disabled:opacity-40">+</button>
                 </div>
               </div>}
             </div>
-            {soldOut ? <div className="w-full rounded-lg bg-[#E6E6E6] text-[#757575] text-center text-[16px] py-3">Sold Out</div> : vacationMode ? <div className="w-full rounded-lg bg-[#E6E6E6] text-[#757575] text-center text-[16px] py-3">Orders Paused</div> : <button type="button" onClick={() => { if (variants.length > 0 && !selectedVariant) { setVariantError("Choose an option before adding this item to your cart."); return; } addToCart(product, quantity, undefined, selectedVariant); }} className="w-full rounded-lg bg-[#498467] text-[#F5F5F5] text-[16px] py-3 border border-[#B2B2B2]">Add to Cart</button>}
+            {soldOut ? <div className="w-full rounded-lg bg-[#E6E6E6] text-[#757575] text-center text-[16px] py-3">Sold Out</div> : vacationMode ? <div className="w-full rounded-lg bg-[#E6E6E6] text-[#757575] text-center text-[16px] py-3">Orders Paused</div> : <button type="button" onClick={() => { if (variants.length > 0 && !selectedVariant) { setVariantError("Choose an option before adding this item to your cart."); return; } addToCart(product, quantity, undefined, selectedVariant); }} className="w-full rounded-lg bg-brand text-[#F5F5F5] text-[16px] py-3 border border-[#B2B2B2]">Add to Cart</button>}
           </>
         )}
 
         {product.availableForTrade && seller && (
           <div className="rounded-lg border border-[#D9D9D9] bg-white p-4 flex flex-col gap-3">
-            <div className="flex items-center gap-2 text-[16px] font-semibold text-[#498467]">
-              <OutlineIcon name="trade" size={18} className="text-[#498467]" />
+            <div className="flex items-center gap-2 text-[16px] font-semibold text-brand">
+              <OutlineIcon name="trade" size={18} className="text-brand" />
               <span>Trade Availability</span>
             </div>
             <p className="text-[14px] text-[#4F4F4F]">This seller is open to trade offers.</p>
@@ -282,14 +282,14 @@ export default function ProductDetail() {
               <button
                 type="button"
                 onClick={handleMessageSeller}
-                className="flex-1 rounded-lg bg-[#498467] py-2.5 text-[14px] font-medium text-[#F5F5F5]"
+                className="flex-1 rounded-lg bg-brand py-2.5 text-[14px] font-medium text-[#F5F5F5]"
               >
                 Message Seller
               </button>
               <button
                 type="button"
                 onClick={handleProposeTrade}
-                className="flex-1 rounded-lg border border-[#498467] py-2.5 text-[14px] font-medium text-[#498467]"
+                className="flex-1 rounded-lg border border-brand py-2.5 text-[14px] font-medium text-brand"
               >
                 Propose Trade
               </button>
@@ -334,7 +334,7 @@ export default function ProductDetail() {
           </h2>
           <button
             onClick={() => navigate(`/product/${product.id}/reviews`)}
-            className="text-[16px] text-[#498467]"
+            className="text-[16px] text-brand"
           >
             See all
           </button>
@@ -343,7 +343,7 @@ export default function ProductDetail() {
         {canReviewProduct(product.id) && (
           <button
             onClick={() => navigate(`/leave-review/${product.id}`)}
-            className="w-full rounded-lg bg-[#498467] text-[#F5F5F5] text-[16px] py-3"
+            className="w-full rounded-lg bg-brand text-[#F5F5F5] text-[16px] py-3"
           >
             Leave Review
           </button>
@@ -415,7 +415,7 @@ function PaymentMethodsList({ paymentSettings }) {
 
   return (
     <div className="rounded-lg bg-[#F5FFF6] p-3">
-      <div className="text-[12px] font-medium text-[#498467]">Accepted Payment Methods</div>
+      <div className="text-[12px] font-medium text-brand">Accepted Payment Methods</div>
       {methods.map((method) => (
         <div key={method} className="mt-1 text-[13px] text-[#4F4F4F]">• {methodLabels[method]}</div>
       ))}
@@ -433,8 +433,8 @@ function FulfillmentInfo({ paymentSettings }) {
 
   return (
     <div className="rounded-lg bg-[#F5FFF6] p-3">
-      <div className="text-[12px] font-medium text-[#498467]">Fulfillment</div>
-      <div className="mt-1 flex items-center gap-1 text-[13px] text-[#4F4F4F]"><OutlineIcon name="home" size={15} className="text-[#498467]" /> {label}</div>
+      <div className="text-[12px] font-medium text-brand">Fulfillment</div>
+      <div className="mt-1 flex items-center gap-1 text-[13px] text-[#4F4F4F]"><OutlineIcon name="home" size={15} className="text-brand" /> {label}</div>
     </div>
   );
 }

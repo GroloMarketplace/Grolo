@@ -14,7 +14,7 @@ export default function Privacy() {
       <Header title="Privacy Policy" onBack={returnToPreviousPage} hideProfile />
       <div className="flex-1 overflow-y-auto px-5 py-6 text-[14px] leading-6 text-[#4F5B51]">
         <div className="mx-auto max-w-md">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#498467]">Grolo Marketplace</p>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-brand">Grolo Marketplace</p>
           <h1 className="mt-2 text-2xl font-semibold text-[#202A21]">Privacy Policy</h1>
           <p className="mt-2 text-[13px] text-[#748074]">Last updated August 2026</p>
           <div className="mt-6 space-y-5">
@@ -24,7 +24,7 @@ export default function Privacy() {
             <section><h2 className="font-semibold text-[#202A21]">Your choices</h2><p className="mt-1">You can update your profile information and available privacy settings in Account Settings. You may contact Grolo support with questions about your information.</p></section>
             <section><h2 className="font-semibold text-[#202A21]">Security and retention</h2><p className="mt-1">We use reasonable safeguards for account information and retain information only as needed for marketplace operations, safety, legal obligations, and dispute resolution.</p></section>
           </div>
-          <button type="button" onClick={returnToPreviousPage} className="mt-8 h-12 w-full rounded-xl bg-[#498467] text-[15px] font-semibold text-white shadow-sm">I Agree</button>
+          <button type="button" onClick={returnToPreviousPage} className="mt-8 h-12 w-full rounded-xl bg-brand text-[15px] font-semibold text-white shadow-sm">I Agree</button>
         </div>
       </div>
     </MobileScreenLayout>

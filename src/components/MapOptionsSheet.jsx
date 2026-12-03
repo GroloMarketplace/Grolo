@@ -27,7 +27,7 @@ export default function MapOptionsSheet({ address, onClose }) {
         <h2 className="text-[18px] font-semibold">Open in Maps</h2>
         <div className="mt-3 flex flex-col">
           {MAP_OPTIONS.map((option) => (
-            <button key={option.label} type="button" onClick={() => openMap(option.getUrl)} className="border-b border-[#E6E6E6] py-3 text-left text-[15px] text-[#498467]">
+            <button key={option.label} type="button" onClick={() => openMap(option.getUrl)} className="border-b border-[#E6E6E6] py-3 text-left text-[15px] text-brand">
               📍 {option.label}
             </button>
           ))}

@@ -23,15 +23,15 @@ export default function AttachListingModal({ listings, selectedListingId, select
                     key={listing.id}
                     type="button"
                     onClick={() => setPendingIds((current) => checked ? current.filter((id) => id !== listing.id) : [...current, listing.id])}
-                    className={`flex items-center gap-3 rounded-lg border p-3 text-left ${checked ? "border-[#498467] bg-[#F5FFF6]" : "border-[#E6E6E6]"}`}
+                    className={`flex items-center gap-3 rounded-lg border p-3 text-left ${checked ? "border-brand bg-[#F5FFF6]" : "border-[#E6E6E6]"}`}
                   >
-                    <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${checked ? "border-[#498467] bg-[#498467]" : "border-[#828282]"}`}>
+                    <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${checked ? "border-brand bg-brand" : "border-[#828282]"}`}>
                       {checked && <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5 6.5-8" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
                     </span>
                     {listing.image && <img src={listing.image} alt={listing.name} className="h-10 w-10 rounded-lg object-cover" />}
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[14px] font-medium">{listing.name}</p>
-                      <p className="text-[12px] text-[#498467]">{formatListingPrice(listing)}</p>
+                      <p className="text-[12px] text-brand">{formatListingPrice(listing)}</p>
                       <TradeBadge listing={listing} compact className="mt-1" />
                     </div>
                   </button>
@@ -46,7 +46,7 @@ export default function AttachListingModal({ listings, selectedListingId, select
             type="button"
             disabled={!pendingListings.length}
             onClick={() => pendingListings.length && onSelect(pendingListings)}
-            className="flex-1 rounded-lg bg-[#498467] py-3 text-[14px] font-medium text-white disabled:opacity-50"
+            className="flex-1 rounded-lg bg-brand py-3 text-[14px] font-medium text-white disabled:opacity-50"
           >
             Attach Listings{pendingListings.length ? ` (${pendingListings.length})` : ""}
           </button>

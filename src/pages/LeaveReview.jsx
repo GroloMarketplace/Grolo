@@ -63,7 +63,7 @@ export default function LeaveReview() {
       <MobileScreenLayout>
         <Header title="Leave a Review" />
         <div className="overflow-y-auto flex-1 no-scrollbar px-6 py-12 flex flex-col items-center text-center">
-          <div className="w-20 h-20 rounded-full bg-[#498467] flex items-center justify-center mb-6">
+          <div className="w-20 h-20 rounded-full bg-brand flex items-center justify-center mb-6">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
               <path
                 d="M20 6L9 17l-5-5"
@@ -82,7 +82,7 @@ export default function LeaveReview() {
           </p>
           <button
             onClick={() => navigate(`/product/${product.id}`, { replace: true })}
-            className="w-full bg-[#498467] text-white py-3 rounded-lg font-medium text-[16px]"
+            className="w-full bg-brand text-white py-3 rounded-lg font-medium text-[16px]"
           >
             Return to Listing
           </button>
@@ -140,7 +140,7 @@ export default function LeaveReview() {
             onChange={(e) => setText(e.target.value)}
             rows="5"
             placeholder="Tell others about your experience"
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] resize-none text-[14px]"
+            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand resize-none text-[14px]"
             required
           />
         </div>
@@ -198,7 +198,7 @@ export default function LeaveReview() {
         <button
           type="submit"
           disabled={rating === 0}
-          className="w-full bg-[#498467] text-white py-3 rounded-lg font-medium text-[16px] disabled:opacity-50"
+          className="w-full bg-brand text-white py-3 rounded-lg font-medium text-[16px] disabled:opacity-50"
         >
           Submit Review
         </button>

@@ -46,12 +46,12 @@ export default function FoundingMember() {
           <section className="rounded-lg border border-[#E6E6E6] bg-white p-4">
             <h2 className="text-[18px] font-semibold text-[#1F2D27]">Founding Member Benefits</h2>
             <div className="mt-4 flex flex-col gap-4">
-              {benefits.map((benefit) => <div key={benefit.title} className="flex gap-3"><span className="mt-0.5 text-[17px] text-[#498467]">✓</span><div><h3 className="text-[14px] font-semibold text-[#1F2D27]">{benefit.title}</h3><p className="mt-1 text-[13px] leading-[140%] text-[#666]">{benefit.description}</p></div></div>)}
+              {benefits.map((benefit) => <div key={benefit.title} className="flex gap-3"><span className="mt-0.5 text-[17px] text-brand">✓</span><div><h3 className="text-[14px] font-semibold text-[#1F2D27]">{benefit.title}</h3><p className="mt-1 text-[13px] leading-[140%] text-[#666]">{benefit.description}</p></div></div>)}
             </div>
           </section>
           <section className="rounded-lg border border-[#E6E6E6] p-4 text-center">
-            {storeName && <div><div className="text-[11px] font-medium uppercase tracking-[0.4px] text-[#828282]">Store</div><div className="mt-1 text-[16px] font-semibold text-[#498467]">{storeName}</div></div>}
-            <div className="mt-4"><div className="text-[11px] font-medium uppercase tracking-[0.4px] text-[#828282]">Founding Member Since</div><div className="mt-1 text-[16px] font-semibold text-[#498467]">{memberSince}</div></div>
+            {storeName && <div><div className="text-[11px] font-medium uppercase tracking-[0.4px] text-[#828282]">Store</div><div className="mt-1 text-[16px] font-semibold text-brand">{storeName}</div></div>}
+            <div className="mt-4"><div className="text-[11px] font-medium uppercase tracking-[0.4px] text-[#828282]">Founding Member Since</div><div className="mt-1 text-[16px] font-semibold text-brand">{memberSince}</div></div>
           </section>
         </div>
       </div>

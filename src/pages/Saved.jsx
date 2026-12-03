@@ -89,7 +89,7 @@ export default function Saved() {
                       <ServiceCategoryLabel listing={product} />
                       <span className="text-[12px] text-[#828282]">{product.shop}</span>
                       <span className="text-[16px] font-semibold">{product.name}</span>
-                      <span className="text-[16px] font-semibold text-[#498467]">{formatListingPrice(product)}</span>
+                      <span className="text-[16px] font-semibold text-brand">{formatListingPrice(product)}</span>
                       <ReviewSummary product={product} />
                     </div>
                   </div>
@@ -149,9 +149,9 @@ function SavedContentCard({ item, event, promotion, onClick }) {
         <ServiceCategoryLabel listing={product} />
         <span className="text-[15px] font-semibold">{item.name}</span>
         <span className="line-clamp-2 text-[13px] leading-[130%] text-[#828282]">{item.description}</span>
-        {promotion && product && <><span className="text-[14px] font-semibold text-[#498467]">{formatListingPrice(product)}</span><ReviewSummary product={product} /></>}
+        {promotion && product && <><span className="text-[14px] font-semibold text-brand">{formatListingPrice(product)}</span><ReviewSummary product={product} /></>}
         {event && item.event && (
-          <span className="text-[12px] text-[#498467]">
+          <span className="text-[12px] text-brand">
             {formatLocation(item.event)} · {item.event.date}
           </span>
         )}

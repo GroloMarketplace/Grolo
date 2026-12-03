@@ -119,12 +119,12 @@ export default function Cart() {
           <Row label="Subtotal" value={`$${activeSubtotal.toFixed(2)}`} />
         </div>
         <div className="px-4 py-4">
-          {canCheckout ? <button type="button" onClick={handleCheckout} className="block w-full rounded-lg bg-[#498467] py-3.5 text-center text-[16px] font-medium text-white">Proceed to Checkout</button> : <button type="button" onClick={() => navigate("/")} className="w-full rounded-lg border border-[#498467] py-3.5 text-center text-[16px] font-medium text-[#498467]">Browse Local Listings</button>}
+          {canCheckout ? <button type="button" onClick={handleCheckout} className="block w-full rounded-lg bg-brand py-3.5 text-center text-[16px] font-medium text-white">Proceed to Checkout</button> : <button type="button" onClick={() => navigate("/")} className="w-full rounded-lg border border-brand py-3.5 text-center text-[16px] font-medium text-brand">Browse Local Listings</button>}
         </div>
       </div>
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden no-scrollbar">
         {activeItems.length === 0 && soldOutItems.length === 0 ? (
-          <div className="px-4 py-12 text-center"><h2 className="text-[20px] font-semibold">Your cart is empty.</h2><p className="mt-2 text-[14px] leading-[140%] text-[#828282]">Discover local products, services, and promotions from your community.</p><button type="button" onClick={() => navigate("/")} className="mt-5 rounded-lg bg-[#498467] px-5 py-3 text-[14px] font-medium text-white">Explore Community</button></div>
+          <div className="px-4 py-12 text-center"><h2 className="text-[20px] font-semibold">Your cart is empty.</h2><p className="mt-2 text-[14px] leading-[140%] text-[#828282]">Discover local products, services, and promotions from your community.</p><button type="button" onClick={() => navigate("/")} className="mt-5 rounded-lg bg-brand px-5 py-3 text-[14px] font-medium text-white">Explore Community</button></div>
         ) : <CartSection title="Active Cart Items">
           {storeGroups.map(([sellerId, storeItems]) => {
             const storeName = getCartItemStoreName(storeItems[0], listings) ?? sellers[sellerId]?.name ?? sellerId;
@@ -133,7 +133,7 @@ export default function Cart() {
               <div className="flex items-center justify-between gap-2">
                 <button type="button" onClick={() => navigate(`/seller/${sellerId}`)} className="text-left text-[14px] font-normal text-[#1E1E1E]">{storeName}</button>
                 {getSellerProfile(sellerId)?.vacationMode && <span className="text-[11px] font-medium text-[#4F4F4F]">Temporarily Closed</span>}
-                <button type="button" onClick={() => navigate(`/seller/${sellerId}`)} className="text-[14px] font-normal text-[#498467]">View Store <span aria-hidden="true" className="text-[16px] text-[#498467]">›</span></button>
+                <button type="button" onClick={() => navigate(`/seller/${sellerId}`)} className="text-[14px] font-normal text-brand">View Store <span aria-hidden="true" className="text-[16px] text-brand">›</span></button>
               </div>
               {getSellerProfile(sellerId)?.vacationMode && <div className="mt-3 rounded-lg bg-[#F5FFF6] p-3 text-[13px] text-[#4F4F4F]">This store is temporarily not accepting orders.</div>}
               <div className="mt-3 text-[12px] font-medium">ITEMS</div>
@@ -154,7 +154,7 @@ export default function Cart() {
                     <div className="mt-1 text-[12px] text-[#828282]">Listing Inventory: {getRealInventory(item)}</div>
                     <div className="mt-3 flex gap-3">
                       <button type="button" onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); removeCartItem(item); }} className="text-[12px] font-medium text-[#B42318]">Remove Item</button>
-                      <button type="button" onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); openProduct(item); }} className="text-[12px] font-medium text-[#498467]">View Listing</button>
+                      <button type="button" onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); openProduct(item); }} className="text-[12px] font-medium text-brand">View Listing</button>
                     </div>
                   </div>
                 </div>
@@ -213,15 +213,15 @@ function SavedForLaterCard({ item, available, onMove, onRemove, onViewListing, o
     <div role="link" tabIndex="0" className="flex cursor-pointer gap-3 rounded-lg border border-[#E6E6E6] p-3" onClick={(event) => { if (!event.target.closest("button")) openProduct(item); }} onKeyDown={(event) => { if ((event.key === "Enter" || event.key === " ") && !event.target.closest("button")) openProduct(item); }}>
       <img src={item.image} alt={item.name} className="h-20 w-20 rounded-lg object-cover" />
       <div className="min-w-0 flex-1">
-        <button type="button" onClick={(event) => { event.stopPropagation(); openProduct(item); }} className="block text-left text-[14px] font-medium text-[#498467]">{item.name}</button>
+        <button type="button" onClick={(event) => { event.stopPropagation(); openProduct(item); }} className="block text-left text-[14px] font-medium text-brand">{item.name}</button>
         <div className="mt-1 text-[13px] text-[#828282]">{formatCartPrice(item.price)}</div>
         {!item.variantName && <div className="mt-1 text-[12px] text-[#828282]">Listing Inventory: {available}</div>}
         {!canMoveToCart && <p className="mt-2 text-[12px] text-[#828282]">Still Sold Out</p>}
         <div className="mt-3 flex flex-wrap gap-3">
           {canMoveToCart ? (
-            <button type="button" onClick={onMove} className="text-[12px] font-medium text-[#498467]">Move to Cart</button>
+            <button type="button" onClick={onMove} className="text-[12px] font-medium text-brand">Move to Cart</button>
           ) : (
-            <button type="button" onClick={onViewListing} className="text-[12px] font-medium text-[#498467]">View Listing</button>
+            <button type="button" onClick={onViewListing} className="text-[12px] font-medium text-brand">View Listing</button>
           )}
           {item.variantName && <div className="text-[12px] text-[#4F4F4F]">Option: {item.variantName}</div>}
         <button type="button" onClick={onRemove} className="text-[12px] font-medium text-[#B42318]">Remove</button>
@@ -241,19 +241,19 @@ function CartItem({ item, pricing, updateQuantity, removeItem, saveForLater, ava
         <img src={item.image} alt={item.name} onClick={() => onProductClick("image")} className="h-[84px] w-[84px] cursor-pointer rounded-lg object-cover" />
         <div className="min-w-0 flex-1">
           <button type="button" onClick={(event) => { event.stopPropagation(); onProductClick("description"); }} className="block text-left text-[12px] text-black/50">{item.description}</button>
-          <button type="button" onClick={(event) => { event.stopPropagation(); onProductClick("title"); }} className="block text-left text-[14px] font-medium text-[#498467]">{item.name}</button>
+          <button type="button" onClick={(event) => { event.stopPropagation(); onProductClick("title"); }} className="block text-left text-[14px] font-medium text-brand">{item.name}</button>
           {item.variantName && <div className="mt-1 text-[13px] font-medium text-[#4F4F4F]">Option: {item.variantName}</div>}
           {!item.variantName && <div className="mt-1 text-[12px] text-[#828282]">Listing Inventory: {available}</div>}
           <div className="mt-2 flex items-center gap-2">
             <span className="text-[12px] text-black/50">Quantity</span>
             <button type="button" aria-label={`Decrease quantity of ${item.name}`} onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); updateQuantity(item.id, -1, Number(available)); }} disabled={item.quantity <= 1} className="flex h-7 w-7 items-center justify-center rounded border border-[#E6E6E6] text-[16px] disabled:opacity-40">−</button>
             <span className="min-w-5 text-center text-[14px]">{item.quantity}</span>
-            <button type="button" aria-label={`Increase quantity of ${item.name}`} onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); updateQuantity(item.id, 1, Number(available)); }} disabled={item.quantity >= Number(available)} className="flex h-7 w-7 items-center justify-center rounded border border-[#498467] text-[#498467] disabled:opacity-40">+</button>
+            <button type="button" aria-label={`Increase quantity of ${item.name}`} onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); updateQuantity(item.id, 1, Number(available)); }} disabled={item.quantity >= Number(available)} className="flex h-7 w-7 items-center justify-center rounded border border-brand text-brand disabled:opacity-40">+</button>
             <button type="button" aria-label={`Remove ${item.name} from cart`} onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); removeItem(); }} className="ml-1 flex h-7 w-7 items-center justify-center text-[#B42318]" title="Remove item">
               <OutlineIcon name="trash" size={18} />
             </button>
           </div>
-          <button type="button" onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); saveForLater(); }} className="mt-2 text-[12px] font-medium text-[#498467]">Save for Later</button>
+          <button type="button" onPointerDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); saveForLater(); }} className="mt-2 text-[12px] font-medium text-brand">Save for Later</button>
         </div>
         <button type="button" onClick={(event) => { event.stopPropagation(); onProductClick("price"); }} className="shrink-0 text-right text-[14px]">
           {hasDiscount && <span className="mr-1 text-[11px] text-[#828282] line-through">{formatCartPrice(originalPrice)}</span>}

@@ -35,14 +35,14 @@ function AuthPromptModal({ feature, onSignIn, onCreateAccount, onDismiss }) {
           <button
             type="button"
             onClick={onSignIn}
-            className="w-full rounded-lg bg-[#498467] py-3 text-[14px] font-medium text-white"
+            className="w-full rounded-lg bg-brand py-3 text-[14px] font-medium text-white"
           >
             Sign In
           </button>
           <button
             type="button"
             onClick={onCreateAccount}
-            className="w-full rounded-lg border border-[#498467] py-3 text-[14px] font-medium text-[#498467]"
+            className="w-full rounded-lg border border-brand py-3 text-[14px] font-medium text-brand"
           >
             Create Account
           </button>

@@ -146,8 +146,8 @@ export default function NotificationCenter() {
                       <button type="button" onClick={() => openNotification(notification)} className="w-full text-left active:scale-[0.99]">
                         <div className="flex items-center gap-3">
                           <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F1E9DE]">
-                            {avatar ? <img src={avatar} alt={`${actorName(notification)} avatar`} className="h-full w-full object-cover" /> : <span className="text-[15px] font-bold text-[#498467]">{notificationInitial(notification)}</span>}
-                            {!notification.read && <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#498467]" aria-label="Unread" />}
+                            {avatar ? <img src={avatar} alt={`${actorName(notification)} avatar`} className="h-full w-full object-cover" /> : <span className="text-[15px] font-bold text-brand">{notificationInitial(notification)}</span>}
+                            {!notification.read && <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-brand" aria-label="Unread" />}
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-start justify-between gap-3">
@@ -195,7 +195,7 @@ export default function NotificationCenter() {
             </section>
           ))}
         </div>
-        {hasMore && <button type="button" onClick={loadMore} disabled={loadingMore} className="mt-4 w-full rounded-lg border border-[#498467] py-3 text-[14px] font-medium text-[#498467] disabled:opacity-50">{loadingMore ? "Loading…" : "Load more"}</button>}
+        {hasMore && <button type="button" onClick={loadMore} disabled={loadingMore} className="mt-4 w-full rounded-lg border border-brand py-3 text-[14px] font-medium text-brand disabled:opacity-50">{loadingMore ? "Loading…" : "Load more"}</button>}
       </div>
     </div>
   );

@@ -59,13 +59,13 @@ export default function SellerStatuses() {
             const earned = earnedCodes.has(status.code);
             const current = status.code === currentCode;
             return (
-              <section key={status.code} className={`rounded-lg border p-4 ${current ? "border-[#498467] bg-[#F5FFF6]" : "border-[#E6E6E6] bg-white"}`}>
+              <section key={status.code} className={`rounded-lg border p-4 ${current ? "border-brand bg-[#F5FFF6]" : "border-[#E6E6E6] bg-white"}`}>
                 <div className="flex items-start gap-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white"><GroloStatusIcon name={status.icon} /></div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2"><h2 className="text-[16px] font-semibold">{status.name}</h2>{current && <span className="rounded-full bg-[#498467] px-2 py-0.5 text-[10px] font-semibold text-white">Current status</span>}{earned && !current && <span className="rounded-full bg-[#E8F5EA] px-2 py-0.5 text-[10px] font-semibold text-[#498467]">Earned</span>}{status.future && <span className="rounded-full bg-[#F5F5F5] px-2 py-0.5 text-[10px] font-semibold text-[#828282]">Coming soon</span>}</div>
+                    <div className="flex flex-wrap items-center gap-2"><h2 className="text-[16px] font-semibold">{status.name}</h2>{current && <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] font-semibold text-white">Current status</span>}{earned && !current && <span className="rounded-full bg-[#E8F5EA] px-2 py-0.5 text-[10px] font-semibold text-brand">Earned</span>}{status.future && <span className="rounded-full bg-[#F5F5F5] px-2 py-0.5 text-[10px] font-semibold text-[#828282]">Coming soon</span>}</div>
                     <p className="mt-2 text-[14px] leading-[140%] text-[#4F4F4F]">{status.description}</p>
-                    <div className="mt-3"><h3 className="text-[12px] font-semibold uppercase tracking-[0.3px] text-[#498467]">Qualification requirements</h3><ul className="mt-1 list-disc pl-4 text-[13px] leading-[150%] text-[#4F4F4F]">{status.requirements.map((requirement) => <li key={requirement}>{requirement}</li>)}</ul></div>
+                    <div className="mt-3"><h3 className="text-[12px] font-semibold uppercase tracking-[0.3px] text-brand">Qualification requirements</h3><ul className="mt-1 list-disc pl-4 text-[13px] leading-[150%] text-[#4F4F4F]">{status.requirements.map((requirement) => <li key={requirement}>{requirement}</li>)}</ul></div>
                   </div>
                 </div>
               </section>

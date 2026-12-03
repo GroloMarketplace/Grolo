@@ -56,7 +56,7 @@ export default function Profit() {
               type="button"
               onClick={() => setTab(item)}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-[14px] font-medium ${
-                tab === item ? "bg-[#498467] text-white" : "bg-[#F6F6F6] text-black"
+                tab === item ? "bg-brand text-white" : "bg-[#F6F6F6] text-black"
               }`}
             >
               {item}
@@ -104,7 +104,7 @@ function OverviewTab({ orders, productsSold, followers, communityStatus, progres
         <MetricCard label="Store Followers" value={followers} />
         <MetricCard label="Seller Status" value={<InteractiveStatusBadge status={communityStatus} prominent className="mt-0 flex-col gap-1 text-center" />} valueClassName="text-center" />
       </div>
-      {communityStatus.nextLevel && <section className="mt-4 rounded-lg border border-[#E0E0E0] bg-white p-4"><h2 className="text-[16px] font-semibold">Progress to {communityStatus.nextLevel.name}</h2><div className="mt-3 flex flex-col gap-3">{progressItems.map(({ key, label, target, value }) => <div key={key}><div className="flex justify-between text-[12px]"><span>{label}</span><span className="font-medium text-[#498467]">{Math.min(value, target)} / {target}</span></div><div className="mt-1 h-1.5 rounded-full bg-[#E6E6E6]"><div className="h-full rounded-full bg-[#498467]" style={{ width: `${Math.min((value / target) * 100, 100)}%` }} /></div></div>)}</div></section>}
+      {communityStatus.nextLevel && <section className="mt-4 rounded-lg border border-[#E0E0E0] bg-white p-4"><h2 className="text-[16px] font-semibold">Progress to {communityStatus.nextLevel.name}</h2><div className="mt-3 flex flex-col gap-3">{progressItems.map(({ key, label, target, value }) => <div key={key}><div className="flex justify-between text-[12px]"><span>{label}</span><span className="font-medium text-brand">{Math.min(value, target)} / {target}</span></div><div className="mt-1 h-1.5 rounded-full bg-[#E6E6E6]"><div className="h-full rounded-full bg-brand" style={{ width: `${Math.min((value / target) * 100, 100)}%` }} /></div></div>)}</div></section>}
     </div>
   );
 }
@@ -159,7 +159,7 @@ function MetricCard({ label, value, valueClassName = "" }) {
   return (
     <div className="flex min-h-[112px] flex-col justify-between rounded-lg border border-[#E0E0E0] bg-white p-4">
       <div className="text-[13px] font-medium text-[#4F4F4F]">{label}</div>
-      <div className={`break-words text-[22px] font-semibold leading-[120%] text-[#498467] ${valueClassName}`}>{value}</div>
+      <div className={`break-words text-[22px] font-semibold leading-[120%] text-brand ${valueClassName}`}>{value}</div>
     </div>
   );
 }
@@ -167,15 +167,15 @@ function MetricCard({ label, value, valueClassName = "" }) {
 function OrdersChart() {
   return (
     <svg viewBox="0 0 311 160" className="mt-3 h-40 w-full" role="img" aria-label="Orders this month chart">
-      <polyline fill="none" stroke="#498467" strokeWidth="3" strokeLinecap="round" points="0,132 70,104 145,116 220,54 301,76" />
+      <polyline fill="none" stroke="#098863" strokeWidth="3" strokeLinecap="round" points="0,132 70,104 145,116 220,54 301,76" />
       <polygon fill="url(#ordersGradient)" points="0,132 70,104 145,116 220,54 301,76 301,160 0,160" />
       <defs>
         <linearGradient id="ordersGradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#498467" stopOpacity="0.15" />
-          <stop offset="100%" stopColor="#498467" stopOpacity="0" />
+          <stop offset="0%" stopColor="#098863" stopOpacity="0.15" />
+          <stop offset="100%" stopColor="#098863" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <circle cx="301" cy="76" r="4" fill="#498467" />
+      <circle cx="301" cy="76" r="4" fill="#098863" />
     </svg>
   );
 }

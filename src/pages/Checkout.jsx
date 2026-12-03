@@ -60,7 +60,7 @@ export default function Checkout() {
                 <div className="mt-1 text-[13px] text-[#828282]">{storeItems.reduce((sum, item) => sum + item.quantity, 0)} Items</div>
                 {vacationMode && <div className="mt-1 text-[12px] font-medium text-[#4F4F4F]">This store is temporarily not accepting orders.</div>}
               </div>
-              {vacationMode ? <span className="text-[13px] text-[#828282]">Checkout unavailable</span> : <Link to={`/checkout/${sellerId}`} onClick={(event) => { event.preventDefault(); event.stopPropagation(); handleStoreClick(); }} className="text-[24px] text-[#498467]">›</Link>}
+              {vacationMode ? <span className="text-[13px] text-[#828282]">Checkout unavailable</span> : <Link to={`/checkout/${sellerId}`} onClick={(event) => { event.preventDefault(); event.stopPropagation(); handleStoreClick(); }} className="text-[24px] text-brand">›</Link>}
             </div>
           );
         })}

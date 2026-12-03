@@ -3,7 +3,7 @@ import { useEvents } from "../context/EventContext";
 
 export function EventAttendanceCount({ eventId, className = "" }) {
   const { getAttendeeCount } = useEvents();
-  return <span className={`text-[12px] text-[#498467] ${className}`}>👥 {getAttendeeCount(eventId)} Attending</span>;
+  return <span className={`text-[12px] text-brand ${className}`}>👥 {getAttendeeCount(eventId)} Attending</span>;
 }
 
 export default function EventRsvp({ eventId }) {
@@ -31,7 +31,7 @@ export default function EventRsvp({ eventId }) {
       <button
         type="button"
         onClick={handleToggle}
-        className={`mt-3 w-full rounded-lg py-2.5 text-[14px] font-medium ${attending ? "border border-[#498467] bg-[#F5FFF6] text-[#498467]" : "bg-[#498467] text-white"}`}
+        className={`mt-3 w-full rounded-lg py-2.5 text-[14px] font-medium ${attending ? "border border-brand bg-[#F5FFF6] text-brand" : "bg-brand text-white"}`}
       >
         {attending ? "✅ Attending" : "I'm Attending!"}
       </button>

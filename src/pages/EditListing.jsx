@@ -13,12 +13,12 @@ function VariantEditor({ variants, onChange }) {
     <div className="mb-4 rounded-lg border border-[#E6E6E6] p-3">
       <div className="flex items-center justify-between gap-3">
         <div><p className="text-[14px] font-medium">Variants <span className="font-normal text-[#828282]">(optional)</span></p><p className="mt-1 text-[12px] text-[#828282]">Offer package sizes or options with their own prices.</p></div>
-        <button type="button" onClick={() => onChange([...variants, { name: "", price: "" }])} className="shrink-0 text-[13px] font-medium text-[#498467]">Add variant</button>
+        <button type="button" onClick={() => onChange([...variants, { name: "", price: "" }])} className="shrink-0 text-[13px] font-medium text-brand">Add variant</button>
       </div>
       {variants.length > 0 && <div className="mt-3 flex flex-col gap-2">
         {variants.map((variant, index) => <div key={`variant-${index}`} className="flex items-end gap-2">
-          <label className="min-w-0 flex-1"><span className="mb-1 block text-[12px] text-[#828282]">Option Name</span><input value={variant.name} onChange={(event) => updateVariant(index, "name", event.target.value)} placeholder="e.g. Half Dozen" className="w-full rounded-lg border border-[#E6E6E6] px-3 py-2 text-[14px] outline-none focus:border-[#498467]" /></label>
-          <label className="w-28"><span className="mb-1 block text-[12px] text-[#828282]">Price</span><input type="number" min="0.01" step="0.01" value={variant.price} onChange={(event) => updateVariant(index, "price", event.target.value)} placeholder="0.00" className="w-full rounded-lg border border-[#E6E6E6] px-3 py-2 text-[14px] outline-none focus:border-[#498467]" /></label>
+          <label className="min-w-0 flex-1"><span className="mb-1 block text-[12px] text-[#828282]">Option Name</span><input value={variant.name} onChange={(event) => updateVariant(index, "name", event.target.value)} placeholder="e.g. Half Dozen" className="w-full rounded-lg border border-[#E6E6E6] px-3 py-2 text-[14px] outline-none focus:border-brand" /></label>
+          <label className="w-28"><span className="mb-1 block text-[12px] text-[#828282]">Price</span><input type="number" min="0.01" step="0.01" value={variant.price} onChange={(event) => updateVariant(index, "price", event.target.value)} placeholder="0.00" className="w-full rounded-lg border border-[#E6E6E6] px-3 py-2 text-[14px] outline-none focus:border-brand" /></label>
           <button type="button" aria-label={`Remove variant ${index + 1}`} onClick={() => onChange(variants.filter((_, variantIndex) => variantIndex !== index))} className="h-9 px-2 text-[18px] text-[#B42318]">×</button>
         </div>)}
       </div>}
@@ -270,7 +270,7 @@ export default function EditListing() {
               type="checkbox"
               checked={availableForTrade}
               onChange={(e) => setAvailableForTrade(e.target.checked)}
-              className="h-4 w-4 accent-[#498467]"
+              className="h-4 w-4 accent-brand"
             />
             Open to Trade
           </label>
@@ -281,7 +281,7 @@ export default function EditListing() {
                 type="text"
                 value={desiredTradeItems}
                 onChange={(e) => setDesiredTradeItems(e.target.value)}
-                className="w-full rounded-lg border border-[#E6E6E6] px-4 py-3 text-[14px] outline-none focus:border-[#498467]"
+                className="w-full rounded-lg border border-[#E6E6E6] px-4 py-3 text-[14px] outline-none focus:border-brand"
                 placeholder="e.g. Tomatoes, herbs, honey"
               />
             </div>
@@ -314,7 +314,7 @@ export default function EditListing() {
           </button>
           <button
             onClick={handleSave}
-            className="flex-1 py-3 rounded-lg text-[14px] font-medium bg-[#498467] text-white"
+            className="flex-1 py-3 rounded-lg text-[14px] font-medium bg-brand text-white"
           >
             Save Changes
           </button>

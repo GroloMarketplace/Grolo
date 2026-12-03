@@ -206,7 +206,7 @@ export default function SellerProfile() {
                 </svg>
                 <span className="text-[14px] font-semibold">{average}</span>
               </div>
-              <button type="button" onClick={() => navigate("/my-shop/reviews")} className="text-[14px] text-[#828282] hover:text-[#498467]">({count} reviews)</button>
+              <button type="button" onClick={() => navigate("/my-shop/reviews")} className="text-[14px] text-[#828282] hover:text-brand">({count} reviews)</button>
               <span className="text-[14px] text-[#828282]">•</span>
               <span className="flex items-center gap-1 text-[14px] text-[#828282]"><OutlineIcon name="users" size={14} />{getFollowerCount(profileSellerId)} followers</span>
             </div>
@@ -220,15 +220,15 @@ export default function SellerProfile() {
                 disabled={!profileSellerId}
                 className={`flex-1 py-2.5 rounded-lg text-[14px] font-medium ${
                   isFollowing(profileSellerId)
-                    ? "bg-[#498467] text-white"
-                    : "bg-[#498467] text-white"
+                    ? "bg-brand text-white"
+                    : "bg-brand text-white"
                 }`}
               >
                 {isFollowing(profileSellerId) ? "Following" : "Follow Store"}
               </button>
               <button 
                 onClick={handleMessageClick}
-                className="flex-1 border border-[#498467] text-[#498467] py-2.5 rounded-lg text-[14px] font-medium"
+                className="flex-1 border border-brand text-brand py-2.5 rounded-lg text-[14px] font-medium"
               >
                 Message
               </button>
@@ -245,12 +245,12 @@ export default function SellerProfile() {
                   type="button"
                   onClick={() => handleTabChange(index)}
                   className={`relative flex-1 py-3 text-[14px] font-semibold ${
-                    activeTab === index ? "text-[#498467]" : "text-black/40"
+                    activeTab === index ? "text-brand" : "text-black/40"
                   }`}
                 >
                   {tab}
                   {activeTab === index && (
-                    <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#498467]" />
+                    <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-brand" />
                   )}
                 </button>
               ))}
@@ -279,14 +279,14 @@ function FulfillmentAvailability({ methods }) {
   const pickup = methods.includes("pickup");
   const delivery = methods.includes("delivery");
   const label = pickup && delivery ? "Pickup & Local Delivery" : pickup ? "Pickup Only" : "Delivery Only";
-  return <p className="mt-1 flex items-center gap-1 text-[14px] text-black"><span className="text-[#498467]"><OutlineIcon name={delivery && !pickup ? "sales" : "home"} size={16} /></span> {label}</p>;
+  return <p className="mt-1 flex items-center gap-1 text-[14px] text-black"><span className="text-brand"><OutlineIcon name={delivery && !pickup ? "sales" : "home"} size={16} /></span> {label}</p>;
 }
 
 function PaymentMethodsList({ paymentSettings }) {
   const { methods } = paymentSettings;
   return (
     <div className="mt-3 rounded-lg bg-[#F5FFF6] p-3">
-      <div className="text-[12px] font-medium text-[#498467]">Accepted Payment Methods</div>
+      <div className="text-[12px] font-medium text-brand">Accepted Payment Methods</div>
       {methods.includes("cash") && <div className="mt-1 text-[13px] text-[#4F4F4F]">Cash · Pay at pickup</div>}
       {methods.includes("etransfer") && <div className="mt-1 text-[13px] text-[#4F4F4F]">E-Transfer Available</div>}
       <div className="mt-1 text-[12px] text-[#828282]">Credit/Debit (Coming Soon)</div>
@@ -335,7 +335,7 @@ function ListingsTab({ sellerId, products, navigate }) {
                 </div>
                 <ServiceCategoryLabel listing={product} className="mt-2 block" />
                 <span className="mt-1 block text-[14px] font-medium">{product.name}</span>
-                <span className="mt-0.5 block text-[16px] font-semibold text-[#498467]">{formatListingPrice(product)}</span>
+                <span className="mt-0.5 block text-[16px] font-semibold text-brand">{formatListingPrice(product)}</span>
               </button>
             ))}
           </div>
@@ -357,7 +357,7 @@ function ListingSection({ title, count, products, navigate, onCategory }) {
             </div>
             <ServiceCategoryLabel listing={product} className="mt-2 block" />
             <span className="mt-1 block text-[14px] font-medium">{product.name}</span>
-            <span className="mt-0.5 block text-[16px] font-semibold text-[#498467]">{formatListingPrice(product)}</span>
+            <span className="mt-0.5 block text-[16px] font-semibold text-brand">{formatListingPrice(product)}</span>
           </button>
         );
       })}

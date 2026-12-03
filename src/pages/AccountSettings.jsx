@@ -186,7 +186,7 @@ function SellerAccountSettings() {
               <Field label="Shop Name" value={name} onChange={setName} />
               <label className="flex flex-col gap-2 text-[14px] font-medium">
                 Store Description
-                <textarea value={description} onChange={(event) => setDescription(event.target.value)} placeholder={defaultDescription} rows={4} className="resize-none rounded-lg border border-[#E0E0E0] px-3 py-3 text-[14px] font-normal outline-none focus:border-[#498467]" />
+                <textarea value={description} onChange={(event) => setDescription(event.target.value)} placeholder={defaultDescription} rows={4} className="resize-none rounded-lg border border-[#E0E0E0] px-3 py-3 text-[14px] font-normal outline-none focus:border-brand" />
               </label>
               <LocationAutocomplete label="Primary Location" value={location} location={locationDetails} onChange={(value) => { setLocationDetails(value); setLocation(friendlyLocation(value)); }} placeholder="Search neighborhood, city, or postal code" />
             </Section>
@@ -196,14 +196,14 @@ function SellerAccountSettings() {
                 <ReputationStatusPill status={reputationSnapshot?.sellerStatus ?? { currentStatus: "new_seller" }} audience="seller" onClick={() => navigate("/seller-statuses")} />
                 <FoundingMemberBadge sellerId={SELLER_ID} ownerId={user?.id} foundingMember={profile.foundingMember} />
                 <div><div className="text-[12px] text-[#828282]">Read-only seller status</div></div>
-                <button type="button" onClick={() => navigate(`/founding-member/${encodeURIComponent(user?.id ?? SELLER_ID)}`)} className="ml-auto text-[12px] font-medium text-[#498467]">View Benefits <span aria-hidden="true">›</span></button>
+                <button type="button" onClick={() => navigate(`/founding-member/${encodeURIComponent(user?.id ?? SELLER_ID)}`)} className="ml-auto text-[12px] font-medium text-brand">View Benefits <span aria-hidden="true">›</span></button>
               </div>
             </Section>
 
 
             <Section title="Vacation Mode">
-              <div className="flex items-center justify-between rounded-lg bg-[#F5FFF6] p-3"><div><div className="text-[14px] font-medium">Vacation Mode</div><div className="text-[12px] text-[#828282]">Pause new orders while keeping your store visible</div></div><button type="button" role="switch" aria-checked={vacationMode} onClick={() => setVacationMode((current) => !current)} className={`relative h-7 w-12 rounded-full transition-colors ${vacationMode ? "bg-[#498467]" : "bg-[#D9D9D9]"}`}><span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${vacationMode ? "translate-x-6" : "translate-x-1"}`} /></button></div>
-              {vacationMode && <><label className="flex flex-col gap-2 text-[14px] font-medium">Vacation Message<textarea value={vacationMessage} onChange={(event) => setVacationMessage(event.target.value)} placeholder="Let customers know when you'll be back or how they can reach you." rows={4} className="resize-none rounded-lg border border-[#E0E0E0] px-3 py-3 text-[14px] font-normal outline-none focus:border-[#498467]" /></label><Field label="Return Date" type="date" value={returnDate} onChange={setReturnDate} /></>}
+              <div className="flex items-center justify-between rounded-lg bg-[#F5FFF6] p-3"><div><div className="text-[14px] font-medium">Vacation Mode</div><div className="text-[12px] text-[#828282]">Pause new orders while keeping your store visible</div></div><button type="button" role="switch" aria-checked={vacationMode} onClick={() => setVacationMode((current) => !current)} className={`relative h-7 w-12 rounded-full transition-colors ${vacationMode ? "bg-brand" : "bg-[#D9D9D9]"}`}><span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${vacationMode ? "translate-x-6" : "translate-x-1"}`} /></button></div>
+              {vacationMode && <><label className="flex flex-col gap-2 text-[14px] font-medium">Vacation Message<textarea value={vacationMessage} onChange={(event) => setVacationMessage(event.target.value)} placeholder="Let customers know when you'll be back or how they can reach you." rows={4} className="resize-none rounded-lg border border-[#E0E0E0] px-3 py-3 text-[14px] font-normal outline-none focus:border-brand" /></label><Field label="Return Date" type="date" value={returnDate} onChange={setReturnDate} /></>}
             </Section>
 
             <Section title="Payment Methods">
@@ -221,7 +221,7 @@ function SellerAccountSettings() {
             </Section>
 
             <Section title="Store Snapshot">
-              <div className="grid grid-cols-2 gap-3">{[["Followers", snapshot.followers], ["Listings", snapshot.listings], ["Average Rating", snapshot.rating], ["Products Sold", snapshot.productsSold]].map(([label, value]) => <div key={label} className="rounded-lg bg-[#F5FFF6] p-3"><div className="text-[20px] font-semibold text-[#498467]">{value}</div><div className="text-[12px] text-[#828282]">{label}</div></div>)}</div>
+              <div className="grid grid-cols-2 gap-3">{[["Followers", snapshot.followers], ["Listings", snapshot.listings], ["Average Rating", snapshot.rating], ["Products Sold", snapshot.productsSold]].map(([label, value]) => <div key={label} className="rounded-lg bg-[#F5FFF6] p-3"><div className="text-[20px] font-semibold text-brand">{value}</div><div className="text-[12px] text-[#828282]">{label}</div></div>)}</div>
             </Section>
 
             <Section title="Notifications">
@@ -230,7 +230,7 @@ function SellerAccountSettings() {
             </Section>
 
             <div className="flex flex-col gap-2">
-              <SaveButton status={saveStatus} onClick={handleSave} className="w-full rounded-lg bg-[#498467] py-3 text-[16px] font-medium text-white" />
+              <SaveButton status={saveStatus} onClick={handleSave} className="w-full rounded-lg bg-brand py-3 text-[16px] font-medium text-white" />
             </div>
           </div>
         </div>
@@ -323,7 +323,7 @@ function BuyerAccountSettings() {
 
             <Section title="Basic Information">
               <Field label="Display Name" value={displayName} onChange={setDisplayName} />
-              <label className="flex flex-col gap-2 text-[14px] font-medium">Bio (optional)<textarea value={bio} onChange={(event) => setBio(event.target.value)} rows={3} className="resize-none rounded-lg border border-[#E0E0E0] px-3 py-3 text-[14px] font-normal outline-none focus:border-[#498467]" /></label>
+              <label className="flex flex-col gap-2 text-[14px] font-medium">Bio (optional)<textarea value={bio} onChange={(event) => setBio(event.target.value)} rows={3} className="resize-none rounded-lg border border-[#E0E0E0] px-3 py-3 text-[14px] font-normal outline-none focus:border-brand" /></label>
               <LocationAutocomplete label="Location (optional)" value={location} location={locationDetails} onChange={(value) => { setLocationDetails(value); setLocation(friendlyLocation(value)); }} placeholder="Search neighborhood, city, or postal code" />
             </Section>
 
@@ -336,13 +336,13 @@ function BuyerAccountSettings() {
                 {settings.locationPermission !== "enabled" && (
                   <p className="mt-2 text-[12px] text-[#828282]">Location access disabled. Enable location services for more accurate local discovery.</p>
                 )}
-                <button type="button" onClick={handleRefreshLocation} className="mt-3 rounded-lg border border-[#498467] px-3 py-2 text-[13px] font-medium text-[#498467]">Refresh My Location</button>
-                {locationStatus && <p className="mt-2 text-[12px] text-[#498467]">{locationStatus}</p>}
+                <button type="button" onClick={handleRefreshLocation} className="mt-3 rounded-lg border border-brand px-3 py-2 text-[13px] font-medium text-brand">Refresh My Location</button>
+                {locationStatus && <p className="mt-2 text-[12px] text-brand">{locationStatus}</p>}
               </div>
               <div>
                 <div className="text-[14px] font-medium">Discovery Radius</div>
                 <p className="mt-1 text-[12px] text-[#828282]">Choose how far from your location you'd like to discover businesses, listings, services, events, promotions, and community activity.</p>
-                <select value={String(locationRadius)} onChange={(event) => setLocationRadius(event.target.value === "Infinity" ? Infinity : Number(event.target.value))} className="mt-3 w-full rounded-lg border border-[#E0E0E0] px-3 py-3 text-[14px] outline-none focus:border-[#498467]">
+                <select value={String(locationRadius)} onChange={(event) => setLocationRadius(event.target.value === "Infinity" ? Infinity : Number(event.target.value))} className="mt-3 w-full rounded-lg border border-[#E0E0E0] px-3 py-3 text-[14px] outline-none focus:border-brand">
                   {LOCATION_RADIUS_OPTIONS.map((radius) => <option key={String(radius)} value={String(radius)}>{discoveryRadiusLabel(radius)}</option>)}
                 </select>
               </div>
@@ -352,20 +352,20 @@ function BuyerAccountSettings() {
               <div className="rounded-lg bg-[#F5FFF6] p-4">
                 <div className="text-[14px] font-medium">Ready to share what you do?</div>
                 <div className="mt-1 text-[12px] text-[#828282]">Open a store to unlock your seller profile, listings, orders, and dashboard.</div>
-                <button type="button" onClick={() => navigate("/open-store")} className="mt-3 rounded-lg bg-[#498467] px-4 py-2 text-[13px] font-medium text-white">Open a Store</button>
+                <button type="button" onClick={() => navigate("/open-store")} className="mt-3 rounded-lg bg-brand px-4 py-2 text-[13px] font-medium text-white">Open a Store</button>
               </div>
             </Section>}
 
             <Section title="Buyer Status">
               <div className="flex items-center gap-3 rounded-lg bg-[#F5FFF6] p-3">
                 <ReputationStatusPill status={status} />
-                <div><div className="text-[12px] font-medium text-[#498467]">Buyer Status</div></div>
-                <button type="button" onClick={() => navigate("/community-impact")} className="ml-auto text-[12px] font-medium text-[#498467]">View Progress <span aria-hidden="true">›</span></button>
+                <div><div className="text-[12px] font-medium text-brand">Buyer Status</div></div>
+                <button type="button" onClick={() => navigate("/community-impact")} className="ml-auto text-[12px] font-medium text-brand">View Progress <span aria-hidden="true">›</span></button>
               </div>
             </Section>
 
             <Section title="Profile Snapshot">
-              <div className="grid grid-cols-2 gap-3">{[["Businesses Supported", buyerSnapshot.businessesSupported], ["Reviews Written", buyerSnapshot.reviewsWritten], ["Events Attended", buyerSnapshot.eventsAttended], ["Completed Trades", buyerSnapshot.tradesCompleted]].map(([label, value]) => <div key={label} className="rounded-lg bg-[#F5FFF6] p-3"><div className="text-[20px] font-semibold text-[#498467]">{value}</div><div className="text-[12px] text-[#828282]">{label}</div></div>)}</div>
+              <div className="grid grid-cols-2 gap-3">{[["Businesses Supported", buyerSnapshot.businessesSupported], ["Reviews Written", buyerSnapshot.reviewsWritten], ["Events Attended", buyerSnapshot.eventsAttended], ["Completed Trades", buyerSnapshot.tradesCompleted]].map(([label, value]) => <div key={label} className="rounded-lg bg-[#F5FFF6] p-3"><div className="text-[20px] font-semibold text-brand">{value}</div><div className="text-[12px] text-[#828282]">{label}</div></div>)}</div>
             </Section>
 
             <Section title="Notification Settings">
@@ -374,7 +374,7 @@ function BuyerAccountSettings() {
             </Section>
 
             <Section title="Privacy & Safety">
-              <button type="button" onClick={() => navigate("/blocked-users")} className="flex w-full items-center justify-between rounded-lg bg-[#F5FFF6] p-3 text-left text-[14px] font-medium text-[#498467]">Blocked Users <span aria-hidden="true">›</span></button>
+              <button type="button" onClick={() => navigate("/blocked-users")} className="flex w-full items-center justify-between rounded-lg bg-[#F5FFF6] p-3 text-left text-[14px] font-medium text-brand">Blocked Users <span aria-hidden="true">›</span></button>
             </Section>
 
             <Section title="Privacy">
@@ -382,10 +382,10 @@ function BuyerAccountSettings() {
             </Section>
 
             <Section title="Privacy & Safety">
-              <button type="button" onClick={() => navigate("/blocked-users")} className="flex w-full items-center justify-between rounded-lg bg-[#F5FFF6] p-3 text-left text-[14px] font-medium text-[#498467]">Blocked Users <span aria-hidden="true">›</span></button>
+              <button type="button" onClick={() => navigate("/blocked-users")} className="flex w-full items-center justify-between rounded-lg bg-[#F5FFF6] p-3 text-left text-[14px] font-medium text-brand">Blocked Users <span aria-hidden="true">›</span></button>
             </Section>
 
-            <div className="flex flex-col gap-2"><SaveButton status={saveStatus} onClick={handleSave} className="w-full rounded-lg bg-[#498467] py-3 text-[16px] font-medium text-white" /></div>
+            <div className="flex flex-col gap-2"><SaveButton status={saveStatus} onClick={handleSave} className="w-full rounded-lg bg-brand py-3 text-[16px] font-medium text-white" /></div>
           </div>
         </div>
       </MobileScreenLayout>
@@ -400,7 +400,7 @@ function Section({ title, children }) {
 }
 
 function Field({ label, value, onChange, type = "text", placeholder, prefix, suffix, step }) {
-  return <label className="flex flex-col gap-2 text-[14px] font-medium">{label}<div className="relative"><span className={prefix ? "absolute left-3 top-1/2 -translate-y-1/2 text-[#828282]" : "hidden"}>{prefix}</span><input type={type} value={value} onChange={(event) => onChange(type === "number" ? event.target.value : event.target.value)} placeholder={placeholder} step={step} className={`w-full rounded-lg border border-[#E0E0E0] px-3 py-3 text-[14px] font-normal outline-none focus:border-[#498467] ${prefix ? "pl-7" : ""} ${suffix ? "pr-10" : ""}`} />{suffix && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[13px] text-[#828282]">{suffix}</span>}</div></label>;
+  return <label className="flex flex-col gap-2 text-[14px] font-medium">{label}<div className="relative"><span className={prefix ? "absolute left-3 top-1/2 -translate-y-1/2 text-[#828282]" : "hidden"}>{prefix}</span><input type={type} value={value} onChange={(event) => onChange(type === "number" ? event.target.value : event.target.value)} placeholder={placeholder} step={step} className={`w-full rounded-lg border border-[#E0E0E0] px-3 py-3 text-[14px] font-normal outline-none focus:border-brand ${prefix ? "pl-7" : ""} ${suffix ? "pr-10" : ""}`} />{suffix && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[13px] text-[#828282]">{suffix}</span>}</div></label>;
 }
 
 function PushPermissionButton({ status, onStatusChange }) {
@@ -408,17 +408,17 @@ function PushPermissionButton({ status, onStatusChange }) {
     const permission = await requestNativePushPermission({ openSettingsOnDenied: true });
     onStatusChange(permission === "granted" ? "Notifications enabled" : permission === "denied" ? "Notifications are disabled. Enable them in system settings." : "Push notifications are available in the mobile app.");
   };
-  return <div className="mt-3 rounded-lg bg-[#F5FFF6] p-3"><div className="flex items-center justify-between gap-3"><div><div className="text-[13px] font-medium">Push notifications</div><div className="text-[11px] text-[#828282]">Receive alerts even when Grolo is closed.</div></div><button type="button" onClick={request} className="rounded-lg border border-[#498467] px-3 py-2 text-[12px] font-medium text-[#498467]">Enable</button></div>{status && <p className="mt-2 text-[11px] text-[#4F4F4F]">{status}</p>}</div>;
+  return <div className="mt-3 rounded-lg bg-[#F5FFF6] p-3"><div className="flex items-center justify-between gap-3"><div><div className="text-[13px] font-medium">Push notifications</div><div className="text-[11px] text-[#828282]">Receive alerts even when Grolo is closed.</div></div><button type="button" onClick={request} className="rounded-lg border border-brand px-3 py-2 text-[12px] font-medium text-brand">Enable</button></div>{status && <p className="mt-2 text-[11px] text-[#4F4F4F]">{status}</p>}</div>;
 }
 
 function Checkbox({ label, checked, onChange }) {
-  return <label className="flex items-center gap-3 text-[14px] font-medium"><input type="checkbox" checked={checked} onChange={onChange} className="h-4 w-4 accent-[#498467]" />{label}</label>;
+  return <label className="flex items-center gap-3 text-[14px] font-medium"><input type="checkbox" checked={checked} onChange={onChange} className="h-4 w-4 accent-brand" />{label}</label>;
 }
 
 function FileButton({ label, accept, onChange }) {
-  return <label className="inline-flex cursor-pointer rounded-lg border border-[#498467] px-3 py-2 text-center text-[12px] font-medium text-[#498467]"><input type="file" accept={accept} onChange={onChange} className="hidden" />{label}</label>;
+  return <label className="inline-flex cursor-pointer rounded-lg border border-brand px-3 py-2 text-center text-[12px] font-medium text-brand"><input type="file" accept={accept} onChange={onChange} className="hidden" />{label}</label>;
 }
 
 function UploadProgress({ progress, stage }) {
-  return <div className="w-full max-w-[240px] text-center text-[11px] text-[#687368]"><div className="mb-1 h-1.5 overflow-hidden rounded-full bg-[#E6E6E6]"><div className="h-full rounded-full bg-[#498467] transition-all" style={{ width: `${progress}%` }} /></div>{stage}</div>;
+  return <div className="w-full max-w-[240px] text-center text-[11px] text-[#687368]"><div className="mb-1 h-1.5 overflow-hidden rounded-full bg-[#E6E6E6]"><div className="h-full rounded-full bg-brand transition-all" style={{ width: `${progress}%` }} /></div>{stage}</div>;
 }

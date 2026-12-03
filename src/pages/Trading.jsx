@@ -45,7 +45,7 @@ export default function Trading() {
                 key={direction}
                 type="button"
                 onClick={() => setTradeDirection(direction)}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium ${tradeDirection === direction ? "bg-[#498467] text-white" : "bg-[#F5F5F5] text-[#828282]"}`}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium ${tradeDirection === direction ? "bg-brand text-white" : "bg-[#F5F5F5] text-[#828282]"}`}
               >
                 {direction}
               </button>
@@ -56,7 +56,7 @@ export default function Trading() {
                 key={type}
                 type="button"
                 onClick={() => setTradeType(type)}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium ${tradeType === type ? "bg-[#498467] text-white" : "bg-[#F5F5F5] text-[#828282]"}`}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium ${tradeType === type ? "bg-brand text-white" : "bg-[#F5F5F5] text-[#828282]"}`}
               >
                 {type}
               </button>
@@ -107,17 +107,17 @@ function TradeListingCard({ product, navigate }) {
         <img src={product.image} alt={product.name} className="h-[180px] w-full object-cover" />
         <div className="flex flex-col gap-1 p-3">
           <h3 className="text-[18px] font-semibold">{product.name}</h3>
-          <p className="text-[14px] text-[#498467]">{seller?.name ?? product.shop}</p>
+          <p className="text-[14px] text-brand">{seller?.name ?? product.shop}</p>
           <CompactReputationHeader snapshot={reputationSnapshot} audience="seller" className="mt-1 max-w-full" />
           <DistanceLabel content={product} />
           <div className="mt-2 rounded-lg bg-[#F5FFF6] p-3">
-            <p className="text-[12px] font-medium text-[#498467]">Looking For</p>
+            <p className="text-[12px] font-medium text-brand">Looking For</p>
             <p className="mt-1 whitespace-pre-wrap text-[14px]">{product.desiredTradeItems}</p>
           </div>
         </div>
       </button>
       <div className="px-3 pb-3">
-        <button type="button" onClick={handleProposeTrade} className="w-full rounded-lg bg-[#498467] py-2.5 text-[14px] font-medium text-white">Propose Trade</button>
+        <button type="button" onClick={handleProposeTrade} className="w-full rounded-lg bg-brand py-2.5 text-[14px] font-medium text-white">Propose Trade</button>
       </div>
     </article>
   );

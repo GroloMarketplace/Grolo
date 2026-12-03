@@ -121,7 +121,7 @@ export default function StoreCheckout() {
             metadata: { attempt_id: attempt.attemptId },
           });
           navigate("/order-confirmation", { state: { checkoutAttempt: attempt } });
-        }} className="w-full rounded-lg bg-[#498467] py-3.5 text-[16px] font-medium text-white">Place Order</button>}
+        }} className="w-full rounded-lg bg-brand py-3.5 text-[16px] font-medium text-white">Place Order</button>}
       </div></div>
       {showMapSheet && <MapOptionsSheet address={pickupAddress} onClose={() => setShowMapSheet(false)} />}
     </MobileScreenLayout>
@@ -129,14 +129,14 @@ export default function StoreCheckout() {
 }
 
 function PickupLocation({ settings, onMap }) {
-  return <section className="rounded-lg border border-[#E6E6E6] p-3"><h2 className="text-[18px] font-semibold">Pickup Location</h2><p className="mt-2 flex items-center gap-1 text-[14px]"><OutlineIcon name="home" size={15} className="text-[#498467]" /> {settings.pickupLocation}</p>{settings.pickupNotes && <p className="mt-2 text-[13px] text-[#828282]">{settings.pickupNotes}</p>}<button type="button" onClick={onMap} className="mt-3 text-[14px] font-medium text-[#498467]">View on Map ›</button></section>;
+  return <section className="rounded-lg border border-[#E6E6E6] p-3"><h2 className="text-[18px] font-semibold">Pickup Location</h2><p className="mt-2 flex items-center gap-1 text-[14px]"><OutlineIcon name="home" size={15} className="text-brand" /> {settings.pickupLocation}</p>{settings.pickupNotes && <p className="mt-2 text-[13px] text-[#828282]">{settings.pickupNotes}</p>}<button type="button" onClick={onMap} className="mt-3 text-[14px] font-medium text-brand">View on Map ›</button></section>;
 }
 function DeliveryInformation({ settings, address, onAddress }) {
-  return <section className="rounded-lg border border-[#E6E6E6] p-3"><h2 className="text-[18px] font-semibold">Delivery Information</h2><div className="mt-2 flex flex-col gap-1 text-[14px] text-[#4F4F4F]"><div>Delivery Radius: {settings.deliveryRadius} km</div><div>Delivery Fee: ${settings.deliveryFee.toFixed(2)}</div></div><div className="mt-3 border-t border-[#E6E6E6] pt-3"><div className="text-[14px] font-medium">Delivery Address</div>{address ? <><DeliveryAddressSummary address={address} /><button type="button" onClick={onAddress} className="mt-2 text-[14px] font-medium text-[#498467]">Edit Address</button></> : <button type="button" onClick={onAddress} className="mt-2 w-full rounded-lg border border-[#498467] py-2.5 text-[14px] font-medium text-[#498467]">Add Delivery Address</button>}</div></section>;
+  return <section className="rounded-lg border border-[#E6E6E6] p-3"><h2 className="text-[18px] font-semibold">Delivery Information</h2><div className="mt-2 flex flex-col gap-1 text-[14px] text-[#4F4F4F]"><div>Delivery Radius: {settings.deliveryRadius} km</div><div>Delivery Fee: ${settings.deliveryFee.toFixed(2)}</div></div><div className="mt-3 border-t border-[#E6E6E6] pt-3"><div className="text-[14px] font-medium">Delivery Address</div>{address ? <><DeliveryAddressSummary address={address} /><button type="button" onClick={onAddress} className="mt-2 text-[14px] font-medium text-brand">Edit Address</button></> : <button type="button" onClick={onAddress} className="mt-2 w-full rounded-lg border border-brand py-2.5 text-[14px] font-medium text-brand">Add Delivery Address</button>}</div></section>;
 }
 
 function DeliveryAddressSummary({ address }) {
-  return <div className="mt-2 text-[13px] text-[#4F4F4F]"><div className="flex items-center gap-1"><OutlineIcon name="home" size={15} className="text-[#498467]" /> {address.streetAddress}{address.unit ? `, ${address.unit}` : ""}</div><div>{address.city}, {address.province} {address.postalCode}</div></div>;
+  return <div className="mt-2 text-[13px] text-[#4F4F4F]"><div className="flex items-center gap-1"><OutlineIcon name="home" size={15} className="text-brand" /> {address.streetAddress}{address.unit ? `, ${address.unit}` : ""}</div><div>{address.city}, {address.province} {address.postalCode}</div></div>;
 }
 
 function useStoreFulfillment(initial) {

@@ -135,13 +135,13 @@ export default function OrderTracking() {
               return (
                 <div key={label} className="flex gap-3">
                   <div className="flex w-6 shrink-0 flex-col items-center">
-                    <div className={`flex h-6 w-6 items-center justify-center rounded-full border ${completed || current ? "border-[#498467]" : "border-[#D9D9D9]"} ${completed ? "bg-[#498467] text-white" : current ? "bg-[#498467]" : "bg-white"}`}>
+                    <div className={`flex h-6 w-6 items-center justify-center rounded-full border ${completed || current ? "border-brand" : "border-[#D9D9D9]"} ${completed ? "bg-brand text-white" : current ? "bg-brand" : "bg-white"}`}>
                       {completed ? "✓" : current ? <span className="h-2.5 w-2.5 rounded-full bg-white" /> : null}
                     </div>
-                    {index < steps.length - 1 && <div className={`h-12 w-0.5 ${index < currentIndex ? "bg-[#498467]" : "bg-[#D9D9D9]"}`} />}
+                    {index < steps.length - 1 && <div className={`h-12 w-0.5 ${index < currentIndex ? "bg-brand" : "bg-[#D9D9D9]"}`} />}
                   </div>
                   <div className="pb-5">
-                    <div className={`text-[14px] font-semibold ${completed || current ? "text-[#498467]" : "text-black/50"}`}>{label}</div>
+                    <div className={`text-[14px] font-semibold ${completed || current ? "text-brand" : "text-black/50"}`}>{label}</div>
                     <p className="mt-0.5 text-[13px] text-[#828282]">{description}</p>
                   </div>
                 </div>
@@ -169,9 +169,9 @@ export default function OrderTracking() {
         {isReadyForPickup && (
           <section className="mt-2 rounded-lg bg-[#F5FFF6] p-4">
             <h2 className="text-[18px] font-semibold">Pickup Information</h2>
-            <div className="mt-3 text-[14px]"><div className="font-medium">Pickup Location</div><div className="mt-1 flex items-center gap-1 text-[#4F4F4F]"><OutlineIcon name="home" size={15} className="text-[#498467]" /> {settings.pickupLocation}</div></div>
+            <div className="mt-3 text-[14px]"><div className="font-medium">Pickup Location</div><div className="mt-1 flex items-center gap-1 text-[#4F4F4F]"><OutlineIcon name="home" size={15} className="text-brand" /> {settings.pickupLocation}</div></div>
             <div className="mt-3 text-[14px]"><div className="font-medium">Pickup Notes</div><div className="mt-1 text-[#4F4F4F]">{settings.pickupNotes || "Text when arriving"}</div></div>
-            <button type="button" onClick={() => setShowMapSheet(true)} className="mt-3 text-[14px] font-medium text-[#498467]">View on Map <span aria-hidden="true">›</span></button>
+            <button type="button" onClick={() => setShowMapSheet(true)} className="mt-3 text-[14px] font-medium text-brand">View on Map <span aria-hidden="true">›</span></button>
           </section>
         )}
 
@@ -179,13 +179,13 @@ export default function OrderTracking() {
           <div className="flex w-full gap-3">
             {isCancelled ? (
               <>
-                <button type="button" onClick={() => navigate(`/seller/${seller.id}`)} className="flex-1 rounded-lg border border-[#498467] py-3 text-[14px] font-medium text-[#498467]">View Store <span aria-hidden="true">›</span></button>
-                <button type="button" onClick={() => navigate("/")} className="flex-1 rounded-lg bg-[#498467] py-3 text-[14px] font-medium text-white">Continue Shopping</button>
+                <button type="button" onClick={() => navigate(`/seller/${seller.id}`)} className="flex-1 rounded-lg border border-brand py-3 text-[14px] font-medium text-brand">View Store <span aria-hidden="true">›</span></button>
+                <button type="button" onClick={() => navigate("/")} className="flex-1 rounded-lg bg-brand py-3 text-[14px] font-medium text-white">Continue Shopping</button>
               </>
             ) : (
               <>
-                <button type="button" onClick={handleMessageSeller} className="flex-1 rounded-lg border border-[#498467] py-3 text-[14px] font-medium text-[#498467]">Message Seller</button>
-                <button type="button" onClick={() => navigate(`/seller/${seller.id}`)} className="flex-1 rounded-lg bg-[#498467] py-3 text-[14px] font-medium text-white">View Store <span aria-hidden="true">›</span></button>
+                <button type="button" onClick={handleMessageSeller} className="flex-1 rounded-lg border border-brand py-3 text-[14px] font-medium text-brand">Message Seller</button>
+                <button type="button" onClick={() => navigate(`/seller/${seller.id}`)} className="flex-1 rounded-lg bg-brand py-3 text-[14px] font-medium text-white">View Store <span aria-hidden="true">›</span></button>
               </>
             )}
           </div>

@@ -119,7 +119,7 @@ export default function MapView() {
           className="absolute -translate-x-1/2 -translate-y-1/2"
           style={{ left: "50%", top: "50%" }}
         >
-          <span className="block w-3 h-3 rounded-full bg-[#498467] border-2 border-white shadow" />
+          <span className="block w-3 h-3 rounded-full bg-brand border-2 border-white shadow" />
         </div>
 
         {selected && (
@@ -143,7 +143,7 @@ export default function MapView() {
                     ×
                   </button>
                 </div>
-                <div className="text-[12px] text-[#498467] font-medium">
+                <div className="text-[12px] text-brand font-medium">
                   {selected.item.category}
                 </div>
                 {selected.item.lines.filter(Boolean).map((line) => (
@@ -168,7 +168,7 @@ export default function MapView() {
                 </div>
                 <button
                   onClick={selected.item.onOpen}
-                  className="w-full mt-2 bg-[#498467] text-white py-2 rounded-lg text-[12px] font-medium"
+                  className="w-full mt-2 bg-brand text-white py-2 rounded-lg text-[12px] font-medium"
                 >
                   {selected.item.action}
                 </button>
@@ -185,7 +185,7 @@ export default function MapView() {
             key={f}
             onClick={() => setFilter(f)}
             className={`px-3 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap ${
-              filter === f ? "bg-[#498467] text-white" : "bg-[#F5F5F5] text-black"
+              filter === f ? "bg-brand text-white" : "bg-[#F5F5F5] text-black"
             }`}
           >
             {f}
@@ -224,7 +224,7 @@ export default function MapView() {
                     <div className="text-[14px] font-medium truncate">
                       {item.title}
                     </div>
-                    <div className="text-[12px] text-[#498467] font-medium">
+                    <div className="text-[12px] text-brand font-medium">
                       {item.category}
                     </div>
                     {item.lines.filter(Boolean).map((line) => (
@@ -254,7 +254,7 @@ export default function MapView() {
                 </button>
                 <button
                   onClick={item.onOpen}
-                  className="w-full mt-3 bg-[#498467] text-white py-2.5 rounded-lg text-[14px] font-medium"
+                  className="w-full mt-3 bg-brand text-white py-2.5 rounded-lg text-[14px] font-medium"
                 >
                   {item.action}
                 </button>
@@ -326,7 +326,7 @@ function Pin({ active, kind }) {
     >
       <span
         className={`w-8 h-8 rounded-full flex items-center justify-center shadow border-2 border-white ${
-          active ? "bg-[#02542D]" : "bg-[#498467]"
+          active ? "bg-[#02542D]" : "bg-brand"
         }`}
       >
         {kind === "event" ? (
@@ -358,7 +358,7 @@ function Pin({ active, kind }) {
       </span>
       <span
         className={`w-0 h-0 border-l-4 border-r-4 border-t-[6px] border-l-transparent border-r-transparent ${
-          active ? "border-t-[#02542D]" : "border-t-[#498467]"
+          active ? "border-t-[#02542D]" : "border-t-brand"
         }`}
       />
     </span>

@@ -33,11 +33,11 @@ export default function ProfileSwitcher() {
         aria-label={`Switch profile mode, currently ${isSeller ? "Seller" : "Buyer"}`}
         aria-expanded={open}
       >
-        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${isSeller ? "bg-[#E4F1E7] text-[#2F7658]" : "bg-[#F1F5F2] text-[#498467]"}`}>
+        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${isSeller ? "bg-[#E4F1E7] text-[#2F7658]" : "bg-[#F1F5F2] text-brand"}`}>
           <ModeIcon aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
         </span>
         <span className="min-w-0 truncate">{username}</span>
-        <ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 text-[#498467] transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={2} />
+        <ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 text-brand transition-transform ${open ? "rotate-180" : ""}`} strokeWidth={2} />
       </button>
       {open && (
         <div className="absolute left-1/2 top-10 z-50 min-w-[210px] -translate-x-1/2 rounded-2xl border border-[#DCEBE0] bg-white p-2 text-left shadow-[0_8px_24px_rgba(31,90,69,0.14)]">
@@ -56,11 +56,11 @@ function ProfileOption({ icon: Icon, label, active, onClick }) {
       onClick={onClick}
       className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[14px] transition-colors ${active ? "bg-[#F1F8F2] font-semibold text-[#2F7658]" : "text-[#4F5F56] hover:bg-[#F7FBF8]"}`}
     >
-      <span className={`flex h-8 w-8 items-center justify-center rounded-full ${active ? "bg-white text-[#498467]" : "bg-[#F5F8F5] text-[#789083]"}`}>
+      <span className={`flex h-8 w-8 items-center justify-center rounded-full ${active ? "bg-white text-brand" : "bg-[#F5F8F5] text-[#789083]"}`}>
         <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
       </span>
       <span className="flex-1">{label}</span>
-      {active && <Check aria-hidden="true" className="h-4 w-4 text-[#498467]" strokeWidth={2.5} />}
+      {active && <Check aria-hidden="true" className="h-4 w-4 text-brand" strokeWidth={2.5} />}
     </button>
   );
 }

@@ -120,7 +120,7 @@ function CategoryProductCard({ product, onProduct }) {
         <button
           type="button"
           onClick={() => navigate(`/seller/${product.sellerId}`)}
-          className="truncate text-left text-[12px] text-[#498467]"
+          className="truncate text-left text-[12px] text-brand"
         >
           {seller?.name ?? product.shop}
         </button>
@@ -129,7 +129,7 @@ function CategoryProductCard({ product, onProduct }) {
           {product.name}
         </Link>
         <div className="flex items-center gap-1 text-[12px] text-[#828282]">
-          <span className="text-[#498467]">★</span>
+          <span className="text-brand">★</span>
           <span>{Number.isFinite(Number(product.rating)) && Number(product.rating) > 0 ? Number(product.rating).toFixed(1) : "New"}</span>
           {product.reviewCount && <span>({product.reviewCount})</span>}
         </div>

@@ -266,17 +266,17 @@ export default function Feed() {
             key={t}
             onClick={() => handleTabChange(t)}
             className={`text-[14px] font-semibold tracking-[-0.28px] relative ${
-              tab === t ? "text-[#498467]" : "text-black/40"
+              tab === t ? "text-brand" : "text-black/40"
             }`}
           >
             {t}
-            {tab === t && <div className="absolute -bottom-2.5 left-0 right-0 h-0.5 bg-[#498467]" />}
+            {tab === t && <div className="absolute -bottom-2.5 left-0 right-0 h-0.5 bg-brand" />}
           </button>
         ))}
         <button type="button" onClick={() => requireAuth(() => navigate("/notifications", { state: { fromTab: tab } }), "view notifications")} aria-label="Notifications" className="absolute right-4 p-1">
           <span className={`relative block ${totalUnreadNotifications > 0 ? "animate-pulse" : ""}`}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21V11m0 0C8 11 5 8.5 5 4c4.5 0 7 2.5 7 7Zm0 2c0-5 3-8 8-8 0 4.5-3 8-8 8Z" stroke="#498467" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            {totalUnreadNotifications > 0 && <span className="absolute -right-1 -top-1 flex h-2 min-w-2 items-center justify-center rounded-full bg-[#498467] px-0.5 text-[8px] font-bold text-white">{totalUnreadNotifications > 9 ? "9+" : totalUnreadNotifications}</span>}
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21V11m0 0C8 11 5 8.5 5 4c4.5 0 7 2.5 7 7Zm0 2c0-5 3-8 8-8 0 4.5-3 8-8 8Z" stroke="#098863" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            {totalUnreadNotifications > 0 && <span className="absolute -right-1 -top-1 flex h-2 min-w-2 items-center justify-center rounded-full bg-brand px-0.5 text-[8px] font-bold text-white">{totalUnreadNotifications > 9 ? "9+" : totalUnreadNotifications}</span>}
           </span>
         </button>
       </div>
@@ -294,11 +294,11 @@ export default function Feed() {
           <div
             role="status"
             aria-live="polite"
-            className="flex items-center justify-center overflow-hidden text-[#498467] transition-[height] duration-150"
+            className="flex items-center justify-center overflow-hidden text-brand transition-[height] duration-150"
             style={{ height: `${isRefreshing ? 64 : refreshDistance}px` }}
           >
             <div className="flex flex-col items-center gap-1 text-[12px] font-medium">
-              <span className={isRefreshing ? "animate-spin text-[#498467]" : "text-[#498467]"}><OutlineIcon name="sprout" size={20} /></span>
+              <span className={isRefreshing ? "animate-spin text-brand" : "text-brand"}><OutlineIcon name="sprout" size={20} /></span>
               <span>{isRefreshing ? "Loading fresh local content..." : "Pull to refresh"}</span>
             </div>
           </div>
@@ -353,7 +353,7 @@ export default function Feed() {
           }}
         />
       )}
-      {feedToast && <div className="pointer-events-none absolute bottom-20 left-1/2 z-[90] -translate-x-1/2 rounded-full bg-[#498467] px-4 py-2 text-[13px] font-medium text-white shadow-lg">{feedToast}</div>}
+      {feedToast && <div className="pointer-events-none absolute bottom-20 left-1/2 z-[90] -translate-x-1/2 rounded-full bg-brand px-4 py-2 text-[13px] font-medium text-white shadow-lg">{feedToast}</div>}
     </MobileScreenLayout>
   );
 }
@@ -457,10 +457,10 @@ function CommunityFeed({ filter, followedSellers, followedSellerIds, interactedS
             key={item}
             type="button"
             onClick={() => changeFilter(item)}
-            className={`relative shrink-0 py-1 text-[14px] font-semibold ${filter === item ? "text-[#498467]" : "text-black/40"}`}
+            className={`relative shrink-0 py-1 text-[14px] font-semibold ${filter === item ? "text-brand" : "text-black/40"}`}
           >
             {item}
-            {filter === item && <span className="absolute -bottom-2 left-0 right-0 h-0.5 bg-[#498467]" />}
+            {filter === item && <span className="absolute -bottom-2 left-0 right-0 h-0.5 bg-brand" />}
           </button>
         ))}
         </div>
@@ -544,7 +544,7 @@ function ListingFeedCard({ product, onOpenDetail, onShare }) {
         <div className="flex min-w-0 items-center gap-2">
           <button type="button" onPointerDown={(event) => event.stopPropagation()} onClick={openStore} className="flex min-w-0 items-center gap-2 text-left">
             <img src={seller?.avatar ?? ""} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" />
-            <span className="truncate text-[14px] font-semibold text-[#498467]">{seller?.name ?? product.shop}</span>
+            <span className="truncate text-[14px] font-semibold text-brand">{seller?.name ?? product.shop}</span>
             <OfficialBadge accountId={product.sellerId} />
           </button>
           <FoundingMemberBadge sellerId={product.sellerId} iconOnly />
@@ -561,7 +561,7 @@ function ListingFeedCard({ product, onOpenDetail, onShare }) {
       </button>
       <button type="button" onClick={openProduct} className="mt-2 block text-left">
         <h3 className="text-[16px] font-semibold">{product.name}</h3>
-        {hasDiscount ? <p className="text-[14px] text-[#498467]">${discountedPrice.toFixed(2)} <span className="text-[11px] text-[#828282] line-through">${originalPrice.toFixed(2)}</span></p> : <p className="text-[14px] text-[#498467]">{formatListingPrice(product)}</p>}
+        {hasDiscount ? <p className="text-[14px] text-brand">${discountedPrice.toFixed(2)} <span className="text-[11px] text-[#828282] line-through">${originalPrice.toFixed(2)}</span></p> : <p className="text-[14px] text-brand">{formatListingPrice(product)}</p>}
         <TradeBadge listing={product} compact className="mt-1" />
       </button>
       <ReviewSummary product={product} onClick={openReviews} />
@@ -591,7 +591,7 @@ function PromotionFeedCard({ promotion, product, onOpenDetail, onShare }) {
       <div className="flex items-center justify-between gap-2 px-4 pt-4">
         <button type="button" onClick={openSeller} className="flex min-w-0 items-center gap-2 text-left">
           <img src={seller.avatar ?? ""} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" />
-          <span className="truncate text-[14px] font-semibold text-[#498467]">{storeName}</span>
+          <span className="truncate text-[14px] font-semibold text-brand">{storeName}</span>
           <OfficialBadge accountId={promotion.sellerId} />
         </button>
       </div>
@@ -600,14 +600,14 @@ function PromotionFeedCard({ promotion, product, onOpenDetail, onShare }) {
       </div>
       <VacationBadge sellerId={promotion.sellerId} />
       <button type="button" onClick={openDestination} className="group relative mt-3 block h-[210px] w-full overflow-hidden text-left">
-        {heroImage ? <img src={heroImage} alt={isStorePromotion ? storeName || "Featured store" : product.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" /> : <div className="flex h-full w-full items-center justify-center bg-[#EAF5ED] text-[#498467]"><Store aria-hidden="true" className="h-16 w-16" strokeWidth={1.3} /></div>}
+        {heroImage ? <img src={heroImage} alt={isStorePromotion ? storeName || "Featured store" : product.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" /> : <div className="flex h-full w-full items-center justify-center bg-[#EAF5ED] text-brand"><Store aria-hidden="true" className="h-16 w-16" strokeWidth={1.3} /></div>}
         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
       </button>
       <div className="p-4 pt-3">
         <h2 className="text-[20px] font-semibold tracking-[-0.3px]">{promotion.title}</h2>
         {storeLocation && <DistanceLabel content={{ ...(product ?? promotion), location: storeLocation }} className="mt-2" />}
         <p className="mt-2 text-[12px] font-medium uppercase tracking-[0.4px] text-[#6B756F]">{promotionUrgencyLabel(promotion)}</p>
-        <div className="mt-4 flex items-center justify-between gap-4"><button type="button" onClick={openDestination} className="rounded-xl bg-[#498467] px-4 py-2.5 text-[13px] font-semibold text-white shadow-[0_3px_8px_rgba(73,132,103,0.18)]">View Promotion</button><div className="flex gap-4">{savedItem && <SaveButton savedItem={savedItem} />}<ShareButton onClick={() => onShare(menuContent, undefined)} /></div></div>
+        <div className="mt-4 flex items-center justify-between gap-4"><button type="button" onClick={openDestination} className="rounded-xl bg-brand px-4 py-2.5 text-[13px] font-semibold text-white shadow-[0_3px_8px_rgba(9,136,99,0.18)]">View Promotion</button><div className="flex gap-4">{savedItem && <SaveButton savedItem={savedItem} />}<ShareButton onClick={() => onShare(menuContent, undefined)} /></div></div>
       </div>
     </article>
   );
@@ -628,7 +628,7 @@ function AttachedListingCard({ product, onOpenDetail }) {
         {product.image && <img src={product.image} alt={product.name} className="h-12 w-12 shrink-0 rounded-lg object-cover" />}
         <div className="min-w-0 flex-1">
           <p className="truncate text-[14px] font-semibold">{product.name}</p>
-          <p className="text-[13px] text-[#498467]">{formatListingPrice(product)}</p>
+          <p className="text-[13px] text-brand">{formatListingPrice(product)}</p>
           <p className="text-[12px] text-[#828282]">Seller: {seller?.name ?? product.shop}</p>
           <TradeBadge listing={product} compact className="mt-1" />
         </div>
@@ -638,7 +638,7 @@ function AttachedListingCard({ product, onOpenDetail }) {
 }
 
 function ShareButton({ onClick }) {
-  return <button type="button" aria-label="Share" onClick={(event) => { event.stopPropagation(); onClick(event); }} className="flex items-center gap-1 text-[12px] text-[#498467]"><svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M18.33 1.67 9.17 10.83M9.17 10.83 1.67 7.5l16.66-5.83-5.83 16.66-3.33-7.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>Share</button>;
+  return <button type="button" aria-label="Share" onClick={(event) => { event.stopPropagation(); onClick(event); }} className="flex items-center gap-1 text-[12px] text-brand"><svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M18.33 1.67 9.17 10.83M9.17 10.83 1.67 7.5l16.66-5.83-5.83 16.66-3.33-7.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>Share</button>;
 }
 
 function SaveButton({ savedItem }) {
@@ -650,7 +650,7 @@ function SaveButton({ savedItem }) {
       aria-label={saved ? "Remove from Saved Items" : "Save product"}
       aria-pressed={saved}
       onClick={(event) => { event.stopPropagation(); toggleSaved([savedItem]); }}
-      className={`flex items-center gap-1 text-[12px] ${saved ? "text-[#498467]" : "text-[#4F4F4F]"}`}
+      className={`flex items-center gap-1 text-[12px] ${saved ? "text-brand" : "text-[#4F4F4F]"}`}
     >
       <OutlineIcon name="heart" size={16} fill={saved ? "currentColor" : "none"} />
       {saved ? "Saved" : "Save"}
@@ -724,7 +724,7 @@ function EventPost({ event, onOpenDetail, onComment, onShare }) {
             <div className="flex min-w-0 max-w-full items-center gap-1 overflow-hidden whitespace-nowrap">
               <button
                 onClick={openSeller}
-                className="min-w-0 truncate text-left text-[14px] font-semibold text-[#498467] hover:underline"
+                className="min-w-0 truncate text-left text-[14px] font-semibold text-brand hover:underline"
               >
                 {seller?.name}
               </button>
@@ -918,12 +918,12 @@ function Post({ post, stacked, onOpenDetail, onComment, onShare }) {
       <div className="flex min-w-0 max-w-full items-center gap-1 overflow-hidden whitespace-nowrap">
         <button
           onClick={handleSellerClick}
-          className="min-w-0 truncate text-left text-[14px] font-semibold text-[#498467] hover:underline"
+          className="min-w-0 truncate text-left text-[14px] font-semibold text-brand hover:underline"
         >
           {sellerName}
         </button>
         <OfficialBadge accountId={post.sellerId ?? post.authorId} />
-        {officialAnnouncement && <span className="shrink-0 rounded-full bg-[#E8F5EA] px-2 py-0.5 text-[11px] font-medium text-[#498467]">Official</span>}
+        {officialAnnouncement && <span className="shrink-0 rounded-full bg-[#E8F5EA] px-2 py-0.5 text-[11px] font-medium text-brand">Official</span>}
         <FoundingMemberBadge sellerId={post.sellerId} iconOnly />
         <span className="shrink-0 text-[14px] text-[#B56576]">in {displayPostClassification(post.classification)}</span>
       </div>
@@ -1004,8 +1004,8 @@ function EngagementRow({
       <IconCount label={showNonCommentCounts ? likes : null} onClick={onLike} ariaLabel="Like" active={liked}>
         <path
           d="M17.37 3.84a4.13 4.13 0 0 0-6.49-.5L10 4.22l-.88-.88a4.13 4.13 0 0 0-6.13 5.5l.63.88L10 17.19l6.48-6.48.63-.88a4.13 4.13 0 0 0 .26-6.49Z"
-          stroke={liked ? "#498467" : "black"}
-          fill={liked ? "#498467" : "none"}
+          stroke={liked ? "#098863" : "black"}
+          fill={liked ? "#098863" : "none"}
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -1023,7 +1023,7 @@ function EngagementRow({
       <IconCount label={showNonCommentCounts ? reposts : null} onClick={onRepost} ariaLabel="Regrow" active={reposted}>
         <path
           d="M5.83 7.5 2.5 4.17 5.83.83M2.5 4.17h11.67a3.33 3.33 0 0 1 3.33 3.33v1.67M14.17 12.5l3.33 3.33-3.33 3.34M17.5 15.83H5.83A3.33 3.33 0 0 1 2.5 12.5v-1.66"
-          stroke={reposted ? "#498467" : "#1E1E1E"}
+          stroke={reposted ? "#098863" : "#1E1E1E"}
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -1246,7 +1246,7 @@ export function Notifications() {
               onClick={() => handleTabChange(index)}
               className={`rounded-full border px-3.5 py-1.5 text-[14px] font-medium ${
                 activeTab === index
-                  ? "border-transparent bg-[#498467] text-white"
+                  ? "border-transparent bg-brand text-white"
                   : "border-[#E6E6E6] bg-white text-black"
               }`}
             >
@@ -1305,7 +1305,7 @@ export function Notifications() {
                     className="h-12 w-12 rounded-full object-cover transition-opacity hover:opacity-80"
                   />
                 </button>
-                <span className="pointer-events-none absolute left-0 top-8 h-1.5 w-1.5 rounded-full bg-[#498467]" />
+                <span className="pointer-events-none absolute left-0 top-8 h-1.5 w-1.5 rounded-full bg-brand" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline gap-1">
@@ -1313,7 +1313,7 @@ export function Notifications() {
                     type="button"
                     onClick={() => handleProfileClick(n)}
                     disabled={!actorUserId}
-                    className="text-[14px] font-medium text-[#498467] hover:underline disabled:cursor-default disabled:no-underline"
+                    className="text-[14px] font-medium text-brand hover:underline disabled:cursor-default disabled:no-underline"
                   >
                     {n.name}
                   </button>
@@ -1337,7 +1337,7 @@ export function Notifications() {
                           type="button"
                           aria-label={likedComments.has(n.id) ? "Unlike comment" : "Like comment"}
                           onClick={() => toggleCommentLike(n)}
-                          className={`flex min-h-8 items-center gap-1 px-1 text-[17px] transition-transform active:scale-125 ${likedComments.has(n.id) ? "text-[#498467]" : "text-black/60"}`}
+                          className={`flex min-h-8 items-center gap-1 px-1 text-[17px] transition-transform active:scale-125 ${likedComments.has(n.id) ? "text-brand" : "text-black/60"}`}
                         >
                           <span aria-hidden="true">{likedComments.has(n.id) ? "♥" : "♡"}</span>
                           {(commentLikeCounts[n.id] ?? n.commentLikes ?? 0) > 0 && <span>{commentLikeCounts[n.id] ?? n.commentLikes}</span>}
@@ -1354,7 +1354,7 @@ export function Notifications() {
                   </>
                 )}
                 {(isProfileNotification || isPostNotification || n.type === "order") && (
-                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium text-[#498467]">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium text-brand">
                     {isProfileNotification && (
                       <button
                         type="button"

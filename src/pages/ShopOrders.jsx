@@ -211,7 +211,7 @@ export default function ShopOrders() {
                                 {buyerName}
                               </span>
                               <BuyerOrderStatus buyerId={order.buyerId} />
-                              {getBuyerTrust(buyerName).reliable && <span className="ml-1 rounded-full bg-[#F5FFF6] px-1.5 py-0.5 text-[10px] font-medium text-[#498467]">Reliable Buyer</span>}
+                              {getBuyerTrust(buyerName).reliable && <span className="ml-1 rounded-full bg-[#F5FFF6] px-1.5 py-0.5 text-[10px] font-medium text-brand">Reliable Buyer</span>}
                             </div>
                           </div>
                           <div className="text-[14px] font-semibold">
@@ -219,7 +219,7 @@ export default function ShopOrders() {
                           </div>
                         </div>
 
-                        {order.status === "Completed" && (buyerReviewSubmitted ? <div className="mt-3 w-full rounded-lg bg-[#F5FFF6] py-2.5 text-center text-[14px] font-medium text-[#498467]">✅ Buyer Reviewed</div> : <button type="button" onClick={() => setReviewOrder(order)} className="mt-3 w-full rounded-lg border border-[#498467] py-2.5 text-[14px] font-medium text-[#498467]">Review Buyer</button>)}
+                        {order.status === "Completed" && (buyerReviewSubmitted ? <div className="mt-3 w-full rounded-lg bg-[#F5FFF6] py-2.5 text-center text-[14px] font-medium text-brand">✅ Buyer Reviewed</div> : <button type="button" onClick={() => setReviewOrder(order)} className="mt-3 w-full rounded-lg border border-brand py-2.5 text-[14px] font-medium text-brand">Review Buyer</button>)}
 
                         {nextStatuses(order.status, order.fulfillmentMethod).length > 0 && (
                           <div className="flex flex-col gap-2 mt-3">
@@ -227,7 +227,7 @@ export default function ShopOrders() {
                               <button
                                 key={status}
                                 onClick={() => requestStatusChange(order, status)}
-                                className="w-full bg-[#498467] text-white py-2.5 rounded-lg text-[14px] font-medium"
+                                className="w-full bg-brand text-white py-2.5 rounded-lg text-[14px] font-medium"
                               >
                                 Mark as {status}
                               </button>
@@ -276,8 +276,8 @@ function InProgressConfirmation({ onKeepNew, onConfirm }) {
           </ul>
         </div>
         <div className="flex shrink-0 gap-3 px-5 pb-5 pt-3">
-          <button type="button" onClick={onKeepNew} className="flex-1 rounded-lg border border-[#498467] py-3 text-[14px] font-medium text-[#498467]">Keep as New Order</button>
-          <button type="button" onClick={onConfirm} className="flex-1 rounded-lg bg-[#498467] py-3 text-[14px] font-medium text-white">Mark as In Progress</button>
+          <button type="button" onClick={onKeepNew} className="flex-1 rounded-lg border border-brand py-3 text-[14px] font-medium text-brand">Keep as New Order</button>
+          <button type="button" onClick={onConfirm} className="flex-1 rounded-lg bg-brand py-3 text-[14px] font-medium text-white">Mark as In Progress</button>
         </div>
       </section>
     </div>,
@@ -312,11 +312,11 @@ function BuyerReviewForm({ order, onClose, onSubmitted }) {
           <div className="flex items-center justify-between"><h2 id="review-buyer-title" className="text-[18px] font-semibold">Review Buyer</h2><button type="button" onClick={onClose} className="text-[14px] text-[#828282]">Cancel</button></div>
           <p className="mt-1 text-[13px] text-[#828282]">Share positive feedback about {getBuyerDisplayName(order)}.</p>
           <div className="mt-4 flex flex-col gap-3">{options.map((option) => <Checkbox key={option} label={option} checked={criteria.includes(option)} onChange={() => setCriteria((current) => current.includes(option) ? current.filter((item) => item !== option) : [...current, option])} />)}</div>
-          <label className="mt-4 flex flex-col gap-2 text-[14px] font-medium">Additional Notes<textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={3} className="resize-none rounded-lg border border-[#E0E0E0] px-3 py-2 text-[14px] font-normal outline-none focus:border-[#498467]" /></label>
+          <label className="mt-4 flex flex-col gap-2 text-[14px] font-medium">Additional Notes<textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={3} className="resize-none rounded-lg border border-[#E0E0E0] px-3 py-2 text-[14px] font-normal outline-none focus:border-brand" /></label>
         </div>
         <div className="flex shrink-0 gap-3 px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3">
-          <button type="button" onClick={onClose} className="flex-1 rounded-lg border border-[#498467] py-3 text-[14px] font-medium text-[#498467]">Cancel</button>
-          <button type="button" onClick={submit} className="flex-1 rounded-lg bg-[#498467] py-3 text-[14px] font-medium text-white">Save Review</button>
+          <button type="button" onClick={onClose} className="flex-1 rounded-lg border border-brand py-3 text-[14px] font-medium text-brand">Cancel</button>
+          <button type="button" onClick={submit} className="flex-1 rounded-lg bg-brand py-3 text-[14px] font-medium text-white">Save Review</button>
         </div>
       </section>
     </div>,
@@ -325,7 +325,7 @@ function BuyerReviewForm({ order, onClose, onSubmitted }) {
 }
 
 function Checkbox({ label, checked, onChange }) {
-  return <label className="flex items-center gap-3 text-[14px]"><input type="checkbox" checked={checked} onChange={onChange} className="h-4 w-4 accent-[#498467]" />{label}</label>;
+  return <label className="flex items-center gap-3 text-[14px]"><input type="checkbox" checked={checked} onChange={onChange} className="h-4 w-4 accent-brand" />{label}</label>;
 }
 
 function isUuid(value) {

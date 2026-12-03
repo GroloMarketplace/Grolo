@@ -128,7 +128,7 @@ export default function Analytics() {
         <div className="flex-1 overflow-y-auto no-scrollbar pb-6">
           <div className="flex gap-2 overflow-x-auto px-4 py-4 no-scrollbar">
             {FILTER_OPTIONS.map((option) => (
-              <button key={option.value} type="button" onClick={() => setPeriodDays(option.value)} className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-medium ${periodDays === option.value ? "bg-[#498467] text-white" : "bg-[#F6F6F6] text-black"}`}>
+              <button key={option.value} type="button" onClick={() => setPeriodDays(option.value)} className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-medium ${periodDays === option.value ? "bg-brand text-white" : "bg-[#F6F6F6] text-black"}`}>
                 {option.label}
               </button>
             ))}
@@ -174,7 +174,7 @@ export default function Analytics() {
                 </div>
               </section>
               {!hasActivity && <div className="mx-4 mb-4 rounded-lg bg-[#F5FFF6] px-4 py-4 text-center"><p className="text-[15px] font-semibold">No analytics yet.</p><p className="mt-1 text-[13px] text-[#5D7459]">Activity will appear as your store receives views, favorites, orders, and promotion engagement.</p></div>}
-              <ChartCard title="Views Over Time" daily={daily} field="views" color="#498467" />
+              <ChartCard title="Views Over Time" daily={daily} field="views" color="#098863" />
               <ChartCard title="Favorites Over Time" daily={daily} field="favorites" color="#FF6B6B" />
               <ChartCard title="Revenue Over Time" daily={daily} field="revenue" color="#4ECDC4" format={money} />
             </>

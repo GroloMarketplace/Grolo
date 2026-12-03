@@ -128,7 +128,7 @@ export default function ProposeTrade() {
           <div className="min-w-0 flex-1">
             <p className="text-[12px] text-[#828282]">Requesting from {seller.name}</p>
             <p className="truncate text-[14px] font-semibold">{listing.name}</p>
-            <p className="text-[13px] text-[#498467]">{formatListingPrice(listing)}</p>
+            <p className="text-[13px] text-brand">{formatListingPrice(listing)}</p>
             <TradeParticipantReputation userId={seller.id} audience="seller" />
           </div>
         </div>
@@ -152,9 +152,9 @@ export default function ProposeTrade() {
             <div className="border border-[#E6E6E6] rounded-lg p-3">
               <p className="mb-2 text-[12px] font-medium text-[#828282]">Offered Listings</p>
               <div className="flex flex-col gap-2">
-                {offeredListings.map((offeredListing) => <div key={offeredListing.id} className="flex items-center gap-3"><img src={offeredListing.image} alt={offeredListing.name} className="h-12 w-12 rounded-lg object-cover" /><div className="min-w-0 flex-1"><p className="truncate text-[14px] font-semibold">{offeredListing.name}</p><p className="text-[13px] text-[#498467]">{formatListingPrice(offeredListing)}</p></div><button type="button" onClick={() => removeOfferedListing(offeredListing.id)} className="text-[12px] font-medium text-red-500">Remove</button></div>)}
+                {offeredListings.map((offeredListing) => <div key={offeredListing.id} className="flex items-center gap-3"><img src={offeredListing.image} alt={offeredListing.name} className="h-12 w-12 rounded-lg object-cover" /><div className="min-w-0 flex-1"><p className="truncate text-[14px] font-semibold">{offeredListing.name}</p><p className="text-[13px] text-brand">{formatListingPrice(offeredListing)}</p></div><button type="button" onClick={() => removeOfferedListing(offeredListing.id)} className="text-[12px] font-medium text-red-500">Remove</button></div>)}
               </div>
-              <button type="button" onClick={() => setShowListingPicker(true)} className="mt-3 w-full rounded-lg border border-[#498467] py-2 text-[13px] font-medium text-[#498467]">Add or Change Listings</button>
+              <button type="button" onClick={() => setShowListingPicker(true)} className="mt-3 w-full rounded-lg border border-brand py-2 text-[13px] font-medium text-brand">Add or Change Listings</button>
             </div>
           ) : (
             <button type="button" onClick={() => setShowListingPicker(true)} className="w-full border border-[#E6E6E6] rounded-lg p-3 text-left text-[14px] text-[#828282]">Select Listings</button>
@@ -209,7 +209,7 @@ export default function ProposeTrade() {
         <div className="flex gap-3">
           <button type="button" onClick={() => navigate(-1)} className="flex-1 rounded-lg border border-[#E6E6E6] py-3 text-[16px] font-medium">Cancel</button>
           {recipientError && <p className="mb-3 text-[13px] text-red-600">{recipientError}</p>}
-        <button type="button" onClick={handleSend} className="flex-1 rounded-lg bg-[#498467] py-3 text-[16px] font-medium text-white">Send Trade Proposal</button>
+        <button type="button" onClick={handleSend} className="flex-1 rounded-lg bg-brand py-3 text-[16px] font-medium text-white">Send Trade Proposal</button>
         </div>
       </div>
 
@@ -234,7 +234,7 @@ function TradeParticipantReputation({ userId, audience, label }) {
   return (
     <div className="mt-2 rounded-md bg-[#F5FFF6] p-2" aria-label={`${label ?? (audience === "seller" ? "Seller" : "Buyer")} reputation`}>
       <div className="flex min-w-0 items-center gap-1.5">
-        {label && <span className="mr-auto truncate text-[10px] font-medium text-[#498467]">{label}</span>}
+        {label && <span className="mr-auto truncate text-[10px] font-medium text-brand">{label}</span>}
         <ReputationStatusPill status={status} audience={audience} />
         <CompactBadgeStack badges={activeBadges} />
         {audience === "seller" && <FoundingMemberBadge sellerId={userId} iconOnly />}

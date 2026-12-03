@@ -148,11 +148,11 @@ export default function Search() {
             key={t}
             onClick={() => { tabRef.current = t; setTab(t); writeNavigationState("search", { tab: t, query: queryRef.current, scrollTop: scrollRef.current?.scrollTop ?? 0 }); }}
             className={`text-[14px] font-semibold tracking-[-0.28px] relative ${
-              tab === t ? "text-[#498467]" : "text-black/40"
+              tab === t ? "text-brand" : "text-black/40"
             }`}
           >
             {t}
-            {tab === t && <div className="absolute -bottom-2.5 left-0 right-0 h-0.5 bg-[#498467]" />}
+            {tab === t && <div className="absolute -bottom-2.5 left-0 right-0 h-0.5 bg-brand" />}
           </button>
         ))}
       </div>
@@ -208,7 +208,7 @@ function SearchResults({ products, sellers, events, posts, blockedUserIds, query
   ];
   const hasResults = groups.some((group) => group.items.length > 0);
 
-  return <div className="flex flex-col gap-5 px-4 py-5"><button type="button" onClick={onBack} className="w-fit text-[14px] font-medium text-[#498467]">← Back</button><div><h2 className="text-[20px] font-semibold">Search Results</h2><p className="mt-1 text-[13px] text-[#828282]">Results for “{query.trim()}”</p></div>{hasResults ? groups.filter((group) => group.items.length > 0).map((group) => <section key={group.title}><h3 className="mb-2 text-[15px] font-semibold">{group.title}</h3><div className="flex flex-col gap-2">{group.items.map(group.render)}</div></section>) : <div className="rounded-lg border border-[#E6E6E6] px-4 py-8 text-center text-[14px] text-[#828282]">No results found</div>}{hasMore && <button type="button" onClick={onLoadMore} disabled={loadingMore} className="w-full rounded-lg border border-[#498467] py-3 text-[14px] font-medium text-[#498467] disabled:opacity-50">{loadingMore ? "Loading…" : "Load more products"}</button>}</div>;
+  return <div className="flex flex-col gap-5 px-4 py-5"><button type="button" onClick={onBack} className="w-fit text-[14px] font-medium text-brand">← Back</button><div><h2 className="text-[20px] font-semibold">Search Results</h2><p className="mt-1 text-[13px] text-[#828282]">Results for “{query.trim()}”</p></div>{hasResults ? groups.filter((group) => group.items.length > 0).map((group) => <section key={group.title}><h3 className="mb-2 text-[15px] font-semibold">{group.title}</h3><div className="flex flex-col gap-2">{group.items.map(group.render)}</div></section>) : <div className="rounded-lg border border-[#E6E6E6] px-4 py-8 text-center text-[14px] text-[#828282]">No results found</div>}{hasMore && <button type="button" onClick={onLoadMore} disabled={loadingMore} className="w-full rounded-lg border border-brand py-3 text-[14px] font-medium text-brand disabled:opacity-50">{loadingMore ? "Loading…" : "Load more products"}</button>}</div>;
 }
 
 function ProductSearchRow({ product, onProduct }) {
@@ -222,7 +222,7 @@ function ProductSearchRow({ product, onProduct }) {
         <div className="mt-1 flex items-center gap-1 text-[12px] text-[#828282]">{product.shop}<OfficialBadge accountId={product.sellerId} /></div>
         <CompactReputationHeader snapshot={reputationSnapshot} audience="seller" className="mt-1 max-w-full" />
         <DistanceLabel content={product} className="mt-1 block" />
-        <div className="mt-1 text-[14px] font-semibold text-[#498467]">{formatListingPrice(product)}</div>
+        <div className="mt-1 text-[14px] font-semibold text-brand">{formatListingPrice(product)}</div>
         <TradeBadge listing={product} compact className="mt-1" />
       </button>
       <ReviewSummary product={product} onClick={openReviews} />
@@ -240,13 +240,13 @@ function SellerResultRow({ seller, onClick }) {
         <CompactReputationHeader snapshot={reputationSnapshot} audience="seller" className="mt-1 max-w-full" />
         <DistanceLabel content={seller} className="mt-1 block" />
       </div>
-      <span className="ml-3 text-[20px] text-[#498467]">›</span>
+      <span className="ml-3 text-[20px] text-brand">›</span>
     </button>
   );
 }
 
 function ResultRow({ title, subtitle, content, onClick, officialAccountId }) {
-  return <button type="button" onClick={onClick} className="flex w-full items-center justify-between rounded-lg border border-[#E6E6E6] p-3 text-left hover:bg-[#F5FFF6]"><div className="min-w-0"><div className="flex items-center gap-1 truncate text-[14px] font-medium">{title}<OfficialBadge accountId={officialAccountId} /></div>{subtitle && <div className="mt-1 truncate text-[12px] text-[#828282]">{subtitle}</div>}{content && <DistanceLabel content={content} className="mt-1 block" />}</div><span className="ml-3 text-[20px] text-[#498467]">›</span></button>;
+  return <button type="button" onClick={onClick} className="flex w-full items-center justify-between rounded-lg border border-[#E6E6E6] p-3 text-left hover:bg-[#F5FFF6]"><div className="min-w-0"><div className="flex items-center gap-1 truncate text-[14px] font-medium">{title}<OfficialBadge accountId={officialAccountId} /></div>{subtitle && <div className="mt-1 truncate text-[12px] text-[#828282]">{subtitle}</div>}{content && <DistanceLabel content={content} className="mt-1 block" />}</div><span className="ml-3 text-[20px] text-brand">›</span></button>;
 }
 
 function History({ products, onProduct }) {
@@ -415,10 +415,10 @@ function CommunityTipsCarousel() {
     <section aria-label="Community Tips" className="px-4 py-3">
       <div className="mb-3 flex items-center justify-between gap-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#498467]">Grolo Tips</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-brand">Grolo Tips</p>
           <h2 className="mt-0.5 text-[16px] font-semibold tracking-[-0.32px] text-[#1F2D27]">Get the most out of your local community</h2>
         </div>
-        <button type="button" onClick={() => navigate("/profile")} className="shrink-0 rounded-full bg-[#498467] px-3.5 py-2 text-[12px] font-semibold text-white shadow-[0_3px_8px_rgba(73,132,103,0.16)] transition-colors hover:bg-[#376B50]">
+        <button type="button" onClick={() => navigate("/profile")} className="shrink-0 rounded-full bg-brand px-3.5 py-2 text-[12px] font-semibold text-white shadow-[0_3px_8px_rgba(9,136,99,0.16)] transition-colors hover:bg-brand-hover">
           Get Started
         </button>
       </div>
@@ -431,7 +431,7 @@ function CommunityTipsCarousel() {
               <div className="absolute inset-x-4 bottom-4 pr-4 text-white">
                 <p className="text-[16px] font-semibold leading-tight">{tip.title}</p>
                 <p className="mt-1 line-clamp-2 text-[11px] leading-[140%] text-white/90">{tip.description}</p>
-                <span className="mt-2 inline-flex rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#498467]">{tip.cta}</span>
+                <span className="mt-2 inline-flex rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-brand">{tip.cta}</span>
               </div>
             </button>
           ))}
@@ -440,7 +440,7 @@ function CommunityTipsCarousel() {
       <div className="flex justify-center gap-1.5 py-2" aria-label="Community Tips slides">
         {COMMUNITY_TIPS.map((tip, index) => {
           const activeIndex = (current - 1 + COMMUNITY_TIPS.length) % COMMUNITY_TIPS.length;
-          return <button key={tip.id} type="button" onClick={() => { pausedRef.current = true; setCurrent(index + 1); window.setTimeout(() => { pausedRef.current = false; }, 350); }} aria-label={`Go to tip ${index + 1}`} aria-current={activeIndex === index ? "true" : undefined} className={`h-1.5 rounded-full transition-all ${activeIndex === index ? "w-4 bg-[#498467]" : "w-1.5 bg-[#C8D8CE]"}`} />;
+          return <button key={tip.id} type="button" onClick={() => { pausedRef.current = true; setCurrent(index + 1); window.setTimeout(() => { pausedRef.current = false; }, 350); }} aria-label={`Go to tip ${index + 1}`} aria-current={activeIndex === index ? "true" : undefined} className={`h-1.5 rounded-full transition-all ${activeIndex === index ? "w-4 bg-brand" : "w-1.5 bg-[#C8D8CE]"}`} />;
         })}
       </div>
     </section>
@@ -510,7 +510,7 @@ function CategoryRow({ categories, onCategory }) {
               onClick={() => onCategory?.(`/category/${encodeURIComponent(category.name)}`)}
               className="flex w-[76px] shrink-0 flex-col items-center gap-2"
             >
-              <span className="flex h-[76px] w-[76px] items-center justify-center rounded-full border border-[#DCEBE0] bg-[#F1F8F2] text-[#498467] shadow-[0_3px_10px_rgba(73,132,103,0.08)]">
+              <span className="flex h-[76px] w-[76px] items-center justify-center rounded-full border border-[#DCEBE0] bg-[#F1F8F2] text-brand shadow-[0_3px_10px_rgba(9,136,99,0.08)]">
                 <Icon aria-hidden="true" className="h-8 w-8" strokeWidth={1.6} />
               </span>
               <span className="w-full truncate text-center text-[13px] font-medium">{category.name}</span>
@@ -618,7 +618,7 @@ function MyOrders() {
                             event.stopPropagation();
                             navigate(`/leave-review/${product.id}`);
                           }}
-                          className="w-full mt-3 bg-[#498467] text-white py-2.5 rounded-lg text-[14px] font-medium"
+                          className="w-full mt-3 bg-brand text-white py-2.5 rounded-lg text-[14px] font-medium"
                         >
                           Leave Review
                         </button>
@@ -629,7 +629,7 @@ function MyOrders() {
                             event.stopPropagation();
                             navigate(`/product/${product.id}/reviews`);
                           }}
-                          className="w-full mt-3 border border-[#498467] text-[#498467] py-2.5 rounded-lg text-[14px] font-medium"
+                          className="w-full mt-3 border border-brand text-brand py-2.5 rounded-lg text-[14px] font-medium"
                         >
                           View Your Review
                         </button>

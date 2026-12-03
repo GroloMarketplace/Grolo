@@ -33,9 +33,9 @@ export function ReputationStatusPill({ status, audience = "buyer", onClick }) {
   if (!status?.currentStatus) return null;
   const code = audience === "buyer" ? normalizeBuyerStatusCode(status.currentStatus) : status.currentStatus;
   const presentation = audience === "buyer" ? getBuyerStatusPresentation(code) : null;
-  const className = "inline-flex items-center gap-1 rounded-full bg-[#F5FFF6] px-2 py-1 text-[11px] font-medium text-[#498467]";
+  const className = "inline-flex items-center gap-1 rounded-full bg-[#F5FFF6] px-2 py-1 text-[11px] font-medium text-brand";
   const content = <><TrustLevelIcon name={presentation?.icon ?? BADGE_ICONS[code] ?? (audience === "seller" ? "tree" : "sprout")} className="h-4 w-4" />{presentation?.name ?? labelForCode(code)}</>;
-  if (onClick) return <button type="button" onClick={onClick} className={`${className} transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#498467]`}>{content}</button>;
+  if (onClick) return <button type="button" onClick={onClick} className={`${className} transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand`}>{content}</button>;
   return <span className={className}>{content}</span>;
 }
 
@@ -116,7 +116,7 @@ export function TrustMetricSummary({ metrics = {}, audience = "buyer", memberSin
     <div className={`grid grid-cols-2 gap-2 ${compact ? "text-[10px]" : "text-[11px]"}`}>
       {values.map(([label, value]) => (
         <div key={label} className="rounded-md bg-[#F5FFF6] px-2 py-1.5 text-center text-[#828282]">
-          <div className="text-[15px] font-semibold text-[#498467]">{value}</div>
+          <div className="text-[15px] font-semibold text-brand">{value}</div>
           {label}
         </div>
       ))}
@@ -137,7 +137,7 @@ export default function ReputationSummary({ snapshot, audience = "buyer", member
   return (
     <section className={`rounded-lg border border-[#E6E6E6] bg-white p-3 ${className}`} aria-label="Reputation summary">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-medium uppercase tracking-[0.4px] text-[#498467]">Reputation</span>
+        <span className="text-[11px] font-medium uppercase tracking-[0.4px] text-brand">Reputation</span>
       </div>
       <div className="mt-2 flex min-w-0 flex-wrap items-center gap-1.5">
         {audience === "seller" && <FoundingMemberBadge sellerId={sellerId} compact foundingMember={foundingMember} runtimeDiagnostic={runtimeDiagnostic} />}

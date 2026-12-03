@@ -78,7 +78,7 @@ export default function CreateEvent() {
             type="text"
             value={formData.title}
             onChange={(e) => update("title", e.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] text-[14px]"
+            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand text-[14px]"
             placeholder="Enter event title"
             required
           />
@@ -89,7 +89,7 @@ export default function CreateEvent() {
           <select
             value={formData.type}
             onChange={(e) => update("type", e.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] text-[14px]"
+            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand text-[14px]"
             required
           >
             <option value="">Select event type</option>
@@ -107,7 +107,7 @@ export default function CreateEvent() {
             type="date"
             value={formData.date}
             onChange={(e) => update("date", e.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] text-[14px]"
+            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand text-[14px]"
             required
           />
         </div>
@@ -119,7 +119,7 @@ export default function CreateEvent() {
               type="time"
               value={formData.startTime}
               onChange={(e) => update("startTime", e.target.value)}
-              className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] text-[14px]"
+              className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand text-[14px]"
               required
             />
           </div>
@@ -129,7 +129,7 @@ export default function CreateEvent() {
               type="time"
               value={formData.endTime}
               onChange={(e) => update("endTime", e.target.value)}
-              className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] text-[14px]"
+              className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand text-[14px]"
               required
             />
           </div>
@@ -143,7 +143,7 @@ export default function CreateEvent() {
             value={formData.description}
             onChange={(e) => update("description", e.target.value)}
             rows="4"
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-[#498467] resize-none text-[14px]"
+            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand resize-none text-[14px]"
             placeholder="Describe your event..."
             required
           />
@@ -168,7 +168,7 @@ export default function CreateEvent() {
               <button
                 type="button"
                 onClick={openImagePicker}
-                className="w-full rounded-lg border border-[#498467] py-2.5 text-[14px] font-medium text-[#498467]"
+                className="w-full rounded-lg border border-brand py-2.5 text-[14px] font-medium text-brand"
               >
                 Change Image
               </button>
@@ -193,7 +193,7 @@ export default function CreateEvent() {
 
         <button
           type="submit"
-          className="w-full bg-[#498467] text-white py-3 rounded-lg font-medium text-[16px]"
+          className="w-full bg-brand text-white py-3 rounded-lg font-medium text-[16px]"
         >
           Publish Event
         </button>

@@ -60,7 +60,7 @@ function PaymentInstructions({ paymentSettings, total, orderNumber }) {
   const { methods, eTransferEmail } = paymentSettings;
   return (
     <div className="mt-3 border-t border-black/10 pt-3">
-      <div className="text-[12px] font-medium text-[#498467]">Payment Instructions</div>
+      <div className="text-[12px] font-medium text-brand">Payment Instructions</div>
       {methods.includes("etransfer") && <div className="mt-1 text-[13px] text-black/70"><span className="font-medium">E-Transfer Email:</span> {eTransferEmail}</div>}
       {methods.includes("cash") && <div className="mt-1 text-[13px] text-black/70">Cash · Pay at pickup</div>}
       <div className="mt-1 text-[13px] text-black/70"><span className="font-medium">Order Total:</span> ${total.toFixed(2)}</div>
@@ -192,10 +192,10 @@ export default function OrderConfirmation() {
       <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto no-scrollbar px-6 pb-12 pt-20">
         <div className="w-full max-w-sm">
           <div className="flex justify-center mb-6">
-            <div className={`flex h-20 w-20 items-center justify-center rounded-full ${phase === "confirmed" ? "bg-[#498467]" : phase === "failed" ? "bg-[#B42318]" : "bg-[#E6E6E6]"} transition-transform duration-500 ease-out`} style={{ transform: isAnimated ? "scale(1)" : "scale(0)", transformOrigin: "center" }}>
+            <div className={`flex h-20 w-20 items-center justify-center rounded-full ${phase === "confirmed" ? "bg-brand" : phase === "failed" ? "bg-[#B42318]" : "bg-[#E6E6E6]"} transition-transform duration-500 ease-out`} style={{ transform: isAnimated ? "scale(1)" : "scale(0)", transformOrigin: "center" }}>
               {phase === "confirmed" && <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>}
               {phase === "failed" && <span className="text-3xl font-semibold text-white">!</span>}
-              {phase === "creating" && <span className="h-7 w-7 animate-spin rounded-full border-4 border-[#B8D9C1] border-t-[#498467]" />}
+              {phase === "creating" && <span className="h-7 w-7 animate-spin rounded-full border-4 border-[#B8D9C1] border-t-brand" />}
             </div>
           </div>
 
@@ -217,7 +217,7 @@ export default function OrderConfirmation() {
 
           {orderItems.some((item) => item.variantName) && <div className="mb-8 rounded-lg border border-[#E6E6E6] p-4"><h2 className="text-[16px] font-semibold">Order Items</h2><div className="mt-3 flex flex-col gap-2">{orderItems.map((item) => <div key={item.id} className="flex items-center justify-between gap-3 text-[13px]"><span>{item.name ?? item.title}{item.variantName && <span className="text-[#666]"> · {item.variantName}</span>}</span><span className="shrink-0 text-[#666]">×{item.quantity}</span></div>)}</div></div>}
 
-          {phase === "failed" && <button type="button" onClick={() => void createOrderAttempt()} className="mb-3 w-full rounded-lg bg-[#498467] py-3.5 text-[16px] font-medium text-white">Retry Order</button>}
+          {phase === "failed" && <button type="button" onClick={() => void createOrderAttempt()} className="mb-3 w-full rounded-lg bg-brand py-3.5 text-[16px] font-medium text-white">Retry Order</button>}
         </div>
       </div>
     </div>

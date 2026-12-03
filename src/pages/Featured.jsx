@@ -129,7 +129,7 @@ export default function Featured() {
                 key={option}
                 type="button"
                 onClick={() => { filterRef.current = option; setFilter(option); }}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium ${filter === option ? "bg-[#498467] text-white" : "bg-[#F5F5F5] text-[#828282]"}`}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium ${filter === option ? "bg-brand text-white" : "bg-[#F5F5F5] text-[#828282]"}`}
               >
                 {option}
               </button>
@@ -181,7 +181,7 @@ function FeaturedListingCard({ product, promotion, onProduct }) {
           <div className="min-w-0">
             <ServiceCategoryLabel listing={product} className="mb-1 block" />
             <h3 className="truncate text-[16px] font-semibold">{product.name ?? "Untitled listing"}</h3>
-            <div className="flex flex-wrap items-center gap-2"><p className="text-[13px] text-[#498467]">{product.shop ?? ""}</p><FoundingMemberBadge sellerId={product.sellerId} compact /></div>
+            <div className="flex flex-wrap items-center gap-2"><p className="text-[13px] text-brand">{product.shop ?? ""}</p><FoundingMemberBadge sellerId={product.sellerId} compact /></div>
             <DistanceLabel content={product} />
           </div>
           <span className="shrink-0 text-[16px] font-semibold">{formatListingPrice(product)}</span>
@@ -202,7 +202,7 @@ function FeaturedEventCard({ event }) {
       <img src={promotedContentImage({ event })} alt={event.title} className="h-[180px] w-full object-cover" />
       <div className="flex flex-col gap-1 p-3">
         <h3 className="text-[16px] font-semibold">{event.title}</h3>
-        <p className="text-[13px] text-[#498467]">{seller?.name}</p>
+        <p className="text-[13px] text-brand">{seller?.name}</p>
         <DistanceLabel content={event} />
         <p className="text-[12px] text-[#828282]">{formatEventDate(event.date)} • {formatEventTime(event.startTime)} – {formatEventTime(event.endTime)}</p>
         <p className="text-[12px] text-[#828282]">{formatLocation(event)}</p>
@@ -225,10 +225,10 @@ function FeaturedStoreCard({ store }) {
           <span className="flex flex-wrap items-center gap-2"><span className="truncate text-[16px] font-semibold">{store.name}</span><OfficialBadge accountId={store.id} /><FoundingMemberBadge sellerId={store.id} compact /></span>
           <span className="block text-[13px] text-[#828282]">{STORE_CATEGORIES[store.id] ?? "Local store"}</span>
           <DistanceLabel content={store} className="mt-1 block" />
-          <span className="mt-1 block text-[12px] text-[#828282]"><span className="text-[#498467]">★</span> {Number.isFinite(Number(store.rating)) ? Number(store.rating).toFixed(1) : "New"} ({Number(store.reviewCount) || 0})</span>
+          <span className="mt-1 block text-[12px] text-[#828282]"><span className="text-brand">★</span> {Number.isFinite(Number(store.rating)) ? Number(store.rating).toFixed(1) : "New"} ({Number(store.reviewCount) || 0})</span>
         </span>
       </button>
-      <button type="button" onClick={() => toggleFollow(store.id)} className={`shrink-0 rounded-lg px-3 py-2 text-[12px] font-medium ${following ? "border border-[#498467] text-[#498467]" : "bg-[#498467] text-white"}`}>
+      <button type="button" onClick={() => toggleFollow(store.id)} className={`shrink-0 rounded-lg px-3 py-2 text-[12px] font-medium ${following ? "border border-brand text-brand" : "bg-brand text-white"}`}>
         {following ? "Following" : "Follow"}
       </button>
     </article>

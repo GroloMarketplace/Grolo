@@ -31,7 +31,7 @@ export default function SellerReviewCard({ review }) {
         {writtenFeedback && <p className="mt-2 text-[14px] leading-[140%] text-[#4F4F4F]">{writtenFeedback}</p>}
         {product && <p className="mt-2 text-[13px] text-[#828282]">Purchased: {product.name}</p>}
         <p className="mt-2 text-[12px] text-[#828282]">{date}</p>
-        {criteria.map((criterion) => <p key={criterion} className="mt-2 text-[13px] font-medium text-[#498467]">✓ {criterion}</p>)}
+        {criteria.map((criterion) => <p key={criterion} className="mt-2 text-[13px] font-medium text-brand">✓ {criterion}</p>)}
       </div>
     </article>
   );

@@ -302,13 +302,13 @@ export default function ShopHome() {
                           type="checkbox"
                           checked={paymentMethods.includes(method.id)}
                           onChange={() => setPaymentMethods((current) => current.includes(method.id) ? current.filter((item) => item !== method.id) : [...current, method.id])}
-                          className="h-4 w-4 accent-[#498467]"
+                          className="h-4 w-4 accent-brand"
                         />
                         {method.label}
                       </label>
                     ))}
                     <div className="flex items-center gap-3 py-1.5 text-[14px] text-[#828282]">
-                      <input type="checkbox" checked readOnly disabled className="h-4 w-4 accent-[#498467]" />
+                      <input type="checkbox" checked readOnly disabled className="h-4 w-4 accent-brand" />
                       Credit/Debit <span className="text-[12px]">(Coming Soon)</span>
                     </div>
                     <div className="mt-3 border-t border-[#E6E6E6] pt-3">
@@ -319,21 +319,21 @@ export default function ShopHome() {
                             type="checkbox"
                             checked={fulfillmentMethods.includes(method.id)}
                             onChange={() => setFulfillmentMethods((current) => current.includes(method.id) ? (current.length === 1 ? current : current.filter((item) => item !== method.id)) : [...current, method.id])}
-                            className="h-4 w-4 accent-[#498467]"
+                            className="h-4 w-4 accent-brand"
                           />
                           {method.label}
                         </label>
                       ))}
                       {fulfillmentMethods.includes("delivery") && (
                         <div className="mt-2 flex gap-2">
-                          <label className="flex-1 text-[12px] text-[#828282]">Delivery fee<input type="number" min="0" step="0.01" value={deliveryFee} onChange={(event) => setDeliveryFee(event.target.value)} className="mt-1 w-full rounded-lg border border-[#E6E6E6] px-2 py-2 text-[14px] text-black outline-none focus:border-[#498467]" /></label>
-                          <label className="flex-1 text-[12px] text-[#828282]">Radius (km)<input type="number" min="0" value={deliveryRadius} onChange={(event) => setDeliveryRadius(event.target.value)} className="mt-1 w-full rounded-lg border border-[#E6E6E6] px-2 py-2 text-[14px] text-black outline-none focus:border-[#498467]" /></label>
+                          <label className="flex-1 text-[12px] text-[#828282]">Delivery fee<input type="number" min="0" step="0.01" value={deliveryFee} onChange={(event) => setDeliveryFee(event.target.value)} className="mt-1 w-full rounded-lg border border-[#E6E6E6] px-2 py-2 text-[14px] text-black outline-none focus:border-brand" /></label>
+                          <label className="flex-1 text-[12px] text-[#828282]">Radius (km)<input type="number" min="0" value={deliveryRadius} onChange={(event) => setDeliveryRadius(event.target.value)} className="mt-1 w-full rounded-lg border border-[#E6E6E6] px-2 py-2 text-[14px] text-black outline-none focus:border-brand" /></label>
                         </div>
                       )}
                       {fulfillmentMethods.includes("pickup") && (
                         <div className="mt-2 flex flex-col gap-2">
-                          <label className="text-[12px] text-[#828282]">Pickup Location<input value={pickupLocation} onChange={(event) => setPickupLocation(event.target.value)} className="mt-1 w-full rounded-lg border border-[#E6E6E6] px-2 py-2 text-[14px] text-black outline-none focus:border-[#498467]" /></label>
-                          <label className="text-[12px] text-[#828282]">Pickup Notes<input value={pickupNotes} onChange={(event) => setPickupNotes(event.target.value)} placeholder="Optional pickup instructions" className="mt-1 w-full rounded-lg border border-[#E6E6E6] px-2 py-2 text-[14px] text-black outline-none focus:border-[#498467]" /></label>
+                          <label className="text-[12px] text-[#828282]">Pickup Location<input value={pickupLocation} onChange={(event) => setPickupLocation(event.target.value)} className="mt-1 w-full rounded-lg border border-[#E6E6E6] px-2 py-2 text-[14px] text-black outline-none focus:border-brand" /></label>
+                          <label className="text-[12px] text-[#828282]">Pickup Notes<input value={pickupNotes} onChange={(event) => setPickupNotes(event.target.value)} placeholder="Optional pickup instructions" className="mt-1 w-full rounded-lg border border-[#E6E6E6] px-2 py-2 text-[14px] text-black outline-none focus:border-brand" /></label>
                         </div>
                       )}
                     </div>
@@ -359,7 +359,7 @@ export default function ShopHome() {
                   </div>
                   <button
                     onClick={() => navigate("/my-shop/reviews")}
-                    className="text-[14px] text-[#828282] hover:text-[#498467]"
+                    className="text-[14px] text-[#828282] hover:text-brand"
                   >
                     ({localSellerRating.count} reviews)
                   </button>
@@ -373,7 +373,7 @@ export default function ShopHome() {
                     <SaveButton
                       status={saveStatus}
                       onClick={handleSaveStore}
-                      className="flex-1 bg-[#498467] text-white py-2.5 rounded-lg text-[14px] font-medium"
+                      className="flex-1 bg-brand text-white py-2.5 rounded-lg text-[14px] font-medium"
                     />
                     <button
                       onClick={handleCancelEdit}
@@ -386,7 +386,7 @@ export default function ShopHome() {
                   <div className="mt-4 flex justify-center">
                     <button
                       onClick={handleEditStore}
-                      className="w-full max-w-[220px] rounded-lg bg-[#498467] py-2.5 text-[14px] font-medium text-white"
+                      className="w-full max-w-[220px] rounded-lg bg-brand py-2.5 text-[14px] font-medium text-white"
                     >
                       Edit Store
                     </button>
@@ -401,7 +401,7 @@ export default function ShopHome() {
                 <h2 className="text-[18px] font-semibold">Incoming Orders</h2>
                 <button
                   onClick={() => navigate("/my-shop/orders")}
-                  className="text-[14px] text-[#498467] font-medium"
+                  className="text-[14px] text-brand font-medium"
                 >
                   Manage Orders
                 </button>
@@ -413,7 +413,7 @@ export default function ShopHome() {
                     onClick={() => navigate("/my-shop/orders")}
                     className="flex-1 rounded-lg border border-[#E6E6E6] py-3 flex flex-col items-center gap-1"
                   >
-                    <span className="text-[20px] font-semibold text-[#498467]">
+                    <span className="text-[20px] font-semibold text-brand">
                       {item.count}
                     </span>
                     <span className="text-[12px] text-[#828282]">{item.label}</span>
@@ -431,11 +431,11 @@ export default function ShopHome() {
                       type="button"
                       onClick={() => handleTabChange(index)}
                       className={`relative flex-1 py-3 text-[14px] font-semibold ${
-                        activeTab === index ? "text-[#498467]" : "text-black/40"
+                        activeTab === index ? "text-brand" : "text-black/40"
                       }`}
                     >
                       {tab}
-                      {activeTab === index && <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#498467]" />}
+                      {activeTab === index && <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-brand" />}
                     </button>
                   ))}
                 </div>
@@ -459,7 +459,7 @@ export default function ShopHome() {
       <Sidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
       {isShareModalOpen && <SellerProfileShareModal seller={seller} profile={{ ...sellerProfile, name: storeName, description }} onClose={() => setIsShareModalOpen(false)} />}
       {deleteRequest && <ConfirmationModal title={`Delete ${deleteRequest.type === "post" ? "Post" : "Event"}?`} message={`Are you sure you want to delete this ${deleteRequest.type}? This action cannot be undone.`} confirmLabel={`Delete ${deleteRequest.type === "post" ? "Post" : "Event"}`} onCancel={() => setDeleteRequest(null)} onConfirm={confirmDelete} />}
-      {toastMessage && <div role="status" className="fixed bottom-6 left-1/2 z-[110] -translate-x-1/2 rounded-full bg-[#498467] px-4 py-2 text-[13px] font-medium text-white shadow-lg">{toastMessage}</div>}
+      {toastMessage && <div role="status" className="fixed bottom-6 left-1/2 z-[110] -translate-x-1/2 rounded-full bg-brand px-4 py-2 text-[13px] font-medium text-white shadow-lg">{toastMessage}</div>}
       <SaveToast status={saveStatus} errorMessage={saveError} lastSavedAt={lastSavedAt} />
     </>
   );
@@ -476,7 +476,7 @@ function FulfillmentType({ methods = [] }) {
 function PaymentMethodsList({ methods }) {
   return (
     <div className="mt-4 rounded-lg bg-[#F5FFF6] p-3">
-      <div className="text-[12px] font-medium text-[#498467]">Accepted Payment Methods</div>
+      <div className="text-[12px] font-medium text-brand">Accepted Payment Methods</div>
       <div className="mt-1 text-[13px] text-[#4F4F4F]">{methods.includes("cash") && "Cash · Pay at pickup"}{methods.includes("cash") && methods.includes("etransfer") && " · "}{methods.includes("etransfer") && "E-Transfer"}</div>
       <div className="mt-1 text-[12px] text-[#828282]">Credit/Debit (Coming Soon)</div>
     </div>
@@ -506,7 +506,7 @@ function ShopListingsTab({ sellerId, products, lowStockProducts, outOfStockProdu
     <ShopTabPanel>
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-[18px] font-semibold">Listings</h2>
-        <button type="button" onClick={() => navigate("/create-listing")} className="text-[14px] font-medium text-[#498467]">+ New Listing</button>
+        <button type="button" onClick={() => navigate("/create-listing")} className="text-[14px] font-medium text-brand">+ New Listing</button>
       </div>
       {products.length === 0 ? <ShopEmptyTab>No listings yet. Create your first listing to start selling on Grolo.</ShopEmptyTab> : categoryGroups.map(([category, categoryProducts]) => {
         const { subcategories, ungrouped } = groupListingsBySubcategory(categoryProducts);
@@ -546,7 +546,7 @@ function formatPostTimestamp(post) {
 function ShopPostsTab({ posts, getPostEngagement, navigate, onEdit, onDelete, onCreate }) {
   return (
     <ShopTabPanel>
-      <div className="mb-3 flex items-center justify-between"><h2 className="text-[18px] font-semibold">Posts</h2><button type="button" onClick={onCreate} className="text-[14px] font-medium text-[#498467]">+ New Post</button></div>
+      <div className="mb-3 flex items-center justify-between"><h2 className="text-[18px] font-semibold">Posts</h2><button type="button" onClick={onCreate} className="text-[14px] font-medium text-brand">+ New Post</button></div>
       {posts.length === 0 ? <ShopEmptyTab>No posts yet. Share an update with your community.</ShopEmptyTab> : <div className="flex w-full min-w-0 flex-col gap-4">{posts.map((post) => {
         const engagement = getPostEngagement(post);
         const media = getPostMedia(post);
@@ -568,8 +568,8 @@ function ShopPostsTab({ posts, getPostEngagement, navigate, onEdit, onDelete, on
 function ShopEventsTab({ events, navigate, onEdit, onDelete }) {
   return (
     <ShopTabPanel>
-      <div className="mb-3 flex items-center justify-between"><h2 className="text-[18px] font-semibold">Events</h2><button type="button" onClick={() => navigate("/create-event")} className="text-[14px] font-medium text-[#498467]">+ New Event</button></div>
-      {events.length === 0 ? <ShopEmptyTab>No events yet. Host your first community event.</ShopEmptyTab> : <div className="flex w-full min-w-0 flex-col gap-4">{events.map((event) => <div key={event.id} className="rounded-lg border border-[#E6E6E6] p-3"><div className="flex gap-3"><img src={event.image} alt={event.title} className="h-16 w-16 shrink-0 rounded-lg object-cover" /><div className="min-w-0 flex-1"><p className="text-[14px] font-semibold">{event.title}</p><p className="text-[12px] text-[#498467]">{event.type}</p><p className="text-[12px] text-[#828282]">{formatEventDate(event.date)} · {formatEventTime(event.startTime)} – {formatEventTime(event.endTime)}</p><p className="text-[12px] text-[#828282]">{formatLocation(event)}</p></div></div><div className="mt-3 flex gap-2"><button type="button" onClick={() => onEdit(event)} className="flex-1 rounded border border-[#498467] py-1 text-[12px] font-medium text-[#498467]">Edit</button><button type="button" onClick={() => onDelete(event.id)} className="flex-1 rounded border border-red-500 py-1 text-[12px] font-medium text-red-500">Delete</button></div></div>)}</div>}
+      <div className="mb-3 flex items-center justify-between"><h2 className="text-[18px] font-semibold">Events</h2><button type="button" onClick={() => navigate("/create-event")} className="text-[14px] font-medium text-brand">+ New Event</button></div>
+      {events.length === 0 ? <ShopEmptyTab>No events yet. Host your first community event.</ShopEmptyTab> : <div className="flex w-full min-w-0 flex-col gap-4">{events.map((event) => <div key={event.id} className="rounded-lg border border-[#E6E6E6] p-3"><div className="flex gap-3"><img src={event.image} alt={event.title} className="h-16 w-16 shrink-0 rounded-lg object-cover" /><div className="min-w-0 flex-1"><p className="text-[14px] font-semibold">{event.title}</p><p className="text-[12px] text-brand">{event.type}</p><p className="text-[12px] text-[#828282]">{formatEventDate(event.date)} · {formatEventTime(event.startTime)} – {formatEventTime(event.endTime)}</p><p className="text-[12px] text-[#828282]">{formatLocation(event)}</p></div></div><div className="mt-3 flex gap-2"><button type="button" onClick={() => onEdit(event)} className="flex-1 rounded border border-brand py-1 text-[12px] font-medium text-brand">Edit</button><button type="button" onClick={() => onDelete(event.id)} className="flex-1 rounded border border-red-500 py-1 text-[12px] font-medium text-red-500">Delete</button></div></div>)}</div>}
     </ShopTabPanel>
   );
 }
@@ -584,7 +584,7 @@ function ShopRegrowsTab({ products, posts, events, isRegrown }) {
   return (
     <ShopTabPanel>
       <h2 className="mb-3 text-[18px] font-semibold">Regrows</h2>
-      {items.length === 0 ? <ShopEmptyTab>No regrows yet. Regrown community content will appear here.</ShopEmptyTab> : <div className="grid w-full min-w-0 grid-cols-2 gap-3">{items.map((item) => <div key={item.id} className="rounded-lg border border-[#E6E6E6] p-2">{item.image ? <img src={item.image} alt="" className="aspect-square w-full rounded object-cover" /> : <div className="flex aspect-square items-center justify-center rounded bg-[#F5FFF6] text-[#498467]">Community</div>}<span className="mt-2 block text-[12px] font-medium text-[#498467]">{item.type}</span><p className="mt-1 line-clamp-2 text-[14px]">{item.title}</p></div>)}</div>}
+      {items.length === 0 ? <ShopEmptyTab>No regrows yet. Regrown community content will appear here.</ShopEmptyTab> : <div className="grid w-full min-w-0 grid-cols-2 gap-3">{items.map((item) => <div key={item.id} className="rounded-lg border border-[#E6E6E6] p-2">{item.image ? <img src={item.image} alt="" className="aspect-square w-full rounded object-cover" /> : <div className="flex aspect-square items-center justify-center rounded bg-[#F5FFF6] text-brand">Community</div>}<span className="mt-2 block text-[12px] font-medium text-brand">{item.type}</span><p className="mt-1 line-clamp-2 text-[14px]">{item.title}</p></div>)}</div>}
     </ShopTabPanel>
   );
 }

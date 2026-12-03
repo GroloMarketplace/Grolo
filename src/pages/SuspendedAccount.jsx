@@ -27,7 +27,7 @@ export default function SuspendedAccount() {
         <p className="mt-3 max-w-sm text-[13px] leading-5 text-[#828282]">
           If you believe this was a mistake, contact Grolo support from your account administration channel.
         </p>
-        <button type="button" onClick={handleSignOut} className="mt-8 w-full max-w-sm rounded-lg bg-[#498467] py-3.5 text-[16px] font-medium text-white">Sign Out</button>
+        <button type="button" onClick={handleSignOut} className="mt-8 w-full max-w-sm rounded-lg bg-brand py-3.5 text-[16px] font-medium text-white">Sign Out</button>
       </div>
     </MobileScreenLayout>
   );

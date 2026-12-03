@@ -18,7 +18,7 @@ export default function ReviewSummary({ product, onClick }) {
         if (onClick) onClick(event);
         else navigate(`/product/${product.id}/reviews`);
       }}
-      className="inline-flex items-center gap-1 text-left text-[12px] text-[#498467]"
+      className="inline-flex items-center gap-1 text-left text-[12px] text-brand"
       aria-label={hasReviews ? `${average} stars, ${count} reviews` : "No reviews yet"}
     >
       <OutlineIcon name="star" size={13} fill={hasReviews ? "currentColor" : "none"} />

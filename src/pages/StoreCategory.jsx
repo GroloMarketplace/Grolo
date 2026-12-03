@@ -50,7 +50,7 @@ export default function StoreCategory() {
                 </div>
                 <ServiceCategoryLabel listing={product} className="mt-2 block" />
                 <span className="mt-1 block text-[14px] font-medium">{product.name}</span>
-                <span className="mt-0.5 block text-[16px] font-semibold text-[#498467]">{formatListingPrice(product)}</span>
+                <span className="mt-0.5 block text-[16px] font-semibold text-brand">{formatListingPrice(product)}</span>
               </button>
             ))}
           </div>

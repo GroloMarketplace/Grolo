@@ -4,7 +4,7 @@ import { Eye, EyeOff, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { isSupabaseConfigured } from "../lib/supabaseClient";
 import MobileScreenLayout from "../components/MobileScreenLayout";
-import groloLogo from "../assets/grolo-new-logo.svg";
+import groloLogo from "../assets/grolo-app-icon.png";
 
 function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());

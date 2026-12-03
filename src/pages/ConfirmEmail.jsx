@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 import MobileScreenLayout from "../components/MobileScreenLayout";
-import groloLogo from "../assets/grolo-new-logo.svg";
+import groloLogo from "../assets/grolo-full-logo.png";
 import { isSupabaseConfigured, supabase } from "../lib/supabaseClient";
 import { readPendingVerificationEmail, useAuth } from "../context/AuthContext";
 

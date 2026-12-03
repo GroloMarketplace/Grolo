@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import MobileScreenLayout from "../components/MobileScreenLayout";
-import groloLogo from "../assets/grolo-new-logo.svg";
+import groloLogo from "../assets/grolo-full-logo.png";
 
 export default function TermsAcceptance() {
   const navigate = useNavigate();

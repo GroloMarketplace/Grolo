@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { CheckCircle2 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import MobileScreenLayout from "../components/MobileScreenLayout";
-import groloLogo from "../assets/grolo-new-logo.svg";
+import groloLogo from "../assets/grolo-full-logo.png";
 
 function validatePassword(value) {
   if (value.length < 8) return "Password must be at least 8 characters.";

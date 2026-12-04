@@ -37,6 +37,7 @@ import { useBlockedAccount } from "../hooks/useBlockedAccount";
 import { useTrustSafety } from "../context/TrustSafetyContext";
 import { useResolvedSeller } from "../hooks/useEntityResolution";
 import { contentTimestamp } from "../utils/feedRanking";
+import { useEngagement } from "../context/EngagementContext";
 
 function isCanonicalSellerId(value) {
   return typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
@@ -269,7 +270,7 @@ export default function SellerProfile() {
               className="flex w-full max-w-full snap-x snap-mandatory overflow-x-auto no-scrollbar"
             >
             <ListingsTab sellerId={seller.id} products={sellerProducts} navigate={navigate} />
-            <PostsTab posts={sellerPosts} navigate={navigate} profile={sellerProfile} />
+            <PostsTab posts={sellerPosts} navigate={navigate} />
             <EventsTab events={sellerEvents} navigate={navigate} profile={sellerProfile} />
             </div>
           </div>
@@ -391,10 +392,42 @@ function ListingSection({ title, count, products, navigate, onCategory }) {
   );
 }
 
-function PostsTab({ posts, navigate, profile }) {
+function getPostMedia(post) {
+  const media = post.media?.length
+    ? post.media.map((item) => typeof item === "string" ? item : item.url).filter(Boolean)
+    : post.images?.length ? post.images.filter(Boolean) : post.image ? [post.image] : [];
+  const images = media.filter((url) => /\.(png|jpe?g|gif|webp|avif)(\?.*)?$/i.test(url) || url.startsWith("data:image/"));
+  return images.length ? images : media;
+}
+
+function PostsTab({ posts, navigate }) {
+  const { getPostEngagement } = useEngagement();
+  const postItems = posts.map((post) => ({ post, media: getPostMedia(post) }));
   return (
     <TabPanel>
-      {posts.length === 0 ? <EmptyTab>No posts yet</EmptyTab> : <div className="flex w-full min-w-0 flex-col gap-4">{posts.map((post) => <ActivityCard key={post.id} activity={{ id: post.id, type: "post", contentType: "post", label: post.name, timestamp: post.createdAt ?? post.time, post }} navigate={navigate} profile={profile} />)}</div>}
+      {postItems.length === 0 ? <EmptyTab>No posts yet</EmptyTab> : (
+        <div className="grid w-full min-w-0 grid-cols-3 gap-1">
+          {postItems.map(({ post, media }) => {
+            const engagement = getPostEngagement(post);
+            return (
+              <button key={post.id} type="button" onClick={() => navigate(`/post/${post.id}`)} className="group relative aspect-square overflow-hidden rounded-sm bg-[#F5F5F5] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+                {media.length > 0 ? (
+                  <img src={media[0]} alt={post.body || post.name || "Post"} className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105 group-active:scale-105" loading="lazy" />
+                ) : (
+                  <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#F5FFF6] to-[#EEF5F0] p-2">
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-brand">Text post</span>
+                    <p className="line-clamp-3 text-[11px] leading-snug text-[#4F5B51]">{post.body || post.name || "Community update"}</p>
+                  </div>
+                )}
+                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 to-transparent px-1.5 pb-1.5 pt-6 text-[10px] font-medium text-white">
+                  <span>❤️ {engagement.likes}</span>
+                  <span>💬 {engagement.comments}</span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      )}
     </TabPanel>
   );
 }

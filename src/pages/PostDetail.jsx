@@ -45,7 +45,9 @@ export default function PostDetail() {
   const [showShareSheet, setShowShareSheet] = useState(false);
   const [showRegrowConfirm, setShowRegrowConfirm] = useState(false);
   const [comments, setComments] = useState(post?.commentItems ?? []);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
   const replyInputRef = useRef(null);
+  const carouselRef = useRef(null);
   const resolvedSeller = useResolvedSeller(post?.sellerId ?? post?.authorId);
   const blocked = useBlockedAccount(post?.sellerId ?? post?.authorId);
   const seller = post ? resolvedSeller ?? sellers[post.sellerId] ?? Object.values(sellers).find((item) => item.name === post.name) : null;
@@ -61,7 +63,8 @@ export default function PostDetail() {
   const attachedProduct = post?.productId
     ? products.find((item) => item.id === post.productId) ?? listings.find((item) => item.id === post.productId)
     : null;
-  const postImages = post?.images?.length ? post.images : post?.image ? [post.image] : [];
+  const postImages = getPostImages(post);
+  const formattedPostDate = formatPostDate(post?.createdAt);
 
   useEffect(() => {
     if (!post?.id || !isSupabaseConfigured) return undefined;
@@ -130,9 +133,33 @@ export default function PostDetail() {
       actorAvatarUrl: buyerProfile.avatar,
       postId: post.id,
       quote: comment.text,
-      thumbnailUrl: post.image,
+      thumbnailUrl: postImages[0] ?? post.image,
     });
     void nextLiked;
+  };
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+    carouselRef.current?.scrollTo({ left: 0 });
+  }, [post?.id]);
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return undefined;
+    const handleScroll = () => {
+      const index = Math.round(carousel.scrollLeft / Math.max(1, carousel.clientWidth));
+      setActiveImageIndex((current) => current === index ? current : index);
+    };
+    carousel.addEventListener("scroll", handleScroll, { passive: true });
+    return () => carousel.removeEventListener("scroll", handleScroll);
+  }, [postImages.length]);
+
+  const scrollToImage = (index) => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    const nextIndex = Math.max(0, Math.min(index, postImages.length - 1));
+    carousel.scrollTo({ left: nextIndex * carousel.clientWidth, behavior: "smooth" });
+    setActiveImageIndex(nextIndex);
   };
 
   if (blocked) return <UnavailableAccount onBack={() => navigate(-1)} />;
@@ -148,17 +175,45 @@ export default function PostDetail() {
         <div className="flex items-center gap-3">
 
           <button type="button" onClick={openAuthorProfile} aria-label={`Open ${postAuthorName} profile`} className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><img src={postAvatar} alt={postAuthorName} className="h-10 w-10 rounded-full object-cover" /></button>
-          <div className="min-w-0 flex-1"><div className="flex items-center gap-1"><button type="button" onClick={openAuthorProfile} className="truncate text-left text-[16px] font-semibold text-brand hover:underline">{postAuthorName}</button><OfficialBadge accountId={post?.sellerId ?? post?.authorId} /><FoundingMemberBadge sellerId={post.sellerId} iconOnly /></div><div className="flex flex-col gap-1 text-[12px] text-[#828282]"><DistanceLabel content={post} /><span>{post.location ?? seller?.location ?? "Local community"} · {post.time}</span></div></div>
+          <div className="min-w-0 flex-1"><div className="flex items-center gap-1"><button type="button" onClick={openAuthorProfile} className="truncate text-left text-[16px] font-semibold text-brand hover:underline">{postAuthorName}</button><OfficialBadge accountId={post?.sellerId ?? post?.authorId} /><FoundingMemberBadge sellerId={post.sellerId} iconOnly /></div><div className="flex flex-col gap-1 text-[12px] text-[#828282]"><DistanceLabel content={post} /><span>{post.location ?? seller?.location ?? "Local community"} · {post.time}{formattedPostDate ? ` · ${formattedPostDate}` : ""}</span></div></div>
           <TrustSafetyActions contentType="post" contentId={post.id} reportedUserId={post.authorId ?? post.sellerId} blockUserId={post.authorId ?? post.sellerId} compact />
         </div>
         {postImages.length > 0 && (
-          <div className={postImages.length > 1 ? "mt-5 flex gap-2 overflow-x-auto no-scrollbar" : "mt-5"}>
-            {postImages.map((image, index) => (
-              <img key={index} src={image} alt="" className={postImages.length > 1 ? "aspect-square w-[85%] shrink-0 rounded-lg object-cover" : "aspect-square w-full rounded-lg object-cover"} />
-            ))}
+          <div className="relative mt-5">
+            <div
+              ref={carouselRef}
+              className="flex snap-x snap-mandatory overflow-x-auto no-scrollbar"
+              aria-label="Post images"
+              role="region"
+              onKeyDown={(event) => {
+                if (event.key === "ArrowLeft") scrollToImage(activeImageIndex - 1);
+                if (event.key === "ArrowRight") scrollToImage(activeImageIndex + 1);
+              }}
+            >
+              {postImages.map((image, index) => (
+                <img
+                  key={`${image}-${index}`}
+                  src={image}
+                  alt={`Post image ${index + 1}`}
+                  className="aspect-square w-full shrink-0 snap-center object-cover"
+                />
+              ))}
+            </div>
+            {postImages.length > 1 && (
+              <>
+                <button type="button" aria-label="Previous image" onClick={() => scrollToImage(activeImageIndex - 1)} className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[18px] text-[#1E1E1E] shadow-sm">‹</button>
+                <button type="button" aria-label="Next image" onClick={() => scrollToImage(activeImageIndex + 1)} className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[18px] text-[#1E1E1E] shadow-sm">›</button>
+                <div className="mt-2 flex justify-center gap-1.5" aria-label={`${activeImageIndex + 1} of ${postImages.length}`}>
+                  {postImages.map((_, index) => (
+                    <button key={index} type="button" aria-label={`Go to image ${index + 1}`} onClick={() => scrollToImage(index)} className={`h-1.5 w-1.5 rounded-full ${index === activeImageIndex ? "bg-brand" : "bg-[#D9D9D9]"}`} />
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         )}
         <p className="mt-5 whitespace-pre-wrap text-[16px] leading-7">{post.body}</p>
+        {formattedPostDate && <p className="mt-2 text-[12px] text-[#828282]">Posted {formattedPostDate}</p>}
         {attachedProduct && (
           <button
             type="button"
@@ -177,7 +232,8 @@ export default function PostDetail() {
             </div>
           </button>
         )}
-        <div className="mt-6 flex items-center justify-between border-y border-[#E6E6E6] py-3"><EngagementButton label={null} active={engagement.liked} ariaLabel="Like post" onClick={handlePostLike}><LikeIcon active={engagement.liked} /></EngagementButton><EngagementButton label={engagement.comments} ariaLabel="View comments" onClick={() => navigate("/comments", { state: { content: { type: "post", post } } })}><CommentIcon /></EngagementButton><EngagementButton label={null} ariaLabel="Share post" onClick={() => setShowShareSheet(true)}><ShareIcon /></EngagementButton><EngagementButton label={null} active={regrown} ariaLabel="Regrow post" onClick={() => setShowRegrowConfirm(true)}><RegrowIcon active={regrown} /></EngagementButton></div>
+        <div className="mt-3 flex items-center gap-4 text-[13px] text-[#5D6D64]" aria-label="Post engagement summary"><span>{engagement.likes} likes</span><span>{engagement.comments} comments</span><span>{engagement.shares} shares</span></div>
+        <div className="mt-6 flex items-center justify-between border-y border-[#E6E6E6] py-3"><EngagementButton label={null} active={engagement.liked} ariaLabel="Like post" onClick={handlePostLike}><LikeIcon active={engagement.liked} /></EngagementButton><EngagementButton label={null} ariaLabel="View comments" onClick={() => navigate("/comments", { state: { content: { type: "post", post } } })}><CommentIcon /></EngagementButton><EngagementButton label={null} ariaLabel="Share post" onClick={() => setShowShareSheet(true)}><ShareIcon /></EngagementButton><EngagementButton label={null} active={regrown} ariaLabel="Regrow post" onClick={() => setShowRegrowConfirm(true)}><RegrowIcon active={regrown} /></EngagementButton></div>
         <section className="mt-6 border-t border-[#E6E6E6] pt-5">
           <h2 className="text-[18px] font-semibold">Comments</h2>
           {state?.commentId && !findComment(comments, state.commentId) ? <p className="mt-3 rounded-lg bg-[#F5F5F5] p-3 text-[14px] text-[#828282]">This comment is no longer available.</p> : (
@@ -239,6 +295,21 @@ function addReplyToComment(comments, parentId, reply) {
 
 function containsComment(comments, id) {
   return comments.some((comment) => String(comment.id) === String(id) || containsComment(comment.replies ?? [], id));
+}
+
+function getPostImages(post) {
+  const media = post?.media?.length
+    ? post.media.map((item) => typeof item === "string" ? item : item.url).filter(Boolean)
+    : post?.images?.length ? post.images.filter(Boolean) : post?.image ? [post.image] : [];
+  const images = media.filter((url) => /\.(png|jpe?g|gif|webp|avif)(\?.*)?$/i.test(url) || url.startsWith("data:image/"));
+  return images.length ? images : media;
+}
+
+function formatPostDate(createdAt) {
+  if (!createdAt) return "";
+  const parsed = new Date(createdAt);
+  if (Number.isNaN(parsed.getTime())) return "";
+  return parsed.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 }
 
 function EngagementButton({ children, label, onClick, ariaLabel, active }) {

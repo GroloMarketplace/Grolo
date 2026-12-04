@@ -38,6 +38,7 @@ import { useTrustSafety } from "../context/TrustSafetyContext";
 import { useResolvedSeller } from "../hooks/useEntityResolution";
 import { contentTimestamp } from "../utils/feedRanking";
 import { useEngagement } from "../context/EngagementContext";
+import BusinessLinks from "../components/BusinessLinks";
 
 function isCanonicalSellerId(value) {
   return typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
@@ -195,6 +196,7 @@ export default function SellerProfile() {
             </div>
 
             <p className="whitespace-pre-wrap text-[14px] mt-3 leading-[140%]">{sellerProfile.description}</p>
+            <BusinessLinks profile={sellerProfile} className="mt-3" />
             <PaymentMethodsList paymentSettings={sellerPaymentMethods} />
 
             <ReputationSummary snapshot={reputationSnapshot} audience="seller" sellerId={seller.id} foundingMember={sellerProfile.foundingMember} memberSince={sellerProfile.createdAt} storeCreatedAt={sellerProfile.storeOpenedAt} includeFoundingMember={false} runtimeDiagnostic className="mt-3" />
@@ -295,7 +297,7 @@ function PaymentMethodsList({ paymentSettings }) {
       <div className="text-[12px] font-medium text-brand">Accepted Payment Methods</div>
       {methods.includes("cash") && <div className="mt-1 text-[13px] text-[#4F4F4F]">Cash · Pay at pickup</div>}
       {methods.includes("etransfer") && <div className="mt-1 text-[13px] text-[#4F4F4F]">E-Transfer Available</div>}
-      <div className="mt-1 text-[12px] text-[#828282]">Credit/Debit (Coming Soon)</div>
+      {methods.includes("creditdebit") && <div className="mt-1 text-[13px] text-[#4F4F4F]">Credit / Debit Accepted</div>}
     </div>
   );
 }

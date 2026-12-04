@@ -29,6 +29,7 @@ import {
 } from "../context/EventContext";
 import { displayPostClassification } from "../data/postClassifications";
 import { formatListingPrice } from "../utils/listingDisplay";
+import { formatRelativeTime } from "../utils/relativeTime";
 import ServiceCategoryLabel from "../components/ServiceCategoryLabel";
 import OutlineIcon from "../components/OutlineIcon";
 import FoundingMemberBadge from "../components/FoundingMemberBadge";
@@ -366,11 +367,15 @@ function FollowingFeed({ followedSellers, location, radius, hiddenContentIds, bl
   const items = getFollowedItems({ posts: followedPosts, events, listings: followedListings, hiddenContentIds, location });
 
   return (
-    <div className="flex flex-col gap-8 px-4 py-6">
+    <div className="flex flex-col">
       {items.length === 0 ? (
-        <div className="text-center py-12"><p className="text-[14px] text-[#828282]">{followedSellers.length === 0 ? "Follow stores to see their posts here" : "No content from followed stores yet"}</p></div>
+        <div className="text-center py-12 px-4"><p className="text-[14px] text-[#828282]">{followedSellers.length === 0 ? "Follow stores to see their posts here" : "No content from followed stores yet"}</p></div>
       ) : (
-        items.map((item) => renderCommunityItem(item, null, onComment, onShare))
+        items.map((item, index) => (
+          <div key={item.id} className={index > 0 ? "border-t border-[#F0F0F0]" : ""}>
+            {renderCommunityItem(item, null, onComment, onShare)}
+          </div>
+        ))
       )}
     </div>
   );
@@ -461,10 +466,16 @@ function CommunityFeed({ filter, followedSellers, followedSellerIds, interactedS
         ))}
         </div>
       </div>
-      <div className="flex flex-col gap-4 px-4 py-3">
-        <p className="text-[12px] text-[#828282]">Showing results within {discoveryRadiusLabel(radius)}</p>
-        <CommunityImpactCard />
-        {items.map((item) => renderCommunityItem(item, onOpenDetail, onComment, onShare))}
+      <div className="flex flex-col">
+        <div className="px-4 py-3 border-b border-[#F0F0F0]">
+          <p className="text-[12px] text-[#828282]">Showing results within {discoveryRadiusLabel(radius)}</p>
+          <CommunityImpactCard />
+        </div>
+        {items.map((item, index) => (
+          <div key={item.id} className={index > 0 ? "border-t border-[#F0F0F0]" : ""}>
+            {renderCommunityItem(item, onOpenDetail, onComment, onShare)}
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -505,6 +516,83 @@ function renderCommunityItem(item, onOpenDetail, onComment, onShare) {
   return <PromotionFeedCard key={item.id} promotion={item.promotion} product={item.product} onOpenDetail={onOpenDetail} onShare={onShare} />;
 }
 
+function ListingImageCarousel({ images, alt, onOpen, promotion }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const scrollRef = useRef(null);
+
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return undefined;
+    const handleScroll = () => {
+      const index = Math.round(container.scrollLeft / Math.max(1, container.clientWidth * 0.85));
+      setActiveIndex((current) => current === index ? current : index);
+    };
+    container.addEventListener("scroll", handleScroll, { passive: true });
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, [images.length]);
+
+  const scrollToIndex = (index) => {
+    const container = scrollRef.current;
+    if (!container) return;
+    const nextIndex = Math.max(0, Math.min(index, images.length - 1));
+    container.scrollTo({ left: nextIndex * container.clientWidth * 0.85, behavior: "smooth" });
+    setActiveIndex(nextIndex);
+  };
+
+  if (!images?.length) return null;
+  const multiple = images.length > 1;
+
+  return (
+    <div>
+      <div
+        ref={scrollRef}
+        className={multiple ? "flex gap-1 overflow-x-auto no-scrollbar" : "relative"}
+        role="region"
+        aria-label={`${alt} images`}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") scrollToIndex(activeIndex - 1);
+          if (event.key === "ArrowRight") scrollToIndex(activeIndex + 1);
+        }}
+      >
+        {images.map((image, index) => (
+          <button
+            key={`${image}-${index}`}
+            type="button"
+            onClick={onOpen}
+            className={multiple
+              ? "relative aspect-square w-[85%] shrink-0 overflow-hidden rounded"
+              : "relative aspect-square w-full shrink-0 overflow-hidden rounded"}
+          >
+            <img
+              src={image}
+              alt={`${alt} ${index + 1}`}
+              className="h-full w-full object-cover transition-opacity hover:opacity-90"
+              loading="lazy"
+            />
+            {index === 0 && promotion && <PromotionBadge promotion={promotion} className="absolute left-2 top-2" />}
+          </button>
+        ))}
+      </div>
+      {multiple && (
+        <div className="mt-2 flex justify-center gap-1.5" aria-label={`${activeIndex + 1} of ${images.length}`}>
+          {images.map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              aria-label={`Go to image ${index + 1}`}
+              onClick={(event) => {
+                event.stopPropagation();
+                scrollToIndex(index);
+              }}
+              className={`h-1.5 w-1.5 rounded-full transition-colors ${index === activeIndex ? "bg-brand" : "bg-[#D9D9D9]"}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ListingFeedCard({ product, onOpenDetail, onShare }) {
   const navigate = useNavigate();
   const openDetail = onOpenDetail ?? ((path, state) => navigate(path, { state }));
@@ -525,6 +613,10 @@ function ListingFeedCard({ product, onOpenDetail, onShare }) {
     const sellerId = seller?.id ?? product.sellerId;
     if (sellerId) navigate(`/seller/${encodeURIComponent(sellerId)}`);
   };
+  const listingImages = product.images?.length ? product.images : product.image ? [product.image] : [];
+  const createdAtTime = product.createdAt ? new Date(product.createdAt).getTime() : NaN;
+  const listingAge = Date.now() - createdAtTime;
+  const isNewListing = Number.isFinite(createdAtTime) && listingAge >= 0 && listingAge < 14 * 86400000;
   return (
     <div
       role="button"
@@ -534,7 +626,7 @@ function ListingFeedCard({ product, onOpenDetail, onShare }) {
         if (event.target !== event.currentTarget) return;
         if (event.key === "Enter" || event.key === " ") openProduct();
       }}
-      className="cursor-pointer rounded-lg border border-[#E6E6E6] p-3"
+      className="cursor-pointer px-4 pt-3 pb-3"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
@@ -548,20 +640,26 @@ function ListingFeedCard({ product, onOpenDetail, onShare }) {
         <TrustSafetyActions contentType="listing" contentId={product.databaseId ?? product.id} reportedUserId={product.sellerId} hideItem={{ contentType: "listing", contentId: product.id }} compact />
       </div>
       <DistanceLabel content={product} className="mt-1" />
-      <p className="text-[12px] text-[#828282]">{product.postedAt ?? "Recently posted"}</p>
       <ServiceCategoryLabel listing={product} className="mt-1 block" />
       <VacationBadge sellerId={product.sellerId} />
-      <button type="button" onClick={openProduct} className="relative mt-3 block w-full text-left">
-        <img src={product.image} alt={product.name} className="aspect-square w-full rounded object-cover" />
-        {product.promotion && <PromotionBadge promotion={product.promotion} className="absolute left-2 top-2" />}
-      </button>
+      <div className="mt-2" onClick={(event) => event.stopPropagation()}>
+        <ListingImageCarousel
+          images={listingImages}
+          alt={product.name}
+          onOpen={openProduct}
+          promotion={product.promotion}
+        />
+      </div>
       <button type="button" onClick={openProduct} className="mt-2 block text-left">
-        <h3 className="text-[16px] font-semibold">{product.name}</h3>
+        <div className="flex items-center gap-2">
+          <h3 className="text-[16px] font-semibold">{product.name}</h3>
+          {isNewListing && <span className="shrink-0 rounded-full bg-[#E8F5EA] px-2 py-0.5 text-[11px] font-medium text-brand">NEW</span>}
+        </div>
         {hasDiscount ? <p className="text-[14px] text-brand">${discountedPrice.toFixed(2)} <span className="text-[11px] text-[#828282] line-through">${originalPrice.toFixed(2)}</span></p> : <p className="text-[14px] text-brand">{formatListingPrice(product)}</p>}
         <TradeBadge listing={product} compact className="mt-1" />
       </button>
       <ReviewSummary product={product} onClick={openReviews} />
-      <div className="mt-3 flex justify-end gap-4"><SaveButton savedItem={savedItem} /><ShareButton onClick={() => onShare(menuContent, undefined)} /></div>
+      <div className="mt-2 flex justify-end gap-4"><SaveButton savedItem={savedItem} /><ShareButton onClick={() => onShare(menuContent, undefined)} /></div>
     </div>
   );
 }
@@ -583,27 +681,27 @@ function PromotionFeedCard({ promotion, product, onOpenDetail, onShare }) {
   const openSeller = () => navigate(`/seller/${promotion.sellerId}`);
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-[#DCEBE0] bg-gradient-to-br from-[#F7FCF8] via-white to-[#FFFDF5] shadow-[0_6px_18px_rgba(31,90,69,0.12)]">
-      <div className="flex items-center justify-between gap-2 px-4 pt-4">
+    <article className="px-4 pt-3 pb-3">
+      <div className="flex items-center justify-between gap-2">
         <button type="button" onClick={openSeller} className="flex min-w-0 items-center gap-2 text-left">
           <img src={seller.avatar ?? ""} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" />
           <span className="truncate text-[14px] font-semibold text-brand">{storeName}</span>
           <OfficialBadge accountId={promotion.sellerId} />
         </button>
       </div>
-      <div className="px-4 pt-3">
+      <div className="pt-2">
         <PromotionBadge promotion={promotion} variant={isStorePromotion ? "featured" : undefined} label={isStorePromotion ? "Featured" : undefined} />
       </div>
       <VacationBadge sellerId={promotion.sellerId} />
-      <button type="button" onClick={openDestination} className="group relative mt-3 block h-[210px] w-full overflow-hidden text-left">
+      <button type="button" onClick={openDestination} className="group relative mt-2 block h-[210px] w-full overflow-hidden text-left">
         {heroImage ? <img src={heroImage} alt={isStorePromotion ? storeName || "Featured store" : product.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" /> : <div className="flex h-full w-full items-center justify-center bg-[#EAF5ED] text-brand"><Store aria-hidden="true" className="h-16 w-16" strokeWidth={1.3} /></div>}
         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
       </button>
-      <div className="p-4 pt-3">
+      <div className="pt-2">
         <h2 className="text-[20px] font-semibold tracking-[-0.3px]">{promotion.title}</h2>
         {storeLocation && <DistanceLabel content={{ ...(product ?? promotion), location: storeLocation }} className="mt-2" />}
         <p className="mt-2 text-[12px] font-medium uppercase tracking-[0.4px] text-[#6B756F]">{promotionUrgencyLabel(promotion)}</p>
-        <div className="mt-4 flex items-center justify-between gap-4"><button type="button" onClick={openDestination} className="rounded-xl bg-brand px-4 py-2.5 text-[13px] font-semibold text-white shadow-[0_3px_8px_rgba(9,136,99,0.18)]">View Promotion</button><div className="flex gap-4">{savedItem && <SaveButton savedItem={savedItem} />}<ShareButton onClick={() => onShare(menuContent, undefined)} /></div></div>
+        <div className="mt-3 flex items-center justify-between gap-4"><button type="button" onClick={openDestination} className="rounded-xl bg-brand px-4 py-2.5 text-[13px] font-semibold text-white shadow-[0_3px_8px_rgba(9,136,99,0.18)]">View Promotion</button><div className="flex gap-4">{savedItem && <SaveButton savedItem={savedItem} />}<ShareButton onClick={() => onShare(menuContent, undefined)} /></div></div>
       </div>
     </article>
   );
@@ -618,7 +716,7 @@ function AttachedListingCard({ product, onOpenDetail }) {
     openDetail(`/product/${product.id}`, { sellerId: product.sellerId });
   };
   return (
-    <button type="button" onClick={openProduct} className="rounded-lg border border-[#E6E6E6] p-3 text-left">
+    <button type="button" onClick={openProduct} className="rounded-lg bg-[#F8F8F8] p-3 text-left w-full">
       <p className="mb-2 text-[12px] font-medium text-[#828282]">Attached Listing</p>
       <div className="flex items-center gap-3">
         {product.image && <img src={product.image} alt={product.name} className="h-12 w-12 shrink-0 rounded-lg object-cover" />}
@@ -706,7 +804,7 @@ function EventPost({ event, onOpenDetail, onComment, onShare }) {
 
 
   return (
-    <div className="rounded-lg border border-[#E6E6E6] p-3 flex flex-col gap-3">
+    <div className="px-4 pt-3 pb-3">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-3">
           <button onClick={openSeller} className="shrink-0">
@@ -730,17 +828,18 @@ function EventPost({ event, onOpenDetail, onComment, onShare }) {
             </div>
             <span className="text-[12px] text-[#828282]">
               {formatEventDate(event.date)}
+              {formatRelativeTime(event.createdAt) && ` · Posted ${formatRelativeTime(event.createdAt)}`}
             </span>
             <EventAttendanceCount eventId={event.id} />
           </div>
           <TrustSafetyActions contentType="event" contentId={event.id} reportedUserId={event.sellerId} hideItem={{ contentType: "event", contentId: event.id }} compact />
         </div>
       </div>
-      <DistanceLabel content={event} />
+      <DistanceLabel content={event} className="mt-1" />
 
       <button
         onClick={openEvent}
-        className="relative w-full aspect-square overflow-hidden rounded"
+        className="relative w-full aspect-square overflow-hidden mt-2"
       >
         <img
           src={event.image}
@@ -752,15 +851,15 @@ function EventPost({ event, onOpenDetail, onComment, onShare }) {
         </span>
       </button>
 
-      <button onClick={openEvent} className="text-left">
+      <button onClick={openEvent} className="text-left mt-2">
         <h3 className="text-[16px] font-semibold tracking-[-0.32px]">
           {event.title}
         </h3>
       </button>
 
-      <p className="whitespace-pre-wrap text-[14px] leading-[140%]">{event.description}</p>
+      <p className="whitespace-pre-wrap text-[14px] leading-[140%] mt-1">{event.description}</p>
 
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1 mt-2">
         <EventMeta label="Category" value={event.type} />
         <EventMeta label="Date" value={formatEventDate(event.date)} />
         <EventMeta
@@ -770,18 +869,20 @@ function EventPost({ event, onOpenDetail, onComment, onShare }) {
         <EventMeta label="Location" value={formatLocation(event)} />
       </div>
 
-      <EngagementRow
-        likes={likes}
-        comments={engagement.comments}
-        reposts={reposts}
-        shares={shares}
-        liked={engagement.liked}
-        reposted={engagement.regrown}
-        onLike={handleLike}
-        onComment={() => onComment({ type: "event", event, seller })}
-        onRepost={handleRepost}
-        onShare={() => onShare(menuContent, () => incrementShares("event", event.id))}
-      />
+      <div className="mt-3">
+        <EngagementRow
+          likes={likes}
+          comments={engagement.comments}
+          reposts={reposts}
+          shares={shares}
+          liked={engagement.liked}
+          reposted={engagement.regrown}
+          onLike={handleLike}
+          onComment={() => onComment({ type: "event", event, seller })}
+          onRepost={handleRepost}
+          onShare={() => onShare(menuContent, () => incrementShares("event", event.id))}
+        />
+      </div>
     </div>
   );
 }
@@ -798,19 +899,52 @@ function EventMeta({ label, value }) {
 }
 
 function PostMediaGallery({ media, onOpen, promotion }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const scrollRef = useRef(null);
+
+  useEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return undefined;
+    const handleScroll = () => {
+      const index = Math.round(container.scrollLeft / Math.max(1, container.clientWidth * 0.85));
+      setActiveIndex((current) => current === index ? current : index);
+    };
+    container.addEventListener("scroll", handleScroll, { passive: true });
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, [media.length]);
+
   if (!media.length) return null;
   return (
-    <div className={media.length > 1 ? "flex gap-1 overflow-x-auto no-scrollbar" : "relative"}>
-      {media.map((item, index) => {
-        const className = media.length > 1 ? "relative aspect-square w-[85%] shrink-0 overflow-hidden rounded" : "relative w-full aspect-square overflow-hidden rounded";
-        if (item.kind === "video") {
-          return <div key={`${item.url}-${index}`} className={className}><video src={item.url} controls playsInline className="h-full w-full object-cover" /><PromotionBadge promotion={index === 0 ? promotion : null} className="absolute left-2 top-2" /></div>;
-        }
-        if (item.kind === "audio") {
-          return <div key={`${item.url}-${index}`} className="flex min-h-24 min-w-[85%] items-center rounded bg-[#F5F5F5] p-3"><audio src={item.url} controls className="w-full" /></div>;
-        }
-        return <button key={`${item.url}-${index}`} type="button" onClick={onOpen} className={className}><img src={item.url} alt="" className="h-full w-full object-cover transition-opacity hover:opacity-90" />{index === 0 && <PromotionBadge promotion={promotion} className="absolute left-2 top-2" />}</button>;
-      })}
+    <div>
+      <div ref={scrollRef} className={media.length > 1 ? "flex gap-1 overflow-x-auto no-scrollbar" : "relative"}>
+        {media.map((item, index) => {
+          const className = media.length > 1 ? "relative aspect-square w-[85%] shrink-0 overflow-hidden rounded" : "relative w-full aspect-square overflow-hidden rounded";
+          if (item.kind === "video") {
+            return <div key={`${item.url}-${index}`} className={className}><video src={item.url} controls playsInline className="h-full w-full object-cover" /><PromotionBadge promotion={index === 0 ? promotion : null} className="absolute left-2 top-2" /></div>;
+          }
+          if (item.kind === "audio") {
+            return <div key={`${item.url}-${index}`} className="flex min-h-24 min-w-[85%] items-center rounded bg-[#F5F5F5] p-3"><audio src={item.url} controls className="w-full" /></div>;
+          }
+          return <button key={`${item.url}-${index}`} type="button" onClick={onOpen} className={className}><img src={item.url} alt="" className="h-full w-full object-cover transition-opacity hover:opacity-90" />{index === 0 && <PromotionBadge promotion={promotion} className="absolute left-2 top-2" />}</button>;
+        })}
+      </div>
+      {media.length > 1 && (
+        <div className="mt-2 flex justify-center gap-1.5" aria-label={`${activeIndex + 1} of ${media.length}`}>
+          {media.map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              aria-label={`Go to image ${index + 1}`}
+              onClick={() => {
+                if (scrollRef.current) {
+                  scrollRef.current.scrollTo({ left: index * scrollRef.current.clientWidth * 0.85, behavior: "smooth" });
+                }
+              }}
+              className={`h-1.5 w-1.5 rounded-full transition-colors ${index === activeIndex ? "bg-brand" : "bg-[#D9D9D9]"}`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -825,6 +959,7 @@ function Post({ post, stacked, onOpenDetail, onComment, onShare }) {
   const { settings: buyerProfile } = useBuyerSettings();
   const { listings } = useListings();
   const isOfficialAccount = useOfficialAccountCheck();
+  const [isCaptionExpanded, setIsCaptionExpanded] = useState(false);
   const engagement = getPostEngagement(post);
   const resolvedSeller = useResolvedSeller(post.sellerId ?? post.authorId);
   const seller = resolvedSeller ?? sellers[post.sellerId] ?? Object.values(sellers).find((item) => item.id === post.sellerId);
@@ -835,6 +970,11 @@ function Post({ post, stacked, onOpenDetail, onComment, onShare }) {
   const likes = engagement.likes;
   const comments = engagement.comments;
   const shares = engagement.shares;
+  const captionMaxLength = 150;
+  const shouldTruncateCaption = post.body && post.body.length > captionMaxLength;
+  const truncatedCaption = shouldTruncateCaption && !isCaptionExpanded
+    ? post.body.slice(0, captionMaxLength).trim() + "..."
+    : post.body;
   const promotion = post.productId ? promotionsForProduct(post.productId)[0] : null;
   const product = post.productId
     ? products.find((item) => item.id === post.productId) ?? listings.find((item) => item.id === post.productId)
@@ -897,8 +1037,6 @@ function Post({ post, stacked, onOpenDetail, onComment, onShare }) {
     openDetail(`/post/${post.id}`);
   };
 
-  const openPostDetail = () => openDetail(`/post/${post.id}`);
-
   const avatar = (
     <button onClick={handleSellerClick} className="shrink-0">
       <img
@@ -924,59 +1062,112 @@ function Post({ post, stacked, onOpenDetail, onComment, onShare }) {
         <span className="shrink-0 text-[14px] text-[#B56576]">in {displayPostClassification(post.classification)}</span>
       </div>
       <DistanceLabel content={post} className="mt-0.5" />
-      <span className="text-[12px] text-[#828282]">{post.time}</span>
+      <span className="text-[12px] text-[#828282]">{formatRelativeTime(post.createdAt) || post.time}</span>
     </div>
   );
 
-  const content = (
+  const imageSection = (
     <>
       <PostMediaGallery media={postMedia} onOpen={handleImageClick} promotion={promotion} />
-
       {product && <VacationBadge sellerId={product.sellerId} />}
-      <button type="button" onClick={openPostDetail} className="whitespace-pre-wrap text-left text-[14px] leading-[140%]">{post.body}</button>
-
-      {product && <AttachedListingCard product={product} onOpenDetail={openDetail} />}
-
-      <EngagementRow
-        likes={likes}
-        comments={comments}
-        reposts={reposts}
-        shares={shares}
-        liked={engagement.liked}
-        reposted={engagement.regrows > 0}
-        onLike={handleSave}
-        onComment={() => onComment({ type: "post", post })}
-        onRepost={handleRepost}
-        onShare={() => onShare(menuContent, () => incrementPostShares(post.id))}
-        showNonCommentCounts={false}
-      />
     </>
   );
 
+  const actionSection = (
+    <EngagementRow
+      likes={likes}
+      comments={comments}
+      reposts={reposts}
+      shares={shares}
+      liked={engagement.liked}
+      reposted={engagement.regrows > 0}
+      onLike={handleSave}
+      onComment={() => onComment({ type: "post", post })}
+      onRepost={handleRepost}
+      onShare={() => onShare(menuContent, () => incrementPostShares(post.id))}
+      showNonCommentCounts={false}
+    />
+  );
+
+  const captionSection = (
+    <>
+      {likes > 0 && (
+        <div className="text-[14px] font-semibold text-[#1E1E1E]">{likes} {likes === 1 ? "like" : "likes"}</div>
+      )}
+      <div className="mt-1 whitespace-pre-wrap text-left text-[14px] leading-[140%]">
+        {shouldTruncateCaption && !isCaptionExpanded ? (
+          <>
+            {truncatedCaption}
+            <button
+              type="button"
+              onClick={() => setIsCaptionExpanded(true)}
+              className="ml-1 text-[#828282] hover:text-[#4F4F4F]"
+            >
+              more
+            </button>
+          </>
+        ) : (
+          <>
+            {post.body}
+            {shouldTruncateCaption && isCaptionExpanded && (
+              <button
+                type="button"
+                onClick={() => setIsCaptionExpanded(false)}
+                className="ml-1 text-[#828282] hover:text-[#4F4F4F]"
+              >
+                less
+              </button>
+            )}
+          </>
+        )}
+      </div>
+    </>
+  );
+
+  const attachedListingSection = product ? <AttachedListingCard product={product} onOpenDetail={openDetail} /> : null;
+
   if (stacked) {
     return (
-      <div className="rounded-lg border border-[#E6E6E6] p-3 flex flex-col gap-3">
-        <div className="flex items-start justify-between">
-          <div className="flex items-center gap-3">
-            {avatar}
-            {meta}
+      <div>
+        <div className="px-4 pt-3 pb-2">
+          <div className="flex items-start justify-between">
+            <div className="flex items-center gap-3">
+              {avatar}
+              {meta}
+            </div>
+            <TrustSafetyActions contentType="post" contentId={post.id} reportedUserId={post.authorId ?? post.sellerId} blockUserId={post.authorId ?? post.sellerId} hideItem={{ contentType: "post", contentId: post.id }} compact />
           </div>
-          <TrustSafetyActions contentType="post" contentId={post.id} reportedUserId={post.authorId ?? post.sellerId} blockUserId={post.authorId ?? post.sellerId} hideItem={{ contentType: "post", contentId: post.id }} compact />
         </div>
-        {content}
+        {imageSection}
+        <div className="px-4 pt-2 pb-3">
+          {actionSection}
+          <div className="mt-2">
+            {captionSection}
+          </div>
+          {attachedListingSection && <div className="mt-3">{attachedListingSection}</div>}
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border border-[#E6E6E6] p-3 flex gap-3">
-      {avatar}
-      <div className="flex flex-col gap-3 flex-1">
-        <div className="flex items-start justify-between">
-          {meta}
-          <TrustSafetyActions contentType="post" contentId={post.id} reportedUserId={post.authorId ?? post.sellerId} blockUserId={post.authorId ?? post.sellerId} hideItem={{ contentType: "post", contentId: post.id }} compact />
+    <div>
+      <div className="px-4 pt-3 pb-2 flex gap-3">
+        {avatar}
+        <div className="flex flex-col flex-1">
+          <div className="flex items-start justify-between">
+            {meta}
+            <TrustSafetyActions contentType="post" contentId={post.id} reportedUserId={post.authorId ?? post.sellerId} blockUserId={post.authorId ?? post.sellerId} hideItem={{ contentType: "post", contentId: post.id }} compact />
+          </div>
         </div>
-        {content}
+      </div>
+      {imageSection}
+      <div className="px-4 pt-2 pb-3">
+        {actionSection}
+        <div className="mt-2">
+          {captionSection}
+        </div>
+        {attachedListingSection && <div className="mt-3">{attachedListingSection}</div>}
       </div>
     </div>
   );
@@ -1314,7 +1505,7 @@ export function Notifications() {
                     {n.name}
                   </button>
                   <OfficialBadge accountId={actorUserId} />
-                  <span className="text-[14px] text-black/50">{n.time}</span>
+                  <span className="text-[14px] text-black/50">{formatRelativeTime(n.createdAt) || n.time}</span>
                 </div>
                 <div className="mt-0.5 text-[14px] leading-5 text-black/60">{n.action}</div>
                 {n.quote && (

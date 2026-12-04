@@ -1,4 +1,5 @@
 import { isSupabaseConfigured, supabase } from "../supabaseClient";
+import { formatRelativeTime } from "../../utils/relativeTime";
 
 const POST_SELECT = "*";
 
@@ -7,13 +8,7 @@ function requireSupabase() {
 }
 
 function formatPostTime(createdAt) {
-  if (!createdAt) return "Just now";
-  const elapsedMinutes = Math.max(0, Math.floor((Date.now() - new Date(createdAt).getTime()) / 60000));
-  if (elapsedMinutes < 1) return "Just now";
-  if (elapsedMinutes < 60) return `${elapsedMinutes}m`;
-  const elapsedHours = Math.floor(elapsedMinutes / 60);
-  if (elapsedHours < 24) return `${elapsedHours}h`;
-  return `${Math.floor(elapsedHours / 24)}d`;
+  return formatRelativeTime(createdAt) || "Just now";
 }
 
 export function postFromRow(row) {

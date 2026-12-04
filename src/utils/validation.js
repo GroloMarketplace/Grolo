@@ -72,7 +72,7 @@ export function validateSellerProfile(form) {
   if (form.email?.trim() && !isValidEmail(form.email)) return "Enter a valid business email address or leave it blank.";
   if (!isValidWebsite(form.website)) return "Enter a valid website URL, such as www.example.com.";
   if (!isValidPhone(form.phone)) return "Enter a valid phone number or leave it blank.";
-  if ([form.instagram, form.facebook, form.x].some((value) => String(value ?? "").trim().length > VALIDATION_LIMITS.socialHandle)) return `Social handles must be ${VALIDATION_LIMITS.socialHandle} characters or fewer.`;
+  if ([form.instagram, form.facebook, form.x, form.tiktok, form.youtube, form.etsy].some((value) => String(value ?? "").trim().length > VALIDATION_LIMITS.socialHandle)) return `Social handles must be ${VALIDATION_LIMITS.socialHandle} characters or fewer.`;
   return null;
 }
 

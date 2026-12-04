@@ -63,9 +63,9 @@ function PaymentInstructions({ paymentSettings, total, orderNumber }) {
       <div className="text-[12px] font-medium text-brand">Payment Instructions</div>
       {methods.includes("etransfer") && <div className="mt-1 text-[13px] text-black/70"><span className="font-medium">E-Transfer Email:</span> {eTransferEmail}</div>}
       {methods.includes("cash") && <div className="mt-1 text-[13px] text-black/70">Cash · Pay at pickup</div>}
+      {methods.includes("creditdebit") && <div className="mt-1 text-[13px] text-black/70">Credit / Debit accepted</div>}
       <div className="mt-1 text-[13px] text-black/70"><span className="font-medium">Order Total:</span> ${total.toFixed(2)}</div>
       <div className="mt-1 text-[13px] text-black/70"><span className="font-medium">Order Number:</span> {orderNumber}</div>
-      <div className="mt-1 text-[12px] text-[#828282]">Credit/Debit (Coming Soon)</div>
     </div>
   );
 }

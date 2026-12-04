@@ -44,6 +44,15 @@ alter table profiles add column if not exists vacation_mode boolean not null def
 alter table profiles add column if not exists vacation_message text;
 alter table profiles add column if not exists return_date text;
 alter table profiles add column if not exists social_links text;
+alter table profiles add column if not exists instagram_handle text;
+alter table profiles add column if not exists facebook_handle text;
+alter table profiles add column if not exists x_handle text;
+alter table profiles add column if not exists tiktok_handle text;
+alter table profiles add column if not exists youtube_handle text;
+alter table profiles add column if not exists etsy_handle text;
+alter table profiles add column if not exists seller_website text;
+alter table profiles add column if not exists seller_phone text;
+alter table profiles add column if not exists seller_email text;
 alter table profiles add column if not exists seller_status text not null default 'buyer';
 alter table profiles add column if not exists store_onboarding_status boolean not null default false;
 alter table profiles add column if not exists store_opened_at timestamptz;

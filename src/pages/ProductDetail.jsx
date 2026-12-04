@@ -407,6 +407,7 @@ function PaymentMethodsList({ paymentSettings }) {
   const methodLabels = {
     cash: "Cash",
     etransfer: "E-Transfer",
+    creditdebit: "Credit / Debit",
     creditcard: "Credit Card",
     card: "Credit Card",
     debitcard: "Debit Card",

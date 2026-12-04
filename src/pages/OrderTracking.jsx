@@ -228,6 +228,7 @@ function PaymentInstructions({ settings, order }) {
       <div className="mt-3 flex flex-col gap-1 text-[14px] text-[#4F4F4F]">
         {settings.methods.includes("etransfer") && <div><span className="font-medium">E-Transfer Email:</span> {settings.eTransferEmail}</div>}
         {settings.methods.includes("cash") && <div>Cash · Pay at pickup</div>}
+        {settings.methods.includes("creditdebit") && <div>Credit / Debit accepted</div>}
         <div><span className="font-medium">Order Total:</span> ${Number(order?.total ?? 0).toFixed(2)}</div>
         <div><span className="font-medium">Order Number:</span> {order?.id}</div>
       </div>

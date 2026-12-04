@@ -24,7 +24,7 @@ const STORE_CATEGORIES = [
 
 const emptyForm = {
   name: "", description: "", location: "", locationDetails: null, category: "", avatar: "", banner: "",
-  instagram: "", facebook: "", x: "", website: "", phone: "", email: "",
+  instagram: "", facebook: "", x: "", tiktok: "", youtube: "", etsy: "", website: "", phone: "", email: "",
 };
 
 function readDraft(storageKey, profile, buyerAvatar) {
@@ -120,7 +120,7 @@ export default function OpenStore() {
       return;
     }
     if (uploadError) return;
-    const socialLinks = [normalizedForm.instagram, normalizedForm.facebook, normalizedForm.x, normalizedForm.website].filter(Boolean).join(" | ");
+    const socialLinks = [normalizedForm.instagram, normalizedForm.facebook, normalizedForm.x, normalizedForm.tiktok, normalizedForm.youtube, normalizedForm.etsy, normalizedForm.website].filter(Boolean).join(" | ");
     const previousAvatar = profile.avatar;
     const previousBanner = profile.banner;
     const location = form.locationDetails ?? {};
@@ -181,11 +181,11 @@ function CategoryStep({ value, update, onContinue, error }) {
 }
 
 function ContactStep({ form, update, onContinue, error }) {
-  return <Step title="Help Customers Find You"><p>These details are optional and can always be added or updated later.</p><Field label="Instagram" value={form.instagram} onChange={(value) => update("instagram", value)} placeholder="@yourbusiness" /><Field label="Facebook" value={form.facebook} onChange={(value) => update("facebook", value)} placeholder="Facebook page" /><Field label="X" value={form.x} onChange={(value) => update("x", value)} placeholder="@yourbusiness" /><Field label="Website" value={form.website} onChange={(value) => update("website", value)} placeholder="https://" /><Field label="Phone Number" value={form.phone} onChange={(value) => update("phone", value)} placeholder="Optional" /><Field label="Business Email" value={form.email} onChange={(value) => update("email", value)} placeholder="Optional" type="email" />{error && <ErrorMessage>{error}</ErrorMessage>}<NextButton onClick={onContinue}>Review Store</NextButton></Step>;
+  return <Step title="Help Customers Find You"><p>These details are optional and can always be added or updated later.</p><Field label="Instagram" value={form.instagram} onChange={(value) => update("instagram", value)} placeholder="@yourbusiness" /><Field label="Facebook" value={form.facebook} onChange={(value) => update("facebook", value)} placeholder="Facebook page" /><Field label="X" value={form.x} onChange={(value) => update("x", value)} placeholder="@yourbusiness" /><Field label="TikTok" value={form.tiktok} onChange={(value) => update("tiktok", value)} placeholder="@yourbusiness" /><Field label="YouTube" value={form.youtube} onChange={(value) => update("youtube", value)} placeholder="Channel name or URL" /><Field label="Etsy" value={form.etsy} onChange={(value) => update("etsy", value)} placeholder="Shop name or URL" /><Field label="Website" value={form.website} onChange={(value) => update("website", value)} placeholder="https://" /><Field label="Phone Number" value={form.phone} onChange={(value) => update("phone", value)} placeholder="Optional" /><Field label="Business Email" value={form.email} onChange={(value) => update("email", value)} placeholder="Optional" type="email" />{error && <ErrorMessage>{error}</ErrorMessage>}<NextButton onClick={onContinue}>Review Store</NextButton></Step>;
 }
 
 function ReviewStep({ form, onEdit, onContinue }) {
-  return <Step title="Review Your Store"><div className="overflow-hidden rounded-lg border border-[#E0E0E0] bg-white shadow-sm"><img src={form.banner} alt="Store banner" className="h-28 w-full object-cover" /><div className="p-4"><div className="flex items-center gap-3"><img src={form.avatar} alt={form.name} className="h-16 w-16 rounded-full object-cover" /><div><h2 className="text-[19px] font-semibold">{form.name || "Your Store"}</h2><p className="text-[12px] text-[#828282]">{form.category || "Category not selected"}</p></div></div><p className="mt-3 text-[13px]">{form.description || "Your description will appear here."}</p><p className="mt-2 text-[12px] text-[#828282]">{form.location || "Location not added"}</p></div></div><div className="flex flex-col gap-2 text-[13px]"><ReviewRow label="Profile Picture" value={form.avatar ? "Added" : "Not added"} onEdit={() => onEdit(2)} /><ReviewRow label="Store Basics" value={form.name || "Not complete"} onEdit={() => onEdit(1)} /><ReviewRow label="Category" value={form.category || "Not selected"} onEdit={() => onEdit(3)} /><ReviewRow label="Social Links" value={[form.instagram, form.facebook, form.x, form.website].filter(Boolean).length ? "Added" : "Optional"} onEdit={() => onEdit(4)} /></div><NextButton onClick={onContinue}>Continue</NextButton></Step>;
+  return <Step title="Review Your Store"><div className="overflow-hidden rounded-lg border border-[#E0E0E0] bg-white shadow-sm"><img src={form.banner} alt="Store banner" className="h-28 w-full object-cover" /><div className="p-4"><div className="flex items-center gap-3"><img src={form.avatar} alt={form.name} className="h-16 w-16 rounded-full object-cover" /><div><h2 className="text-[19px] font-semibold">{form.name || "Your Store"}</h2><p className="text-[12px] text-[#828282]">{form.category || "Category not selected"}</p></div></div><p className="mt-3 text-[13px]">{form.description || "Your description will appear here."}</p><p className="mt-2 text-[12px] text-[#828282]">{form.location || "Location not added"}</p></div></div><div className="flex flex-col gap-2 text-[13px]"><ReviewRow label="Profile Picture" value={form.avatar ? "Added" : "Not added"} onEdit={() => onEdit(2)} /><ReviewRow label="Store Basics" value={form.name || "Not complete"} onEdit={() => onEdit(1)} /><ReviewRow label="Category" value={form.category || "Not selected"} onEdit={() => onEdit(3)} /><ReviewRow label="Social Links" value={[form.instagram, form.facebook, form.x, form.tiktok, form.youtube, form.etsy, form.website].filter(Boolean).length ? "Added" : "Optional"} onEdit={() => onEdit(4)} /></div><NextButton onClick={onContinue}>Continue</NextButton></Step>;
 }
 
 function LaunchStep({ form, onLaunch, error }) {

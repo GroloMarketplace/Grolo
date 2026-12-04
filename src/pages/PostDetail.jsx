@@ -17,6 +17,7 @@ import { useListings } from "../context/ListingContext";
 import DistanceLabel from "../components/DistanceLabel";
 import TradeBadge from "../components/TradeBadge";
 import { formatListingPrice } from "../utils/listingDisplay";
+import { formatRelativeTime } from "../utils/relativeTime";
 import { toggleCommentLike as persistCommentLike } from "../lib/api/commentLikes";
 import { createComment, getComments } from "../lib/api/comments";
 import { isSupabaseConfigured } from "../lib/supabaseClient";
@@ -175,7 +176,7 @@ export default function PostDetail() {
         <div className="flex items-center gap-3">
 
           <button type="button" onClick={openAuthorProfile} aria-label={`Open ${postAuthorName} profile`} className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><img src={postAvatar} alt={postAuthorName} className="h-10 w-10 rounded-full object-cover" /></button>
-          <div className="min-w-0 flex-1"><div className="flex items-center gap-1"><button type="button" onClick={openAuthorProfile} className="truncate text-left text-[16px] font-semibold text-brand hover:underline">{postAuthorName}</button><OfficialBadge accountId={post?.sellerId ?? post?.authorId} /><FoundingMemberBadge sellerId={post.sellerId} iconOnly /></div><div className="flex flex-col gap-1 text-[12px] text-[#828282]"><DistanceLabel content={post} /><span>{post.location ?? seller?.location ?? "Local community"} · {post.time}{formattedPostDate ? ` · ${formattedPostDate}` : ""}</span></div></div>
+          <div className="min-w-0 flex-1"><div className="flex items-center gap-1"><button type="button" onClick={openAuthorProfile} className="truncate text-left text-[16px] font-semibold text-brand hover:underline">{postAuthorName}</button><OfficialBadge accountId={post?.sellerId ?? post?.authorId} /><FoundingMemberBadge sellerId={post.sellerId} iconOnly /></div><div className="flex flex-col gap-1 text-[12px] text-[#828282]"><DistanceLabel content={post} /><span>{post.location ?? seller?.location ?? "Local community"} · {formatRelativeTime(post?.createdAt) || post?.time}{formattedPostDate ? ` · ${formattedPostDate}` : ""}</span></div></div>
           <TrustSafetyActions contentType="post" contentId={post.id} reportedUserId={post.authorId ?? post.sellerId} blockUserId={post.authorId ?? post.sellerId} compact />
         </div>
         {postImages.length > 0 && (

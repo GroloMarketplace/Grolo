@@ -32,6 +32,8 @@ import LocationAutocomplete from "../components/LocationAutocomplete";
 import { formatLocation, friendlyLocation } from "../data/locations";
 import { SaveButton, SaveToast, useSaveFeedback } from "../components/SaveFeedback";
 import { contentTimestamp } from "../utils/feedRanking";
+import { formatRelativeTime } from "../utils/relativeTime";
+import BusinessLinks from "../components/BusinessLinks";
 
 export default function ShopHome() {
   const { isSidebarOpen, openSidebar, closeSidebar } = useSidebar();
@@ -298,7 +300,7 @@ export default function ShopHome() {
                 {isEditing && (
                   <div className="mt-4 rounded-lg border border-[#E6E6E6] p-3">
                     <div className="mb-2 text-[14px] font-medium">Accepted Payment Methods</div>
-                    {[{ id: "cash", label: "Cash" }, { id: "etransfer", label: "E-Transfer" }].map((method) => (
+                    {[{ id: "cash", label: "Cash" }, { id: "etransfer", label: "E-Transfer" }, { id: "creditdebit", label: "Credit / Debit" }].map((method) => (
                       <label key={method.id} className="flex items-center gap-3 py-1.5 text-[14px]">
                         <input
                           type="checkbox"
@@ -309,10 +311,6 @@ export default function ShopHome() {
                         {method.label}
                       </label>
                     ))}
-                    <div className="flex items-center gap-3 py-1.5 text-[14px] text-[#828282]">
-                      <input type="checkbox" checked readOnly disabled className="h-4 w-4 accent-brand" />
-                      Credit/Debit <span className="text-[12px]">(Coming Soon)</span>
-                    </div>
                     <div className="mt-3 border-t border-[#E6E6E6] pt-3">
                       <div className="mb-2 text-[14px] font-medium">Fulfillment Preferences</div>
                       {[{ id: "pickup", label: "Pickup" }, { id: "delivery", label: "Delivery" }].map((method) => (
@@ -341,6 +339,8 @@ export default function ShopHome() {
                     </div>
                   </div>
                 )}
+
+                {!isEditing && <BusinessLinks profile={sellerProfile} className="mt-3" />}
 
                 {!isEditing && <PaymentMethodsList methods={getPaymentMethods(seller.id).methods} />}
 
@@ -476,11 +476,15 @@ function FulfillmentType({ methods = [] }) {
 }
 
 function PaymentMethodsList({ methods }) {
+  const labels = [
+    methods.includes("cash") && "Cash · Pay at pickup",
+    methods.includes("etransfer") && "E-Transfer",
+    methods.includes("creditdebit") && "Credit / Debit",
+  ].filter(Boolean);
   return (
     <div className="mt-4 rounded-lg bg-[#F5FFF6] p-3">
       <div className="text-[12px] font-medium text-brand">Accepted Payment Methods</div>
-      <div className="mt-1 text-[13px] text-[#4F4F4F]">{methods.includes("cash") && "Cash · Pay at pickup"}{methods.includes("cash") && methods.includes("etransfer") && " · "}{methods.includes("etransfer") && "E-Transfer"}</div>
-      <div className="mt-1 text-[12px] text-[#828282]">Credit/Debit (Coming Soon)</div>
+      {labels.length > 0 && <div className="mt-1 text-[13px] text-[#4F4F4F]">{labels.join(" · ")}</div>}
     </div>
   );
 }
@@ -530,19 +534,15 @@ function getPostMedia(post) {
 }
 
 function formatPostTimestamp(post) {
+  const relative = formatRelativeTime(post.createdAt);
+  if (relative) return relative;
   if (typeof post.time === "string") {
-    const relative = post.time.trim();
-    if (relative === "Just now") return relative;
-    if (/^\d+[mhd](?: ago)?$/.test(relative)) return relative.endsWith(" ago") ? relative : `${relative} ago`;
+    const trimmed = post.time.trim();
+    if (trimmed === "Just now") return trimmed;
+    if (/^\d+[mhdw](?: ago)?$/.test(trimmed)) return trimmed.endsWith(" ago") ? trimmed : `${trimmed} ago`;
+    if (/^\d+mo(?: ago)?$/.test(trimmed)) return trimmed.endsWith(" ago") ? trimmed : `${trimmed} ago`;
   }
-  const parsed = new Date(post.createdAt);
-  if (Number.isNaN(parsed.getTime())) return "";
-  const elapsedMinutes = Math.max(0, Math.floor((Date.now() - parsed.getTime()) / 60000));
-  if (elapsedMinutes < 1) return "Just now";
-  if (elapsedMinutes < 60) return `${elapsedMinutes}m ago`;
-  const elapsedHours = Math.floor(elapsedMinutes / 60);
-  if (elapsedHours < 24) return `${elapsedHours}h ago`;
-  return `${Math.floor(elapsedHours / 24)}d ago`;
+  return "";
 }
 
 function ShopPostsTab({ posts, getPostEngagement, navigate, onEdit, onDelete, onCreate }) {

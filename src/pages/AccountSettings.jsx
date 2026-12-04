@@ -59,6 +59,14 @@ function SellerAccountSettings() {
   const [deliveryRadius, setDeliveryRadius] = useState(paymentSettings.deliveryRadius);
   const [deliveryFee, setDeliveryFee] = useState(paymentSettings.deliveryFee);
   const [notifications, setNotifications] = useState(profile.notifications);
+  const [businessLinks, setBusinessLinks] = useState({
+    website: profile.website ?? "",
+    instagram: profile.instagram ?? "",
+    facebook: profile.facebook ?? "",
+    tiktok: profile.tiktok ?? "",
+    youtube: profile.youtube ?? "",
+    etsy: profile.etsy ?? "",
+  });
   const [vacationMode, setVacationMode] = useState(profile.vacationMode ?? false);
   const [vacationMessage, setVacationMessage] = useState(profile.vacationMessage ?? "");
   const [returnDate, setReturnDate] = useState(profile.returnDate ?? "");
@@ -74,6 +82,14 @@ function SellerAccountSettings() {
     setAvatar(profile.avatar);
     setBanner(profile.banner);
     setNotifications(profile.notifications);
+    setBusinessLinks({
+      website: profile.website ?? "",
+      instagram: profile.instagram ?? "",
+      facebook: profile.facebook ?? "",
+      tiktok: profile.tiktok ?? "",
+      youtube: profile.youtube ?? "",
+      etsy: profile.etsy ?? "",
+    });
     setVacationMode(profile.vacationMode ?? false);
     setVacationMessage(profile.vacationMessage ?? "");
     setReturnDate(profile.returnDate ?? "");
@@ -148,6 +164,7 @@ function SellerAccountSettings() {
       vacationMode,
       vacationMessage,
       returnDate,
+      ...businessLinks,
     });
     if (previousAvatar && previousAvatar !== avatar) await removeImage(previousAvatar, user.id).catch((error) => console.error("Unable to remove previous avatar", error));
     if (previousBanner && previousBanner !== banner) await removeImage(previousBanner, user.id).catch((error) => console.error("Unable to remove previous banner", error));
@@ -191,6 +208,16 @@ function SellerAccountSettings() {
               <LocationAutocomplete label="Primary Location" value={location} location={locationDetails} onChange={(value) => { setLocationDetails(value); setLocation(friendlyLocation(value)); }} placeholder="Search neighborhood, city, or postal code" />
             </Section>
 
+            <Section title="Business Links">
+              <p className="text-[12px] text-[#828282]">Optional links shown on your store profile. Leave blank to hide.</p>
+              <Field label="Website" value={businessLinks.website} onChange={(value) => setBusinessLinks((current) => ({ ...current, website: value }))} placeholder="https://" />
+              <Field label="Instagram" value={businessLinks.instagram} onChange={(value) => setBusinessLinks((current) => ({ ...current, instagram: value }))} placeholder="@yourbusiness" />
+              <Field label="Facebook" value={businessLinks.facebook} onChange={(value) => setBusinessLinks((current) => ({ ...current, facebook: value }))} placeholder="Page name or URL" />
+              <Field label="TikTok" value={businessLinks.tiktok} onChange={(value) => setBusinessLinks((current) => ({ ...current, tiktok: value }))} placeholder="@yourbusiness" />
+              <Field label="YouTube" value={businessLinks.youtube} onChange={(value) => setBusinessLinks((current) => ({ ...current, youtube: value }))} placeholder="Channel name or URL" />
+              <Field label="Etsy" value={businessLinks.etsy} onChange={(value) => setBusinessLinks((current) => ({ ...current, etsy: value }))} placeholder="Shop name or URL" />
+            </Section>
+
             <Section title="Seller Status">
               <div className="flex items-center gap-3 rounded-lg bg-[#F5FFF6] p-3">
                 <ReputationStatusPill status={reputationSnapshot?.sellerStatus ?? { currentStatus: "new_seller" }} audience="seller" onClick={() => navigate("/seller-statuses")} />
@@ -210,7 +237,7 @@ function SellerAccountSettings() {
               <Checkbox label="Cash" checked={methods.includes("cash")} onChange={() => setMethods(toggleValue(methods, "cash"))} />
               <Checkbox label="E-Transfer" checked={methods.includes("etransfer")} onChange={() => setMethods(toggleValue(methods, "etransfer"))} />
               {methods.includes("etransfer") && <Field label="E-Transfer Email" type="email" value={eTransferEmail} onChange={setETransferEmail} />}
-              <div className="text-[13px] text-[#828282]">Credit/Debit Coming Soon</div>
+              <Checkbox label="Credit / Debit" checked={methods.includes("creditdebit")} onChange={() => setMethods(toggleValue(methods, "creditdebit"))} />
             </Section>
 
             <Section title="Fulfillment Settings">

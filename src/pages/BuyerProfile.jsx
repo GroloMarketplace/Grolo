@@ -24,6 +24,7 @@ import { useSellerSettings } from "../context/SellerSettingsContext";
 import { useOrders } from "../context/OrderContext";
 import { readNavigationState, writeNavigationState } from "../hooks/navigationState";
 import { formatListingPrice } from "../utils/listingDisplay";
+import { formatRelativeTime } from "../utils/relativeTime";
 import ServiceCategoryLabel from "../components/ServiceCategoryLabel";
 import { EventAttendanceCount } from "../components/EventRsvp";
 import SellerReviewCard from "../components/SellerReviewCard";
@@ -381,10 +382,12 @@ export function CommunityImpactTab({ metrics, publicView = false, profileId = "y
 
 function formatActivityTimestamp(value) {
   if (!value) return "";
+  const relative = formatRelativeTime(value);
+  if (relative) return relative;
   if (typeof value === "string") {
-    const relative = value.trim();
-    if (relative === "Just now") return relative;
-    if (/^\d+[mhd](?: ago)?$/.test(relative)) return relative.endsWith(" ago") ? relative : `${relative} ago`;
+    const trimmed = value.trim();
+    if (trimmed === "Just now") return trimmed;
+    if (/^\d+[mhdw](?: ago)?$/.test(trimmed) || /^\d+mo(?: ago)?$/.test(trimmed)) return trimmed.endsWith(" ago") ? trimmed : `${trimmed} ago`;
   }
   const parsed = new Date(value);
   return Number.isNaN(parsed.getTime()) ? "" : parsed.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });

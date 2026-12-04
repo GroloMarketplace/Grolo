@@ -13,6 +13,7 @@ import { isSupabaseConfigured } from "../lib/supabaseClient";
 import { createComment, getComments } from "../lib/api/comments";
 import { useResolvedSeller } from "../hooks/useEntityResolution";
 import OfficialBadge from "../components/OfficialBadge";
+import { formatRelativeTime } from "../utils/relativeTime";
 
 const CURRENT_USER = {
   username: "you",
@@ -180,7 +181,7 @@ function OriginalContent({ content, profile }) {
         <img src={postAvatar} alt={post.name} className="h-8 w-8 rounded-full object-cover" />
         <div>
           <div className="flex items-center gap-1 text-[14px] font-semibold text-brand">{post.name}<OfficialBadge accountId={post.sellerId ?? post.authorId} /></div>
-          <div className="text-[12px] text-[#828282]">{post.time}</div>
+          <div className="text-[12px] text-[#828282]">{formatRelativeTime(post.createdAt) || post.time}</div>
         </div>
       </div>
       {post.image && <img src={post.image} alt="" className="mt-3 aspect-square w-full rounded object-cover" />}

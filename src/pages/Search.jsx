@@ -24,6 +24,7 @@ import { useMarketplaceDiscovery } from "../hooks/useEntityResolution";
 import { useTrustSafety } from "../context/TrustSafetyContext";
 import { useAuthPrompt } from "../context/AuthPromptContext";
 import OfficialBadge from "../components/OfficialBadge";
+import { useOfficialAccountCheck } from "../hooks/useOfficialAccount";
 
 // TODO: Reintroduce Map Search in a future update.
 const TABS = ["Local", "History", "My Orders"];
@@ -232,11 +233,13 @@ function ProductSearchRow({ product, onProduct }) {
 
 function SellerResultRow({ seller, onClick }) {
   const reputationSnapshot = useReputationSnapshot(seller.id);
+  const isOfficial = useOfficialAccountCheck();
+  const officialAccount = isOfficial(seller) || isOfficial(seller.id);
   return (
     <button type="button" onClick={onClick} className="flex w-full items-center justify-between rounded-lg border border-[#E6E6E6] p-3 text-left hover:bg-[#F5FFF6]">
       <div className="min-w-0">
         <div className="flex items-center gap-1 truncate text-[14px] font-medium">{seller.name}<OfficialBadge accountId={seller.id} /></div>
-        <div className="mt-1 truncate text-[12px] text-[#828282]">{formatLocation(seller)}</div>
+        {!officialAccount && <div className="mt-1 truncate text-[12px] text-[#828282]">{formatLocation(seller)}</div>}
         <CompactReputationHeader snapshot={reputationSnapshot} audience="seller" className="mt-1 max-w-full" />
         <DistanceLabel content={seller} className="mt-1 block" />
       </div>

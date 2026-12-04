@@ -52,11 +52,7 @@ import { contentTimestamp, rankFeedItems } from "../utils/feedRanking";
 import { promotionMatchesListing, promotedContentImage } from "../utils/promotionMedia";
 import { promotionUrgencyLabel, usePromotions } from "../context/PromotionContext";
 import OfficialBadge from "../components/OfficialBadge";
-
-function useOfficialAccountCheck() {
-  const { getSellerProfile } = useSellerSettings();
-  return (accountId) => Boolean(accountId && getSellerProfile(accountId)?.isOfficial);
-}
+import { useOfficialAccountCheck } from "../hooks/useOfficialAccount";
 
 function withinRadiusOrOfficial(content, sellerId, location, radius, isOfficial) {
   return isOfficial(sellerId) || isWithinDiscoveryRadius(content, location, radius);

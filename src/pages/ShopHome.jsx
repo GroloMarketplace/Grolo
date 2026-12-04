@@ -23,6 +23,7 @@ import { useReviews } from "../context/ReviewContext";
 import SellerProfileShareModal from "../components/SellerProfileShareModal";
 import ShareProfileButton from "../components/ShareProfileButton";
 import OfficialBadge from "../components/OfficialBadge";
+import { isOfficialAccount } from "../utils/officialAccounts";
 import ConfirmationModal from "../components/ConfirmationModal";
 import { useReputationSnapshot } from "../hooks/useReputationRead";
 import { groupListingsBySubcategory, isListingActive, isListingOutOfStock, isServiceListing, listingCategoryLabel, serviceStatusFor } from "../utils/listingDisplay";
@@ -49,6 +50,7 @@ export default function ShopHome() {
   const { getSellerProfile, updateSellerProfile } = useSellerSettings();
   const sellerProfile = getSellerProfile(seller.id);
   const profileSellerId = sellerProfile.id ?? seller.id;
+  const officialAccount = isOfficialAccount(sellerProfile);
   const { listings, archivedListings, removeListing, permanentlyDeleteListing } = useListings();
   useEffect(() => {
     let cancelled = false;
@@ -275,7 +277,7 @@ export default function ShopHome() {
 
                     {isEditing ? (
                       <LocationAutocomplete label="Store location" value={location} location={locationDetails} onChange={(value) => { setLocationDetails(value); setLocation(friendlyLocation(value)); }} placeholder="Search neighborhood, city, or postal code" />
-                    ) : (
+                    ) : !officialAccount && (
                       <p className="flex items-center gap-1 text-[13px] text-[#828282]"><OutlineIcon name="location" size={14} />{formatLocation(locationDetails) || location}</p>
                     )}
                     <FulfillmentType methods={fulfillmentMethods} />

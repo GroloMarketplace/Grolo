@@ -15,6 +15,7 @@ import ImpactIcon from "../components/ImpactIcon";
 import { getBuyerTrustLevel, getBuyerStatusPresentation } from "../data/buyerTrust";
 import TrustLevelIcon from "../components/TrustLevelIcon";
 import OfficialBadge from "../components/OfficialBadge";
+import { isOfficialAccount } from "../utils/officialAccounts";
 import { useSavedItems } from "../context/SavedContext";
 import { useBuyerTrust } from "../context/BuyerTrustContext";
 import { useAuth } from "../context/AuthContext";
@@ -63,7 +64,8 @@ export default function BuyerProfile() {
     buyerReviewsReceived: buyerTrust.sellerReviews ?? 0,
   };
   const buyerProfile = { ...BUYER, username: settings.displayName, handle: settings.username, bio: settings.bio, avatar: settings.avatar };
-  const publicLocation = settings.showLocationPublicly && settings.location.trim() ? `${settings.location.trim()}, Calgary` : "";
+  const officialAccount = isOfficialAccount(getSellerProfile(user?.id));
+  const publicLocation = !officialAccount && settings.showLocationPublicly && settings.location.trim() ? `${settings.location.trim()}, Calgary` : "";
   const { savedItems } = useSavedItems();
   const { activities } = useActivity();
   const { regrownIds } = useRegrow();

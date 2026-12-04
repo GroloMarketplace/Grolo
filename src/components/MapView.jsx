@@ -8,6 +8,7 @@ import { useReviews } from "../context/ReviewContext";
 import { CompactReputationHeader } from "./ReputationSummary";
 import { useReputationSnapshot } from "../hooks/useReputationRead";
 import { useMarketplaceDiscovery } from "../hooks/useEntityResolution";
+import { useOfficialAccountCheck } from "../hooks/useOfficialAccount";
 
 const FILTERS = ["All", "Stores", "Events", "Products", "Near Me"];
 const NEAR_ME_KM = 1;
@@ -22,9 +23,11 @@ export default function MapView() {
   const events = discovery?.events ?? [];
   const [filter, setFilter] = useState("All");
   const [selectedId, setSelectedId] = useState(null);
+  const isOfficial = useOfficialAccountCheck();
 
   const resolve = (location) => {
-    const distance = `${location.distanceKm.toFixed(1)} km away`;
+    const kmAway = `${location.distanceKm.toFixed(1)} km away`;
+    const distanceFor = (ownerId) => (isOfficial(ownerId) ? null : kmAway);
 
     if (location.kind === "store") {
       const seller = sellers.find((item) => item.id === location.sellerId || item.legacyId === location.sellerId);
@@ -36,7 +39,7 @@ export default function MapView() {
         title: seller.name,
         category: location.category,
         rating: snapshotRating ?? average,
-        distance,
+        distance: distanceFor(seller.id),
         lines: [seller.location],
         reputationId: seller.id,
         action: "View Store",
@@ -52,7 +55,7 @@ export default function MapView() {
         image: event.image,
         title: event.title,
         category: event.type,
-        distance,
+        distance: distanceFor(event.sellerId),
         lines: [
           seller?.name,
           `${formatEventDate(event.date)} • ${formatEventTime(event.startTime)}`,
@@ -70,7 +73,7 @@ export default function MapView() {
       title: product.name,
       category: `$${(Number(product.price) || 0).toFixed(2)}`,
       rating: product.rating,
-      distance,
+      distance: distanceFor(product.sellerId),
       lines: [product.shop],
       action: "View Listing",
       onOpen: () => navigate(`/product/${product.id}`),
@@ -153,12 +156,14 @@ export default function MapView() {
                 ))}
                 <MapReputationContext userId={selected.item.reputationId} />
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="text-[12px] text-[#828282]">
-                    {selected.item.distance}
-                  </span>
+                  {selected.item.distance && (
+                    <span className="text-[12px] text-[#828282]">
+                      {selected.item.distance}
+                    </span>
+                  )}
                   {selected.item.rating != null && (
                     <>
-                      <span className="text-[12px] text-[#828282]">•</span>
+                      {selected.item.distance && <span className="text-[12px] text-[#828282]">•</span>}
                       <span className="flex items-center gap-1 text-[12px] font-medium">
                         <Star />
                         {selected.item.rating}
@@ -237,12 +242,14 @@ export default function MapView() {
                     ))}
                     {location.kind === "store" && <MapReputationContext userId={item.reputationId} />}
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="text-[12px] text-[#828282]">
-                        {item.distance}
-                      </span>
+                      {item.distance && (
+                        <span className="text-[12px] text-[#828282]">
+                          {item.distance}
+                        </span>
+                      )}
                       {item.rating != null && (
                         <>
-                          <span className="text-[12px] text-[#828282]">•</span>
+                          {item.distance && <span className="text-[12px] text-[#828282]">•</span>}
                           <span className="flex items-center gap-1 text-[12px] font-medium">
                             <Star />
                             {item.rating}

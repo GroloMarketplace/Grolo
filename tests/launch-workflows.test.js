@@ -11,6 +11,7 @@ import { rankFeedItems, recencyScore } from "../src/utils/feedRanking.js";
 import { isListingActive, isListingOutOfStock, isServiceListing, serviceStatusFor } from "../src/utils/listingDisplay.js";
 import { hasRepairableStoreProfile, sellerProfileUpdates, withoutSellerActivationFields } from "../src/utils/profileActivation.js";
 import { authRouteDecision } from "../src/utils/authRouting.js";
+import { isOfficialAccount, ownerAccountId } from "../src/utils/officialAccounts.js";
 
 function createCommerceState() {
   return {
@@ -770,4 +771,29 @@ test("seller listing cards show live views, likes, reviews, and regrows without 
   assert.match(card, /product\.regrows/);
   assert.doesNotMatch(card, /product\.messages/);
   assert.doesNotMatch(card, /chat|comment/i);
+});
+
+test("official accounts hide location and distance indicators but keep the official badge", async () => {
+  assert.equal(isOfficialAccount({ is_official: true }), true);
+  assert.equal(isOfficialAccount({ isOfficial: true }), true);
+  assert.equal(isOfficialAccount({ is_official: false }), false);
+  assert.equal(isOfficialAccount(null), false);
+  assert.equal(ownerAccountId({ id: "listing-1", sellerId: "seller-1" }), "seller-1");
+  assert.equal(ownerAccountId({ id: "post-1", authorId: "author-1" }), "author-1");
+
+  const distanceLabel = await readFile(new URL("../src/components/DistanceLabel.jsx", import.meta.url), "utf8");
+  assert.match(distanceLabel, /if \(isOfficial\(accountId \?\? content\)\) return null;/);
+
+  const mapView = await readFile(new URL("../src/components/MapView.jsx", import.meta.url), "utf8");
+  assert.match(mapView, /isOfficial\(ownerId\) \? null : kmAway/);
+
+  const sellerProfile = await readFile(new URL("../src/pages/SellerProfile.jsx", import.meta.url), "utf8");
+  assert.match(sellerProfile, /!isOfficialAccount\(sellerProfile\)/);
+  assert.match(sellerProfile, /<OfficialBadge/);
+
+  for (const page of ["PublicProfile.jsx", "ShopHome.jsx", "Search.jsx"]) {
+    const source = await readFile(new URL(`../src/pages/${page}`, import.meta.url), "utf8");
+    assert.match(source, /!officialAccount/, `${page} hides location for official accounts`);
+    assert.match(source, /<OfficialBadge/, `${page} keeps the official badge`);
+  }
 });

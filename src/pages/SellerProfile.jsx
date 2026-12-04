@@ -28,6 +28,7 @@ import SellerProfileShareModal from "../components/SellerProfileShareModal";
 import ShareProfileButton from "../components/ShareProfileButton";
 import OfficialBadge from "../components/OfficialBadge";
 import DistanceLabel from "../components/DistanceLabel";
+import { isOfficialAccount } from "../utils/officialAccounts";
 import { useReputationSnapshot } from "../hooks/useReputationRead";
 import ReputationSummary from "../components/ReputationSummary";
 import TrustSafetyActions from "../components/TrustSafetyActions";
@@ -182,8 +183,12 @@ export default function SellerProfile() {
               <div className="flex-1">
                 <h1 className="flex items-center gap-1.5 text-[20px] font-semibold">{sellerProfile.name}<OfficialBadge accountId={seller?.id ?? sellerProfile.id} /></h1>
 
-                <p className="mt-0.5 flex items-center gap-1 text-[13px] text-[#828282]"><OutlineIcon name="location" size={14} />{formatLocation(sellerProfile)}</p>
-                <DistanceLabel content={sellerProfile} />
+                {!isOfficialAccount(sellerProfile) && (
+                  <>
+                    <p className="mt-0.5 flex items-center gap-1 text-[13px] text-[#828282]"><OutlineIcon name="location" size={14} />{formatLocation(sellerProfile)}</p>
+                    <DistanceLabel content={sellerProfile} accountId={seller.id} />
+                  </>
+                )}
                 <FulfillmentAvailability methods={sellerPaymentMethods.fulfillmentMethods} />
               </div>
             </div>

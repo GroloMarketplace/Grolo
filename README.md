@@ -61,6 +61,32 @@ connected backend as those screens are enabled. To connect Supabase:
 If OAuth providers (Google/Apple) aren't configured in your Supabase project,
 disable those buttons or configure them under Authentication → Providers.
 
+## GitHub Pages deployment secrets
+
+`.env` is not committed, so the GitHub Pages build
+(`.github/workflows/deploy-pages.yml`) reads the Supabase settings from GitHub
+Actions secrets. Vite inlines them at build time; a build without them deploys a
+site whose sign-in screen shows "Authentication is currently unavailable".
+
+Add these as **repository secrets** on `GroloMarketplace/Grolo`:
+**Settings → Secrets and variables → Actions → Secrets tab → Repository
+secrets → New repository secret**. Names are case-sensitive and must match exactly.
+
+| Secret | Required | Value |
+|---|---|---|
+| `VITE_SUPABASE_URL` | Yes | Project URL, e.g. `https://<project-ref>.supabase.co` (Supabase → Project Settings → API) |
+| `VITE_SUPABASE_ANON_KEY` | Yes | The project's `anon` public key (Supabase → Project Settings → API) |
+| `VITE_APP_URL` | No | Public site origin, e.g. `https://grolomarketplace.ca`; defaults to that value when unset |
+
+Do not store them only as **Environment secrets** on the `github-pages`
+environment or as **Variables**: the `build` job has no `environment:` and reads
+`secrets.*`, so neither is visible to it.
+
+The workflow's "Verify Supabase build secrets" step fails the run, before
+building or deploying, if either required secret is empty, so the live site keeps
+its previous working version. After adding or changing a secret, re-run the
+workflow from **Actions → Deploy to GitHub Pages → Run workflow**.
+
 ## Authoritative Supabase bootstrap
 
 Use the following procedure for every new Supabase project. Do not run the SQL

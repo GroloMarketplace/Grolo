@@ -16,18 +16,37 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Repository-level Actions secrets (Settings → Secrets and variables →
+    # Actions → Repository secrets). This job has no `environment:`, so secrets
+    # stored only on the github-pages environment are NOT visible here.
+    env:
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      VITE_APP_URL: ${{ secrets.VITE_APP_URL }}
     steps:
       - uses: actions/checkout@v4
+      - name: Verify Supabase build secrets
+        run: |
+          missing=()
+          if [ -z "${VITE_SUPABASE_URL// /}" ]; then missing+=("VITE_SUPABASE_URL"); fi
+          if [ -z "${VITE_SUPABASE_ANON_KEY// /}" ]; then missing+=("VITE_SUPABASE_ANON_KEY"); fi
+          if [ ${#missing[@]} -gt 0 ]; then
+            for name in "${missing[@]}"; do
+              echo "::error title=Missing secret ${name}::${name} is empty. Add it under Settings → Secrets and variables → Actions → Repository secrets in ${GITHUB_REPOSITORY}. Without it the site deploys with sign-in disabled (\"Authentication is currently unavailable\")."
+            done
+            exit 1
+          fi
+          case "$VITE_SUPABASE_URL" in
+            https://*) ;;
+            *) echo "::error title=Invalid VITE_SUPABASE_URL::VITE_SUPABASE_URL must start with https:// (for example https://<project-ref>.supabase.co)."; exit 1 ;;
+          esac
+          echo "Supabase build secrets are present."
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-          VITE_APP_URL: ${{ secrets.VITE_APP_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

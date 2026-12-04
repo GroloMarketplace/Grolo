@@ -8,6 +8,8 @@ Source: src/assets/Updated Grolo Native Splash Screen.png
   pixel size using aspect-fit (contain) centering on the artwork's light
   gray background color, matching the iOS LaunchScreen storyboard's
   scaleAspectFit behavior.
+- Android 12+: drawable-*dpi/splash_icon.png feeds the SplashScreen API
+  (windowSplashScreenAnimatedIcon); without it the launcher icon is shown.
 
 Requires Pillow:  python -m pip install Pillow
 """
@@ -40,6 +42,18 @@ ANDROID_TARGETS = {
     "drawable-port-xxxhdpi": (1280, 1920),
 }
 
+# Android 12+ SplashScreen API icon (windowSplashScreenAnimatedIcon): a 288dp
+# canvas whose visible area is the centered 192dp circle.
+SPLASH_ICON_DP = 288
+SPLASH_ICON_VISIBLE_DP = 192
+ANDROID_DENSITIES = {
+    "drawable-mdpi": 1.0,
+    "drawable-hdpi": 1.5,
+    "drawable-xhdpi": 2.0,
+    "drawable-xxhdpi": 3.0,
+    "drawable-xxxhdpi": 4.0,
+}
+
 IOS_FILENAMES = [
     "splash-2732x2732.png",
     "splash-2732x2732-1.png",
@@ -57,8 +71,23 @@ def contain_fit(source: Image.Image, width: int, height: int) -> Image.Image:
     return canvas
 
 
+def generate_android_splash_icons(artwork: Image.Image) -> None:
+    for bucket, density in ANDROID_DENSITIES.items():
+        canvas_px = round(SPLASH_ICON_DP * density)
+        visible_px = round(SPLASH_ICON_VISIBLE_DP * density)
+        icon = Image.new("RGB", (canvas_px, canvas_px), BACKGROUND)
+        resized = artwork.resize((visible_px, visible_px), Image.LANCZOS)
+        offset = (canvas_px - visible_px) // 2
+        icon.paste(resized, (offset, offset))
+        target = ANDROID_RES / bucket / "splash_icon.png"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        icon.save(target, "PNG")
+        print(f"Android -> {target} ({canvas_px}x{canvas_px})")
+
+
 def main() -> None:
     artwork = Image.open(SOURCE).convert("RGB")
+    generate_android_splash_icons(artwork)
     ios_artwork = artwork.resize(IOS_SIZE, Image.LANCZOS)
 
     for name in IOS_FILENAMES:

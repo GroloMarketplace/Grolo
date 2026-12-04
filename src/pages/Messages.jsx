@@ -112,7 +112,7 @@ export default function Messages() {
             className={`px-3 py-1.5 rounded-md text-[14px] font-medium border relative ${
               tab === tabName
                 ? "bg-brand text-white border-brand"
-                : "bg-white text-black/90 border-[#E6E6E6]"
+                : "bg-surface text-ink/90 border-line"
             }`}
           >
             {tabName}
@@ -130,8 +130,8 @@ export default function Messages() {
         {filteredMessages.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
             <h2 className="text-[18px] font-semibold">Messages</h2>
-            <p className="mt-2 text-[14px] text-[#828282]">No conversations yet.</p>
-            <p className="mt-1 text-[13px] text-[#828282]">Connect with local buyers and sellers to start chatting.</p>
+            <p className="mt-2 text-[14px] text-soft">No conversations yet.</p>
+            <p className="mt-1 text-[13px] text-soft">Connect with local buyers and sellers to start chatting.</p>
             <button type="button" onClick={() => navigate("/")} className="mt-4 rounded-lg bg-brand px-4 py-2.5 text-[13px] font-medium text-white">Explore Community</button>
           </div>
         ) : (
@@ -171,24 +171,24 @@ function MessageRow({ message, orders, navigate, getSellerProfile, buyerProfile,
 
 
   return (
-    <div className={`flex gap-3 border-b border-black/5 px-4 py-3 ${showUnread ? "bg-[#F7FCF8]" : "bg-white"}`}>
+    <div className={`flex gap-3 border-b border-black/5 px-4 py-3 ${showUnread ? "bg-brand-soft" : "bg-surface"}`}>
       <button onClick={() => navigate(`/messages/${message.id}`)} className="flex min-w-0 flex-1 gap-3 text-left">
         <ProfileAvatar profile={conversationProfile} size="h-11 w-11" className="shrink-0" />
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1">
-            <div className={`truncate text-[15px] ${showUnread ? "font-bold" : "font-semibold"} text-[#262626]`}>{participantName}</div>
+            <div className={`truncate text-[15px] ${showUnread ? "font-bold" : "font-semibold"} text-ink`}>{participantName}</div>
             {participantId === message.sellerId && <FoundingMemberBadge sellerId={message.sellerId} compact iconOnly />}
             <OfficialBadge accountId={participantId} />
           </div>
-          {(participantProfile.location || message.location) && <div className="mt-0.5 flex items-center gap-1 truncate text-[12px] text-[#828282]"><OutlineIcon name="location" size={12} />{formatLocation(participantProfile) || formatLocation(message.location)}</div>}
-          <div className="mt-0.5 truncate text-[13px] font-medium text-brand">{listingTitle}</div>
-          <p className="mt-1 line-clamp-1 text-[13px] text-[#666]">{latestMessage?.text || "No messages yet"}</p>
+          {(participantProfile.location || message.location) && <div className="mt-0.5 flex items-center gap-1 truncate text-[12px] text-soft"><OutlineIcon name="location" size={12} />{formatLocation(participantProfile) || formatLocation(message.location)}</div>}
+          <div className="mt-0.5 truncate text-[13px] font-medium text-identity">{listingTitle}</div>
+          <p className="mt-1 line-clamp-1 text-[13px] text-soft">{latestMessage?.text || "No messages yet"}</p>
           {isOrderConversation && <div className={`mt-1 flex min-w-0 items-center gap-1 text-[12px] ${getOrderStatusClass(orderStatus)}`}><span className="truncate">{orderStatus ? getOrderStatusLabel(orderStatus) : "Order"}</span><span aria-hidden="true">•</span><span className="shrink-0">Order #{String(orderNumber ?? "").replace(/^#/, "")}</span></div>}
           {isTradeConversation(message) && <div className="mt-1 flex items-center gap-1 text-[12px] font-medium text-brand"><OutlineIcon name="trade" size={12} />Trade Proposal</div>}
         </div>
       </button>
       <div className="flex shrink-0 flex-col items-end gap-2">
-        <span className="text-[11px] text-[#828282]">{formatMessageTimestamp(latestMessage?.createdAt ?? latestMessage?.timestamp ?? message.timestamp)}</span>
+        <span className="text-[11px] text-soft">{formatMessageTimestamp(latestMessage?.createdAt ?? latestMessage?.timestamp ?? message.timestamp)}</span>
         {showUnread && <span aria-label="Unread messages" className="flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#C85A3F] px-1.5 text-[10px] font-bold leading-5 text-white">{conversationUnreadCount}</span>}
       </div>
     </div>

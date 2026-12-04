@@ -136,13 +136,13 @@ export default function ShopOrders() {
                 <h2 className="text-[16px] font-semibold tracking-[-0.32px]">
                   {section.title}
                 </h2>
-                <span className="text-[12px] text-[#828282]">
+                <span className="text-[12px] text-soft">
                   {sectionOrders.length}
                 </span>
               </div>
 
               {sectionOrders.length === 0 ? (
-                <div className="px-4 py-3 text-[14px] text-[#828282]">
+                <div className="px-4 py-3 text-[14px] text-soft">
                   No orders here yet
                 </div>
               ) : (
@@ -167,19 +167,19 @@ export default function ShopOrders() {
                     return (
                       <div
                         key={order.id}
-                        className="rounded-lg border border-[#E6E6E6] p-3"
+                        className="rounded-lg border border-line p-3"
                       >
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-[12px] text-[#828282]">
+                          <span className="text-[12px] text-soft">
                             {order.id}
                           </span>
                           <span
                             className={`text-[12px] font-medium px-2 py-1 rounded-full whitespace-nowrap ${
                               order.status === "Cancelled"
-                                ? "bg-[#FFF1F0] text-[#B42318]"
+                                ? "bg-danger-soft text-danger-ink"
                                 : order.status === "Completed"
-                                  ? "bg-[#CFF7D3] text-[#02542D]"
-                                  : "bg-[#F5F5F5] text-[#828282]"
+                                  ? "bg-positive-soft text-positive-ink"
+                                  : "bg-subtle text-soft"
                             }`}
                           >
                             {order.status === "Cancelled" ? "❌ Cancelled" : order.status}
@@ -196,22 +196,22 @@ export default function ShopOrders() {
                             <div className="text-[14px] font-medium">
                               {product.name}
                             </div>
-                            {order.variantName && <div className="text-[13px] font-medium text-[#4F4F4F]">{order.variantName}</div>}
-                            <div className="text-[12px] text-[#828282]">
+                            {order.variantName && <div className="text-[13px] font-medium text-body">{order.variantName}</div>}
+                            <div className="text-[12px] text-soft">
                               Qty {order.quantity} • {order.date}
                             </div>
-                            <div className="mt-1 text-[11px] font-medium text-[#828282]">Order from</div>
+                            <div className="mt-1 text-[11px] font-medium text-soft">Order from</div>
                             <div className="flex items-center gap-1.5">
                               <img
                                 src={buyerProfile?.avatar_url ?? order.buyerAvatar}
                                 alt={buyerName}
                                 className="w-5 h-5 rounded-full object-cover"
                               />
-                              <span className="text-[12px] text-[#828282]">
+                              <span className="text-[12px] text-soft">
                                 {buyerName}
                               </span>
                               <BuyerOrderStatus buyerId={order.buyerId} />
-                              {getBuyerTrust(buyerName).reliable && <span className="ml-1 rounded-full bg-[#F5FFF6] px-1.5 py-0.5 text-[10px] font-medium text-brand">Reliable Buyer</span>}
+                              {getBuyerTrust(buyerName).reliable && <span className="ml-1 rounded-full bg-brand-soft px-1.5 py-0.5 text-[10px] font-medium text-brand">Reliable Buyer</span>}
                             </div>
                           </div>
                           <div className="text-[14px] font-semibold">
@@ -219,7 +219,7 @@ export default function ShopOrders() {
                           </div>
                         </div>
 
-                        {order.status === "Completed" && (buyerReviewSubmitted ? <div className="mt-3 w-full rounded-lg bg-[#F5FFF6] py-2.5 text-center text-[14px] font-medium text-brand">✅ Buyer Reviewed</div> : <button type="button" onClick={() => setReviewOrder(order)} className="mt-3 w-full rounded-lg border border-brand py-2.5 text-[14px] font-medium text-brand">Review Buyer</button>)}
+                        {order.status === "Completed" && (buyerReviewSubmitted ? <div className="mt-3 w-full rounded-lg bg-brand-soft py-2.5 text-center text-[14px] font-medium text-brand">✅ Buyer Reviewed</div> : <button type="button" onClick={() => setReviewOrder(order)} className="mt-3 w-full rounded-lg border border-brand py-2.5 text-[14px] font-medium text-brand">Review Buyer</button>)}
 
                         {nextStatuses(order.status, order.fulfillmentMethod).length > 0 && (
                           <div className="flex flex-col gap-2 mt-3">
@@ -263,13 +263,13 @@ function InProgressConfirmation({ onKeepNew, onConfirm }) {
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-end overflow-hidden bg-black/30" role="dialog" aria-modal="true" aria-labelledby="in-progress-title">
       <section
-        className="flex max-h-full min-h-0 w-full flex-col rounded-t-2xl bg-white shadow-2xl"
+        className="flex max-h-full min-h-0 w-full flex-col rounded-t-2xl bg-surface shadow-2xl"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div className="min-h-0 overflow-y-auto overscroll-contain p-5 pb-2">
           <h2 id="in-progress-title" className="text-[18px] font-semibold">Start Preparing Order?</h2>
-          <p className="mt-3 text-[14px] leading-6 text-[#4F4F4F]">Once this order is marked as In Progress:</p>
-          <ul className="mt-2 list-disc pl-5 text-[14px] leading-6 text-[#4F4F4F]">
+          <p className="mt-3 text-[14px] leading-6 text-body">Once this order is marked as In Progress:</p>
+          <ul className="mt-2 list-disc pl-5 text-[14px] leading-6 text-body">
             <li>The buyer can no longer cancel the order.</li>
             <li>This confirms that preparation has begun.</li>
             <li>The order will move to Preparing Orders.</li>
@@ -307,12 +307,12 @@ function BuyerReviewForm({ order, onClose, onSubmitted }) {
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-end overflow-hidden bg-black/30" role="dialog" aria-modal="true" aria-labelledby="review-buyer-title">
       <button type="button" aria-label="Close review buyer dialog" onClick={onClose} className="absolute inset-0 h-full w-full" />
-      <section className="relative flex max-h-full min-h-0 w-full flex-col rounded-t-2xl bg-white shadow-2xl">
+      <section className="relative flex max-h-full min-h-0 w-full flex-col rounded-t-2xl bg-surface shadow-2xl">
         <div className="min-h-0 overflow-y-auto overscroll-contain p-5 pb-2">
-          <div className="flex items-center justify-between"><h2 id="review-buyer-title" className="text-[18px] font-semibold">Review Buyer</h2><button type="button" onClick={onClose} className="text-[14px] text-[#828282]">Cancel</button></div>
-          <p className="mt-1 text-[13px] text-[#828282]">Share positive feedback about {getBuyerDisplayName(order)}.</p>
+          <div className="flex items-center justify-between"><h2 id="review-buyer-title" className="text-[18px] font-semibold">Review Buyer</h2><button type="button" onClick={onClose} className="text-[14px] text-soft">Cancel</button></div>
+          <p className="mt-1 text-[13px] text-soft">Share positive feedback about {getBuyerDisplayName(order)}.</p>
           <div className="mt-4 flex flex-col gap-3">{options.map((option) => <Checkbox key={option} label={option} checked={criteria.includes(option)} onChange={() => setCriteria((current) => current.includes(option) ? current.filter((item) => item !== option) : [...current, option])} />)}</div>
-          <label className="mt-4 flex flex-col gap-2 text-[14px] font-medium">Additional Notes<textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={3} className="resize-none rounded-lg border border-[#E0E0E0] px-3 py-2 text-[14px] font-normal outline-none focus:border-brand" /></label>
+          <label className="mt-4 flex flex-col gap-2 text-[14px] font-medium">Additional Notes<textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={3} className="resize-none rounded-lg border border-line px-3 py-2 text-[14px] font-normal outline-none focus:border-brand" /></label>
         </div>
         <div className="flex shrink-0 gap-3 px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3">
           <button type="button" onClick={onClose} className="flex-1 rounded-lg border border-brand py-3 text-[14px] font-medium text-brand">Cancel</button>

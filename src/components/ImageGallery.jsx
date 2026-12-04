@@ -56,7 +56,7 @@ export default function ImageGallery({ images, alt, className = "" }) {
                 className={`rounded-full transition-all ${
                   i === index
                     ? "w-4 h-1.5 bg-brand"
-                    : "w-1.5 h-1.5 bg-[#D9D9D9]"
+                    : "w-1.5 h-1.5 bg-line"
                 }`}
               />
             ))}
@@ -126,7 +126,7 @@ function FullScreenGallery({ photos, alt, startIndex, onClose }) {
               <span
                 key={photo}
                 className={`rounded-full ${
-                  i === index ? "w-4 h-1.5 bg-white" : "w-1.5 h-1.5 bg-white/40"
+                  i === index ? "w-4 h-1.5 bg-surface" : "w-1.5 h-1.5 bg-surface/40"
                 }`}
               />
             ))}

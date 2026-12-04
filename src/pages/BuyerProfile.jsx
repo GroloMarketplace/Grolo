@@ -185,39 +185,39 @@ export default function BuyerProfile() {
           <img src={BUYER.banner} alt="Buyer profile banner" className="h-full w-full object-cover" />
         </div>
         <div className="relative z-10 -mt-8 px-4">
-          <div className="rounded-lg bg-white p-4 shadow-sm">
+          <div className="rounded-lg bg-surface p-4 shadow-sm">
             <div className="flex items-start gap-3">
               <img src={buyerProfile.avatar} alt={buyerProfile.username} className="h-16 w-16 rounded-full border-2 border-white object-cover shadow" />
               <div className="flex-1">
                 {editing ? (
-                  <label className="flex flex-col gap-1 text-[11px] font-medium text-[#828282]">
+                  <label className="flex flex-col gap-1 text-[11px] font-medium text-soft">
                     Display name
-                    <input value={profileDraft.displayName} onChange={(event) => handleProfileChange("displayName", event.target.value)} className="w-full rounded-md border border-[#E6E6E6] px-2 py-1 text-[20px] font-semibold text-black outline-none focus:border-brand" />
+                    <input value={profileDraft.displayName} onChange={(event) => handleProfileChange("displayName", event.target.value)} className="w-full rounded-md border border-line px-2 py-1 text-[20px] font-semibold text-ink outline-none focus:border-brand" />
                   </label>
                 ) : <h1 className="flex items-center gap-1.5 text-[20px] font-semibold">{buyerProfile.username || "Your profile"}<OfficialBadge accountId={user?.id} /></h1>}
                 {editing ? (
-                  <label className="mt-2 flex flex-col gap-1 text-[11px] font-medium text-[#828282]">
+                  <label className="mt-2 flex flex-col gap-1 text-[11px] font-medium text-soft">
                     Username
-                    <input value={profileDraft.username} onChange={(event) => handleProfileChange("username", event.target.value)} className="w-full rounded-md border border-[#E6E6E6] px-2 py-1 text-[12px] text-black outline-none focus:border-brand" />
+                    <input value={profileDraft.username} onChange={(event) => handleProfileChange("username", event.target.value)} className="w-full rounded-md border border-line px-2 py-1 text-[12px] text-ink outline-none focus:border-brand" />
                   </label>
-                ) : <p className="text-[12px] text-[#828282]">@{buyerProfile.handle}</p>}
+                ) : <p className="text-[12px] text-soft">@{buyerProfile.handle}</p>}
                 <FoundingMemberBadge sellerId="current-user" />
                 <TrustStatusBadge status={reputationSnapshot?.buyerStatus} buyerId="you" />
                 {editing ? (
-                  <label className="mt-2 flex flex-col gap-1 text-[11px] font-medium text-[#828282]">
+                  <label className="mt-2 flex flex-col gap-1 text-[11px] font-medium text-soft">
                     Location
-                    <input value={profileDraft.location} onChange={(event) => handleProfileChange("location", event.target.value)} placeholder="City or neighborhood" className="w-full rounded-md border border-[#E6E6E6] px-2 py-1 text-[13px] text-black outline-none focus:border-brand" />
+                    <input value={profileDraft.location} onChange={(event) => handleProfileChange("location", event.target.value)} placeholder="City or neighborhood" className="w-full rounded-md border border-line px-2 py-1 text-[13px] text-ink outline-none focus:border-brand" />
                   </label>
-                ) : publicLocation && <p className="mt-0.5 flex items-center gap-1 text-[13px] text-[#828282]"><OutlineIcon name="location" size={14} />{publicLocation}</p>}
+                ) : publicLocation && <p className="mt-0.5 flex items-center gap-1 text-[13px] text-soft"><OutlineIcon name="location" size={14} />{publicLocation}</p>}
               </div>
             </div>
             {editing ? (
-              <label className="mt-3 flex flex-col gap-1 text-[11px] font-medium text-[#828282]">
+              <label className="mt-3 flex flex-col gap-1 text-[11px] font-medium text-soft">
                 Bio
-                <textarea value={profileDraft.bio} onChange={(event) => handleProfileChange("bio", event.target.value)} rows={3} className="resize-none rounded-md border border-[#E6E6E6] px-2 py-2 text-[14px] font-normal text-black outline-none focus:border-brand" />
+                <textarea value={profileDraft.bio} onChange={(event) => handleProfileChange("bio", event.target.value)} rows={3} className="resize-none rounded-md border border-line px-2 py-2 text-[14px] font-normal text-ink outline-none focus:border-brand" />
               </label>
             ) : <p className="mt-3 whitespace-pre-wrap text-[14px] leading-[140%]">{buyerProfile.bio}</p>}
-            {editing && <label className="mt-3 flex items-center gap-2 text-[13px] text-[#505050]"><input type="checkbox" checked={profileDraft.showLocationPublicly} onChange={(event) => handleProfileChange("showLocationPublicly", event.target.checked)} className="h-4 w-4 accent-brand" />Show location publicly</label>}
+            {editing && <label className="mt-3 flex items-center gap-2 text-[13px] text-ink"><input type="checkbox" checked={profileDraft.showLocationPublicly} onChange={(event) => handleProfileChange("showLocationPublicly", event.target.checked)} className="h-4 w-4 accent-brand" />Show location publicly</label>}
             {profileError && <p role="alert" className="mt-3 text-[13px] text-red-600">{profileError}</p>}
             <button type="button" disabled={savingProfile} onClick={handleProfileButton} className="mt-4 w-full rounded-lg border border-brand py-2.5 text-[14px] font-medium text-brand disabled:cursor-wait disabled:opacity-60">{savingProfile ? "Saving…" : editing ? "Save Profile" : "Edit Profile"}</button>
             <div className="mt-4 grid grid-cols-2 gap-2">
@@ -232,14 +232,14 @@ export default function BuyerProfile() {
         </div>
 
         <div className="mt-4">
-          <div className="sticky top-0 z-20 border-y border-[#E6E6E6] bg-white">
+          <div className="sticky top-0 z-20 border-y border-line bg-surface">
             <div className="flex">
               {["My Activity", "Community Impact", "Reviews"].map((tab, index) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => handleTabChange(index)}
-                  className={`relative flex-1 py-3 text-[14px] font-semibold ${activeTab === index ? "text-brand" : "text-black/40"}`}
+                  className={`relative flex-1 py-3 text-[14px] font-semibold ${activeTab === index ? "text-brand" : "text-ink/40"}`}
                 >
                   {tab}
                   {activeTab === index && <span className="absolute bottom-0 left-8 right-8 h-0.5 bg-brand" />}
@@ -252,8 +252,8 @@ export default function BuyerProfile() {
               <div className="box-border w-full min-w-full max-w-full shrink-0 snap-start px-4 py-4">
                 {activity.length === 0 ? (
                   <div className="py-12 text-center">
-                    <p className="text-[14px] text-[#828282]">No activity yet.</p>
-                    <p className="mt-1 text-[13px] leading-[140%] text-[#828282]">Posts, saves, and community interactions will appear here.</p>
+                    <p className="text-[14px] text-soft">No activity yet.</p>
+                    <p className="mt-1 text-[13px] leading-[140%] text-soft">Posts, saves, and community interactions will appear here.</p>
                   </div>
                 ) : (
                   <div className="flex w-full min-w-0 flex-col gap-4">
@@ -307,7 +307,7 @@ function TrustReputationCard({ buyerId = "you", status }) {
   const { getBuyerTrust } = useBuyerTrust();
   const trust = getBuyerTrust(buyerId) ?? {};
   const current = getBuyerStatusPresentation(status?.currentStatus) ?? getBuyerTrustLevel(trust).current;
-  return <button type="button" onClick={() => navigate("/trust-reputation")} aria-label="Open Trust and Reputation details" className="group mt-4 w-full rounded-lg border border-[#CFF7D3] bg-[#F5FFF6] p-4 text-left transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><div className="flex items-center justify-between"><div className="text-[12px] font-medium uppercase tracking-[0.4px] text-brand">Trust & Reputation</div><span aria-hidden="true" className="text-[20px] text-brand opacity-60 transition-transform group-hover:translate-x-0.5">›</span></div><div className="mt-2 flex items-center gap-2 text-[17px] font-semibold"><TrustLevelIcon name={current.icon} /> {current.name}</div><div className="mt-3 grid grid-cols-2 gap-2 text-[11px] leading-[130%] text-[#828282]"><div><div className="text-[17px] font-semibold text-brand">{trust.completedTransactions ?? 0}</div>Completed Transactions</div><div><div className="text-[17px] font-semibold text-brand">{trust.sellerRecommendations ?? 0}</div>Seller Recommended</div></div></button>;
+  return <button type="button" onClick={() => navigate("/trust-reputation")} aria-label="Open Trust and Reputation details" className="group mt-4 w-full rounded-lg border border-brand/30 bg-brand-soft p-4 text-left transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><div className="flex items-center justify-between"><div className="text-[12px] font-medium uppercase tracking-[0.4px] text-brand">Trust & Reputation</div><span aria-hidden="true" className="text-[20px] text-brand opacity-60 transition-transform group-hover:translate-x-0.5">›</span></div><div className="mt-2 flex items-center gap-2 text-[17px] font-semibold"><TrustLevelIcon name={current.icon} /> {current.name}</div><div className="mt-3 grid grid-cols-2 gap-2 text-[11px] leading-[130%] text-soft"><div><div className="text-[17px] font-semibold text-brand">{trust.completedTransactions ?? 0}</div>Completed Transactions</div><div><div className="text-[17px] font-semibold text-brand">{trust.sellerRecommendations ?? 0}</div>Seller Recommended</div></div></button>;
 }
 
 export function CommunityImpactTab({ metrics, publicView = false, profileId = "you", buyerStatus }) {
@@ -346,10 +346,10 @@ export function CommunityImpactTab({ metrics, publicView = false, profileId = "y
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3">
         {impactStats.map((stat) => (
-          <div key={stat.label} className="rounded-lg border border-[#E6E6E6] bg-white p-3">
+          <div key={stat.label} className="rounded-lg border border-line bg-surface p-3">
             <ImpactIcon type={stat.icon} size={20} />
-            <div className="mt-2 text-[22px] font-semibold text-brand">{stat.value}</div>
-            <div className="text-[12px] leading-[130%] text-[#828282]">{stat.label}</div>
+            <div className="mt-2 text-[22px] font-semibold text-identity">{stat.value}</div>
+            <div className="text-[12px] leading-[130%] text-soft">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -359,7 +359,7 @@ export function CommunityImpactTab({ metrics, publicView = false, profileId = "y
         <div className="mt-3 flex flex-col">
           {(publicView ? impactTimeline.filter((item) => !/saved/i.test(item)) : impactTimeline).map((item, index) => (
             <div key={item} className="flex gap-3">
-              <div className="flex flex-col items-center"><span className="mt-1 h-3 w-3 rounded-full bg-brand" />{index < impactTimeline.length - 1 && <span className="h-full w-px bg-[#CFF7D3]" />}</div>
+              <div className="flex flex-col items-center"><span className="mt-1 h-3 w-3 rounded-full bg-brand" />{index < impactTimeline.length - 1 && <span className="h-full w-px bg-positive-soft" />}</div>
               <p className="pb-5 text-[14px] leading-[140%]">{item}</p>
             </div>
           ))}
@@ -369,9 +369,9 @@ export function CommunityImpactTab({ metrics, publicView = false, profileId = "y
         <h3 className="text-[18px] font-semibold">Achievement badges</h3>
         <div className="mt-3 flex flex-col gap-3">
           {impactBadges.map((badge) => (
-            <div key={badge.name} className="rounded-lg border border-[#E6E6E6] p-3">
-              <div className="flex items-center justify-between gap-3"><span className="text-[14px] font-semibold">{badge.name}</span><span className="text-[12px] text-[#828282]">{badge.progress}</span></div>
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#E6E6E6]"><div className="h-full rounded-full bg-brand" style={{ width: `${Math.min((badge.value / badge.goal) * 100, 100)}%` }} /></div>
+            <div key={badge.name} className="rounded-lg border border-line p-3">
+              <div className="flex items-center justify-between gap-3"><span className="text-[14px] font-semibold">{badge.name}</span><span className="text-[12px] text-soft">{badge.progress}</span></div>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-brand" style={{ width: `${Math.min((badge.value / badge.goal) * 100, 100)}%` }} /></div>
             </div>
           ))}
         </div>
@@ -413,12 +413,12 @@ export function ActivityCard({ activity: rawActivity, navigate, profile, getSell
   const avatar = followedStore?.avatar ?? profile?.avatar ?? post?.avatar ?? event?.avatar ?? listing?.image;
   const activityLabel = followedStore?.name || (post && profile?.name) || (isSavedListing ? `Saved ${listing.name ?? listing.title ?? "listing"}` : activity.label);
   const timestamp = formatActivityTimestamp(activity.timestamp);
-  const preview = followedStore ? <StorePreview store={followedStore} /> : event ? <EventPreview event={event} /> : listing ? <ListingPreview listing={listing} /> : post ? <PostPreview post={post} text={activity.text} /> : <p className="mt-3 rounded-md bg-[#F5FFF6] p-3 text-[13px] text-[#4F4F4F]">The original content is no longer available.</p>;
+  const preview = followedStore ? <StorePreview store={followedStore} /> : event ? <EventPreview event={event} /> : listing ? <ListingPreview listing={listing} /> : post ? <PostPreview post={post} text={activity.text} /> : <p className="mt-3 rounded-md bg-brand-soft p-3 text-[13px] text-body">The original content is no longer available.</p>;
   const actionLabel = followedStore ? "View Store" : isSavedListing ? "View Listing" : "";
 
   return (
     <article
-      className="w-full rounded-lg border border-[#E6E6E6] p-3 text-left transition-colors hover:bg-[#F5FFF6]"
+      className="w-full rounded-lg border border-line p-3 text-left transition-colors hover:bg-brand-soft"
       onClick={!actionLabel ? openActivity : undefined}
       onKeyDown={!actionLabel ? (event) => { if (event.key === "Enter" || event.key === " ") openActivity(); } : undefined}
       role={!actionLabel ? "button" : undefined}
@@ -427,12 +427,12 @@ export function ActivityCard({ activity: rawActivity, navigate, profile, getSell
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           {avatar && <img src={avatar} alt={followedStore?.name ?? profile?.username ?? post?.name ?? event?.title ?? listing?.name ?? "Profile"} className="h-8 w-8 shrink-0 rounded-full object-cover" />}
-          <div className="min-w-0"><p className="truncate text-[14px] font-semibold">{activityLabel}</p><p className="text-[12px] text-[#828282]">{timestamp}</p></div>
+          <div className="min-w-0"><p className="truncate text-[14px] font-semibold">{activityLabel}</p><p className="text-[12px] text-soft">{timestamp}</p></div>
         </div>
-        <span className="shrink-0 text-[12px] text-brand">{activity.type}</span>
+        <span className="shrink-0 text-[12px] text-soft">{activity.type}</span>
       </div>
       {preview}
-      {postEngagement && <div className="mt-3 flex items-center gap-4 text-[13px] text-[#5D6D64]" aria-label="Post engagement"><span>❤️ {postEngagement.likes}</span><span>💬 {postEngagement.comments}</span><span>↗️ {postEngagement.shares}</span></div>}
+      {postEngagement && <div className="mt-3 flex items-center gap-4 text-[13px] text-soft" aria-label="Post engagement"><span>❤️ {postEngagement.likes}</span><span>💬 {postEngagement.comments}</span><span>↗️ {postEngagement.shares}</span></div>}
       {actionLabel && <button type="button" onClick={openActivity} className="mt-3 w-full rounded-lg border border-brand py-2.5 text-[14px] font-medium text-brand">{actionLabel}</button>}
     </article>
   );
@@ -444,8 +444,8 @@ export function ReviewsTab({ reviews }) {
     <div className="box-border w-full min-w-full max-w-full shrink-0 snap-start px-4 py-4">
       {safeReviews.length === 0 ? (
         <div className="py-12 text-center">
-          <p className="text-[14px] text-[#828282]">No reviews yet.</p>
-          <p className="mt-1 text-[13px] leading-[140%] text-[#828282]">Seller feedback will appear here after completed transactions.</p>
+          <p className="text-[14px] text-soft">No reviews yet.</p>
+          <p className="mt-1 text-[13px] leading-[140%] text-soft">Seller feedback will appear here after completed transactions.</p>
         </div>
       ) : (
         <div className="flex w-full min-w-0 flex-col gap-3">
@@ -465,33 +465,33 @@ function PostPreview({ post, text }) {
 }
 
 function EventPreview({ event }) {
-  if (!event || typeof event !== "object") return <p className="mt-3 rounded-md bg-[#F5FFF6] p-3 text-[13px] text-[#4F4F4F]">This event is no longer available.</p>;
-  return <><img src={event.image ?? ""} alt={event.title ?? "Event"} className="mt-3 aspect-square w-full rounded-lg object-cover" /><h3 className="mt-2 text-[15px] font-semibold">{event.title ?? "Event unavailable"}</h3><p className="mt-1 text-[13px] text-[#828282]">{event.date ? formatEventDate(event.date) : "Date unavailable"}{event.startTime ? ` · ${formatEventTime(event.startTime)}` : ""}{formatLocation(event) ? ` · ${formatLocation(event)}` : ""}</p>{event.id ? <EventAttendanceCount eventId={event.id} className="mt-1 block" /> : null}</>;
+  if (!event || typeof event !== "object") return <p className="mt-3 rounded-md bg-brand-soft p-3 text-[13px] text-body">This event is no longer available.</p>;
+  return <><img src={event.image ?? ""} alt={event.title ?? "Event"} className="mt-3 aspect-square w-full rounded-lg object-cover" /><h3 className="mt-2 text-[15px] font-semibold">{event.title ?? "Event unavailable"}</h3><p className="mt-1 text-[13px] text-soft">{event.date ? formatEventDate(event.date) : "Date unavailable"}{event.startTime ? ` · ${formatEventTime(event.startTime)}` : ""}{formatLocation(event) ? ` · ${formatLocation(event)}` : ""}</p>{event.id ? <EventAttendanceCount eventId={event.id} className="mt-1 block" /> : null}</>;
 }
 
 function StorePreview({ store }) {
   if (!store) return null;
-  return <div className="mt-3 rounded-lg bg-[#F5FFF6] p-3"><div className="flex items-center gap-3">{store.avatar ? <img src={store.avatar} alt={store.name || "Store"} className="h-14 w-14 rounded-lg object-cover" /> : <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-[#DCEBE0] text-[11px] font-semibold text-brand">Store</div>}<div className="min-w-0"><h3 className="truncate text-[15px] font-semibold">{store.name || "Store"}</h3><p className="mt-1 line-clamp-2 text-[13px] leading-5 text-[#4F4F4F]">{store.description || "View this store profile and its listings."}</p></div></div></div>;
+  return <div className="mt-3 rounded-lg bg-brand-soft p-3"><div className="flex items-center gap-3">{store.avatar ? <img src={store.avatar} alt={store.name || "Store"} className="h-14 w-14 rounded-lg object-cover" /> : <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-[11px] font-semibold text-brand">Store</div>}<div className="min-w-0"><h3 className="truncate text-[15px] font-semibold">{store.name || "Store"}</h3><p className="mt-1 line-clamp-2 text-[13px] leading-5 text-body">{store.description || "View this store profile and its listings."}</p></div></div></div>;
 }
 
 function ListingPreview({ listing }) {
   if (!listing) return null;
-  return <><img src={listing.image} alt={listing.name} className="mt-3 aspect-square w-full rounded-lg object-cover" /><ServiceCategoryLabel listing={listing} className="mt-2 block" /><p className="mt-1 text-[14px] font-semibold">{listing.name}</p><p className="text-[14px] text-brand">{listing.shop || "Local store"} · {formatListingPrice(listing)}</p></>;
+  return <><img src={listing.image} alt={listing.name} className="mt-3 aspect-square w-full rounded-lg object-cover" /><ServiceCategoryLabel listing={listing} className="mt-2 block" /><p className="mt-1 text-[14px] font-semibold">{listing.name}</p><p className="text-[14px]"><span className="text-soft">{listing.shop || "Local store"}</span> · <span className="text-price">{formatListingPrice(listing)}</span></p></>;
 }
 
 function PromotionPreview({ promotion, listing }) {
   if (!promotion || !listing) return null;
-  return <><div className="mt-3 rounded-lg bg-[#F5FFF6] p-3"><p className="text-[12px] font-medium text-brand">{promotion.title}</p><p className="mt-1 text-[14px] font-semibold">{listing.name}</p></div></>;
+  return <><div className="mt-3 rounded-lg bg-brand-soft p-3"><p className="text-[12px] font-medium text-brand">{promotion.title}</p><p className="mt-1 text-[14px] font-semibold">{listing.name}</p></div></>;
 }
 
 function BuyerStat({ icon, label, value }) {
   return (
-    <div className="rounded-lg bg-[#F5FFF6] p-2">
+    <div className="rounded-lg bg-brand-soft p-2">
       <div className="flex items-center gap-1.5">
         {icon && <ImpactIcon type={icon} size={14} />}
         <div className="text-[18px] font-semibold text-brand">{value}</div>
       </div>
-      <div className="text-[11px] leading-[120%] text-brand">{label}</div>
+      <div className="text-[11px] leading-[120%] text-soft">{label}</div>
     </div>
   );
 }

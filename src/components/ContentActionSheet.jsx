@@ -50,13 +50,13 @@ export default function ContentActionSheet({ content, onClose, onHide, onToast }
     <div className="absolute inset-0 z-[80]">
       <button type="button" aria-label="Close menu" onClick={onClose} className="absolute inset-0 h-full w-full bg-black/30" />
       <div
-        className="absolute bottom-0 left-0 right-0 max-h-[82%] overflow-y-auto rounded-t-2xl bg-white px-4 pb-6 pt-3 shadow-2xl"
+        className="absolute bottom-0 left-0 right-0 max-h-[82%] overflow-y-auto rounded-t-2xl bg-surface px-4 pb-6 pt-3 shadow-2xl"
         onClick={(event) => event.stopPropagation()}
         onPointerDown={(event) => { sheetStart.current = event.clientY; }}
         onPointerUp={handlePointerUp}
         onPointerCancel={() => { sheetStart.current = null; }}
       >
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#D9D9D9]" />
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" />
         {view === "menu" ? (
           <MenuView
             content={content}
@@ -75,12 +75,12 @@ export default function ContentActionSheet({ content, onClose, onHide, onToast }
           />
         ) : view === "why" ? (
           <InfoView title="Why am I seeing this?" onBack={() => setView("menu")}>
-            <p className="text-[14px] leading-[140%] text-[#828282]">You follow similar stores, this content is happening near you, or you have interacted with similar content.</p>
-            <p className="mt-3 text-[14px] leading-[140%] text-[#828282]">This store may also be trending in your area.</p>
+            <p className="text-[14px] leading-[140%] text-soft">You follow similar stores, this content is happening near you, or you have interacted with similar content.</p>
+            <p className="mt-3 text-[14px] leading-[140%] text-soft">This store may also be trending in your area.</p>
           </InfoView>
         ) : (
           <InfoView title="Report Content" onBack={() => setView("menu")}>
-            <div className="flex flex-col gap-2">{REPORT_OPTIONS.map((option) => <button key={option} type="button" onClick={() => handleReport(option)} className="rounded-lg border border-[#E6E6E6] px-3 py-3 text-left text-[14px] hover:bg-[#F5FFF6]">{option}</button>)}</div>
+            <div className="flex flex-col gap-2">{REPORT_OPTIONS.map((option) => <button key={option} type="button" onClick={() => handleReport(option)} className="rounded-lg border border-line px-3 py-3 text-left text-[14px] hover:bg-brand-soft">{option}</button>)}</div>
           </InfoView>
         )}
       </div>
@@ -101,13 +101,13 @@ function MenuView({ content, following, onSave, onShare, onHide, onWhy, onFollow
       {content.type === "event" && <Action label="View Event" onClick={onViewEvent} />}
       {(content.type === "listing" || content.type === "promotion") && <Action label="View Listing" onClick={onViewListing} />}
       {content.type === "post" && <Action label="View Comments" onClick={onComments} />}
-      <div className="mt-2 border-t border-[#E6E6E6] pt-2"><Action label="Report Content" onClick={onReport} danger icon={<FlagIcon />} /></div>
+      <div className="mt-2 border-t border-line pt-2"><Action label="Report Content" onClick={onReport} danger icon={<FlagIcon />} /></div>
     </div>
   );
 }
 
 function Action({ label, onClick, danger, icon }) {
-  return <button type="button" onClick={onClick} className={`flex items-center gap-2 rounded-lg px-3 py-3 text-left text-[15px] hover:bg-[#F5FFF6] ${danger ? "text-red-600" : "text-black"}`}>{icon}{label}</button>;
+  return <button type="button" onClick={onClick} className={`flex items-center gap-2 rounded-lg px-3 py-3 text-left text-[15px] hover:bg-brand-soft ${danger ? "text-red-600" : "text-ink"}`}>{icon}{label}</button>;
 }
 
 function InfoView({ title, onBack, children }) {

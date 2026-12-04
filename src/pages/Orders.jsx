@@ -21,11 +21,11 @@ const ORDER_SECTIONS = [
 ];
 
 function orderStatusPresentation(status) {
-  if (["Preparing", "In Progress"].includes(status)) return { icon: "🟡", label: "Preparing", className: "bg-[#FFF8D8] text-[#8A6D00]" };
-  if (status === "Ready for Pickup") return { icon: "🟢", label: "Ready for Pickup", className: "bg-[#E7F8EA] text-[#26733B]" };
-  if (status === "Completed") return { icon: "✅", label: "Completed", className: "bg-[#CFF7D3] text-[#02542D]" };
-  if (status === "Cancelled") return { icon: "", label: "Cancelled", className: "bg-[#FFF1F0] text-[#B42318]" };
-  return { icon: "", label: status, className: "bg-[#F5F5F5] text-[#5F6B64]" };
+  if (["Preparing", "In Progress"].includes(status)) return { icon: "🟡", label: "Preparing", className: "bg-warning-soft text-warning-ink" };
+  if (status === "Ready for Pickup") return { icon: "🟢", label: "Ready for Pickup", className: "bg-brand-soft text-brand" };
+  if (status === "Completed") return { icon: "✅", label: "Completed", className: "bg-positive-soft text-positive-ink" };
+  if (status === "Cancelled") return { icon: "", label: "Cancelled", className: "bg-danger-soft text-danger-ink" };
+  return { icon: "", label: status, className: "bg-subtle text-soft" };
 }
 
 export default function Orders() {
@@ -65,10 +65,10 @@ export default function Orders() {
             <section key={section.title} className="py-2">
               <div className="flex items-center justify-between px-4 py-2">
                 <h2 className="text-[16px] font-semibold tracking-[-0.32px]">{section.title}</h2>
-                <span className="text-[12px] text-[#828282]">{sectionOrders.length}</span>
+                <span className="text-[12px] text-soft">{sectionOrders.length}</span>
               </div>
               {sectionOrders.length === 0 ? (
-                <div className="px-4 py-3 text-[14px] text-[#828282]">No orders here yet</div>
+                <div className="px-4 py-3 text-[14px] text-soft">No orders here yet</div>
               ) : (
                 <div className="flex flex-col gap-3 px-4">
                   {sectionOrders.map((order) => {
@@ -101,17 +101,17 @@ function OrderRow({ order, product, reviewed, navigate }) {
   };
 
   return (
-    <div onClick={openOrderDetails} onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) openOrderDetails(); }} role="button" tabIndex={0} className="cursor-pointer border-b border-[#E6E6E6] p-4">
+    <div onClick={openOrderDetails} onKeyDown={(event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) openOrderDetails(); }} role="button" tabIndex={0} className="cursor-pointer border-b border-line p-4">
       <div className="mb-3 flex items-center justify-between">
-        <span className="text-[12px] text-[#828282]">{order.id}</span>
+        <span className="text-[12px] text-soft">{order.id}</span>
         <span aria-label={`Order status: ${order.status}`} className={`flex items-center gap-1 rounded-full px-2 py-1 text-[12px] font-medium ${statusPresentation.className}`}>{statusPresentation.icon || (isCancelled && <OutlineIcon name="cancel" size={12} />)}{statusPresentation.label}</span>
       </div>
       <div className="flex w-full items-center gap-3 text-left">
         <img src={product.image} alt={product.name} className="h-16 w-16 shrink-0 rounded-lg object-cover" />
         <div className="min-w-0 flex-1">
           <div className="text-[14px] font-medium">{product.name}</div>
-          <div className="text-[12px] text-[#828282]">{product.shop}</div>
-          <div className="text-[12px] text-[#828282]">Qty {order.quantity} • {order.date}</div>
+          <div className="text-[12px] text-soft">{product.shop}</div>
+          <div className="text-[12px] text-soft">Qty {order.quantity} • {order.date}</div>
           <CompactReputationHeader snapshot={reputationSnapshot} audience="seller" className="mt-1 max-w-full" />
         </div>
         <div className="text-[14px] font-semibold">${order.total.toFixed(2)}</div>

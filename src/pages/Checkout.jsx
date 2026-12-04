@@ -36,7 +36,7 @@ export default function Checkout() {
     <MobileScreenLayout>
       <Header title="Checkout Hub" onBack={() => navigate("/cart")} />
       <div className="flex-1 overflow-y-auto no-scrollbar"><div className="flex flex-col gap-3 px-4 py-5">
-        <div className="rounded-lg bg-[#F5FFF6] p-4"><h2 className="text-[18px] font-semibold">Checkout by store</h2><p className="mt-1 text-[14px] text-[#4F4F4F]">Each store has its own payment and fulfillment options.</p></div>
+        <div className="rounded-lg bg-brand-soft p-4"><h2 className="text-[18px] font-semibold">Checkout by store</h2><p className="mt-1 text-[14px] text-body">Each store has its own payment and fulfillment options.</p></div>
         {groups.map(([sellerId, storeItems]) => {
           const storeName = getCartItemStoreName(storeItems[0], listings) ?? sellers[sellerId]?.name ?? sellerId;
           const vacationMode = getSellerProfile(sellerId)?.vacationMode;
@@ -53,14 +53,14 @@ export default function Checkout() {
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") handleStoreClick();
               }}
-              className={`flex items-center justify-between rounded-lg border border-[#E6E6E6] p-4 ${vacationMode ? "" : "cursor-pointer"}`}
+              className={`flex items-center justify-between rounded-lg border border-line p-4 ${vacationMode ? "" : "cursor-pointer"}`}
             >
               <div>
                 <div className="text-[16px] font-semibold">{storeName}</div>
-                <div className="mt-1 text-[13px] text-[#828282]">{storeItems.reduce((sum, item) => sum + item.quantity, 0)} Items</div>
-                {vacationMode && <div className="mt-1 text-[12px] font-medium text-[#4F4F4F]">This store is temporarily not accepting orders.</div>}
+                <div className="mt-1 text-[13px] text-soft">{storeItems.reduce((sum, item) => sum + item.quantity, 0)} Items</div>
+                {vacationMode && <div className="mt-1 text-[12px] font-medium text-body">This store is temporarily not accepting orders.</div>}
               </div>
-              {vacationMode ? <span className="text-[13px] text-[#828282]">Checkout unavailable</span> : <Link to={`/checkout/${sellerId}`} onClick={(event) => { event.preventDefault(); event.stopPropagation(); handleStoreClick(); }} className="text-[24px] text-brand">›</Link>}
+              {vacationMode ? <span className="text-[13px] text-soft">Checkout unavailable</span> : <Link to={`/checkout/${sellerId}`} onClick={(event) => { event.preventDefault(); event.stopPropagation(); handleStoreClick(); }} className="text-[24px] text-brand">›</Link>}
             </div>
           );
         })}

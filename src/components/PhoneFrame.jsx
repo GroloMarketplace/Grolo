@@ -5,7 +5,7 @@ import { useSavedItems } from "../context/SavedContext";
 import { useSwipeBack } from "../hooks/useSwipeBack";
 import { useLocation } from "react-router-dom";
 
-export default function PhoneFrame({ children, hideTabBar, backgroundColor = "bg-white" }) {
+export default function PhoneFrame({ children, hideTabBar, backgroundColor = "bg-surface" }) {
   const { pathname } = useLocation();
   const { toast } = useRegrow();
   const { toast: savedToast } = useSavedItems();
@@ -13,7 +13,7 @@ export default function PhoneFrame({ children, hideTabBar, backgroundColor = "bg
   const isMobileChat = typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && pathname.startsWith("/messages/");
   const activeToast = toast ? { message: toast.message, visible: toast.visible, style: "bg-brand" } : savedToast ? { message: savedToast, visible: true, style: "bg-[#1E1E1E]" } : null;
   return (
-    <div className={`${isMobileChat ? "min-h-[100dvh]" : "min-h-[100svh]"} w-full bg-[#efefef]`}>
+    <div className={`${isMobileChat ? "min-h-[100dvh]" : "min-h-[100svh]"} w-full bg-app`}>
       <div
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}

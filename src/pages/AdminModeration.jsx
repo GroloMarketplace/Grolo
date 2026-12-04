@@ -75,23 +75,23 @@ export default function AdminModeration() {
     <MobileScreenLayout>
       <Header title="Trust & Safety" onBack={() => navigate("/shop")} />
       <div className="flex-1 overflow-y-auto px-4 py-5 no-scrollbar">
-        {moderationNotifications.length > 0 && <section className="mb-5 rounded-xl border border-[#F3D38A] bg-[#FFFDF5] p-4">
-          <div className="mb-3 flex items-center justify-between"><h2 className="text-[16px] font-semibold">Moderation notifications</h2><span className="text-[12px] text-[#777]">{moderationNotifications.filter((notification) => !notification.read).length} unread</span></div>
-          <div className="flex flex-col gap-2">{moderationNotifications.map((notification) => <article key={notification.id} className={`rounded-lg border p-3 ${notification.read ? "border-[#E0E0E0] bg-white" : "border-[#F3D38A] bg-[#FFF8E8]"}`}>
-            <div className="flex items-start justify-between gap-3"><div><p className="text-[13px] font-semibold">New {notification.reason === "user_blocked" ? "User Blocked" : "Report"}</p><p className="mt-1 text-[12px] text-[#555]">{notification.content_type} · {notification.reported_user_id ? `User ${notification.reported_user_id}` : "No reported user"}</p><p className="mt-1 text-[11px] text-[#777]">Reporter: {notification.reporter_user_id} · {new Date(notification.created_at).toLocaleString()}</p></div>{!notification.read && <button type="button" onClick={() => markNotificationRead(notification.id)} className="shrink-0 text-[12px] font-medium text-brand">Mark read</button>}</div>
+        {moderationNotifications.length > 0 && <section className="mb-5 rounded-xl border border-[#F3D38A] bg-warning-soft p-4">
+          <div className="mb-3 flex items-center justify-between"><h2 className="text-[16px] font-semibold">Moderation notifications</h2><span className="text-[12px] text-soft">{moderationNotifications.filter((notification) => !notification.read).length} unread</span></div>
+          <div className="flex flex-col gap-2">{moderationNotifications.map((notification) => <article key={notification.id} className={`rounded-lg border p-3 ${notification.read ? "border-line bg-surface" : "border-[#F3D38A] bg-warning-soft"}`}>
+            <div className="flex items-start justify-between gap-3"><div><p className="text-[13px] font-semibold">New {notification.reason === "user_blocked" ? "User Blocked" : "Report"}</p><p className="mt-1 text-[12px] text-body">{notification.content_type} · {notification.reported_user_id ? `User ${notification.reported_user_id}` : "No reported user"}</p><p className="mt-1 text-[11px] text-soft">Reporter: {notification.reporter_user_id} · {new Date(notification.created_at).toLocaleString()}</p></div>{!notification.read && <button type="button" onClick={() => markNotificationRead(notification.id)} className="shrink-0 text-[12px] font-medium text-brand">Mark read</button>}</div>
           </article>)}</div>
         </section>}
         <div className="mb-4 flex gap-2 overflow-x-auto no-scrollbar">
-          {[...STATUSES, "All"].map((status) => <button key={status} type="button" onClick={() => setFilter(status)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium ${filter === status ? "bg-brand text-white" : "bg-[#F5F5F5]"}`}>{status}</button>)}
+          {[...STATUSES, "All"].map((status) => <button key={status} type="button" onClick={() => setFilter(status)} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium ${filter === status ? "bg-brand text-white" : "bg-subtle"}`}>{status}</button>)}
         </div>
         {error && <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-[13px] text-red-700">{error}</div>}
-        {loading && <p className="py-10 text-center text-[14px] text-[#777]">Loading reports...</p>}
-        {!loading && visibleReports.length === 0 && <p className="py-10 text-center text-[14px] text-[#777]">No reports in this queue.</p>}
+        {loading && <p className="py-10 text-center text-[14px] text-soft">Loading reports...</p>}
+        {!loading && visibleReports.length === 0 && <p className="py-10 text-center text-[14px] text-soft">No reports in this queue.</p>}
         <div className="flex flex-col gap-3">
-          {visibleReports.map((report) => <article key={report.id} className="rounded-xl border border-[#E0E0E0] p-4">
-            <div className="flex items-start justify-between gap-3"><div><p className="font-semibold capitalize">{report.target_type} report</p><p className="mt-1 text-[12px] text-[#777]">Target: {report.target_id}</p></div><span className="rounded-full bg-[#F5F5F5] px-2 py-1 text-[11px]">{report.status}</span></div>
+          {visibleReports.map((report) => <article key={report.id} className="rounded-xl border border-line p-4">
+            <div className="flex items-start justify-between gap-3"><div><p className="font-semibold capitalize">{report.target_type} report</p><p className="mt-1 text-[12px] text-soft">Target: {report.target_id}</p></div><span className="rounded-full bg-subtle px-2 py-1 text-[11px]">{report.status}</span></div>
             <p className="mt-3 text-[14px] font-medium">{report.reason === "user_blocked" ? "User Blocked" : report.reason.replaceAll("_", " ")}</p>
-            {report.details && <p className="mt-1 text-[13px] text-[#555]">{report.details}</p>}
+            {report.details && <p className="mt-1 text-[13px] text-body">{report.details}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
               {STATUSES.filter((status) => status !== report.status).map((status) => <button key={status} type="button" onClick={() => updateStatus(report, status)} className="rounded-lg border border-brand px-2.5 py-1.5 text-[12px] text-brand">{status}</button>)}
               {(report.target_type === "user" || report.target_type === "listing") && <button type="button" onClick={() => suspend(report, true)} className="rounded-lg bg-[#B42318] px-2.5 py-1.5 text-[12px] text-white">Suspend {report.target_type}</button>}

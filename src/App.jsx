@@ -31,6 +31,7 @@ import { ListingProvider } from "./context/ListingContext";
 import { PostProvider } from "./context/PostContext";
 import AppErrorBoundary from "./components/AppErrorBoundary";
 import { EngagementProvider } from "./context/EngagementContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import Feed from "./pages/Feed";
 import NotificationCenter from "./pages/NotificationCenter";
 import NotificationSettings from "./pages/NotificationSettings";
@@ -124,7 +125,7 @@ function AuthStartupGate({ children }) {
     });
   }, [authInitialized, emailVerified, pathname, routeDecision.decision, session]);
 
-  if (routeDecision.waiting) return <div className="flex h-full min-h-[100svh] items-center justify-center text-[14px] text-[#777]">Loading...</div>;
+  if (routeDecision.waiting) return <div className="flex h-full min-h-[100svh] items-center justify-center text-[14px] text-soft">Loading...</div>;
   if (routeDecision.redirectTo) return <Navigate to={routeDecision.redirectTo} replace />;
   return children;
 }
@@ -132,6 +133,7 @@ function AuthStartupGate({ children }) {
 export default function App() {
   return (
     <AppErrorBoundary>
+      <ThemeProvider>
       <AuthProvider>
       <AuthPromptProvider>
       <ActivityProvider>
@@ -159,24 +161,24 @@ export default function App() {
         <EngagementProvider>
         <PostProvider>
         <DeliveryAddressProvider>
-        <Suspense fallback={<div className="flex h-full items-center justify-center text-[14px] text-[#777]">Loading…</div>}>
+        <Suspense fallback={<div className="flex h-full items-center justify-center text-[14px] text-soft">Loading…</div>}>
         <AuthStartupGate>
         <Routes>
-        <Route path="/signin" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><SignIn /></PhoneFrame>} />
-        <Route path="/signup" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><SignIn /></PhoneFrame>} />
-        <Route path="/reset-password" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><ResetPassword /></PhoneFrame>} />
-        <Route path="/confirm-email" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><ConfirmEmail /></PhoneFrame>} />
-        <Route path="/auth/callback" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><ConfirmEmail /></PhoneFrame>} />
-        <Route path="/confirm" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><ConfirmEmail /></PhoneFrame>} />
-        <Route path="/confirmed" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><ConfirmEmail /></PhoneFrame>} />
-        <Route path="/verify-email" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><ProtectedRoute allowUnverified><VerifyEmail /></ProtectedRoute></PhoneFrame>} />
-        <Route path="/terms" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><Terms /></PhoneFrame>} />
-        <Route path="/privacy" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><Privacy /></PhoneFrame>} />
-        <Route path="/community-guidelines" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><CommunityGuidelines /></PhoneFrame>} />
-        <Route path="/terms-acceptance" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><ProtectedRoute allowUnverified><TermsAcceptance /></ProtectedRoute></PhoneFrame>} />
-        <Route path="/account-suspended" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><SuspendedAccount /></PhoneFrame>} />
-        <Route path="/blocked-users" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><ProtectedRoute><BlockedUsers /></ProtectedRoute></PhoneFrame>} />
-        <Route path="/onboarding" element={<PhoneFrame hideTabBar backgroundColor="bg-white"><ProtectedRoute><Onboarding /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/signin" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><SignIn /></PhoneFrame>} />
+        <Route path="/signup" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><SignIn /></PhoneFrame>} />
+        <Route path="/reset-password" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><ResetPassword /></PhoneFrame>} />
+        <Route path="/confirm-email" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><ConfirmEmail /></PhoneFrame>} />
+        <Route path="/auth/callback" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><ConfirmEmail /></PhoneFrame>} />
+        <Route path="/confirm" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><ConfirmEmail /></PhoneFrame>} />
+        <Route path="/confirmed" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><ConfirmEmail /></PhoneFrame>} />
+        <Route path="/verify-email" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><ProtectedRoute allowUnverified><VerifyEmail /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/terms" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><Terms /></PhoneFrame>} />
+        <Route path="/privacy" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><Privacy /></PhoneFrame>} />
+        <Route path="/community-guidelines" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><CommunityGuidelines /></PhoneFrame>} />
+        <Route path="/terms-acceptance" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><ProtectedRoute allowUnverified><TermsAcceptance /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/account-suspended" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><SuspendedAccount /></PhoneFrame>} />
+        <Route path="/blocked-users" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><ProtectedRoute><BlockedUsers /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/onboarding" element={<PhoneFrame hideTabBar backgroundColor="bg-surface"><ProtectedRoute><Onboarding /></ProtectedRoute></PhoneFrame>} />
         <Route path="/" element={<PhoneFrame key="home"><ProtectedRoute profileRequired allowGuest><AppErrorBoundary label="Home Feed"><Feed /></AppErrorBoundary></ProtectedRoute></PhoneFrame>} />
         <Route path="/home" element={<PhoneFrame key="home"><ProtectedRoute profileRequired allowGuest><AppErrorBoundary label="Home Feed"><Feed /></AppErrorBoundary></ProtectedRoute></PhoneFrame>} />
         <Route path="/notifications" element={<PhoneFrame><ProtectedRoute><AppErrorBoundary label="Notifications"><NotificationCenter /></AppErrorBoundary></ProtectedRoute></PhoneFrame>} />
@@ -457,6 +459,7 @@ export default function App() {
       </ActivityProvider>
       </AuthPromptProvider>
       </AuthProvider>
+      </ThemeProvider>
     </AppErrorBoundary>
   );
 }

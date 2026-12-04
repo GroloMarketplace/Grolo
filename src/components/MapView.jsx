@@ -127,7 +127,7 @@ export default function MapView() {
 
         {selected && (
           <div className="absolute left-3 right-3 bottom-3">
-            <div className="rounded-lg bg-white shadow-lg border border-[#E6E6E6] p-3 flex items-start gap-3">
+            <div className="rounded-lg bg-surface shadow-lg border border-line p-3 flex items-start gap-3">
               <img
                 src={selected.item.image}
                 alt={selected.item.title}
@@ -141,7 +141,7 @@ export default function MapView() {
                   <button
                     onClick={() => setSelectedId(null)}
                     aria-label="Close preview"
-                    className="text-[#828282] text-[14px] leading-none shrink-0"
+                    className="text-soft text-[14px] leading-none shrink-0"
                   >
                     ×
                   </button>
@@ -150,20 +150,20 @@ export default function MapView() {
                   {selected.item.category}
                 </div>
                 {selected.item.lines.filter(Boolean).map((line) => (
-                  <div key={line} className="text-[12px] text-[#828282] truncate">
+                  <div key={line} className="text-[12px] text-soft truncate">
                     {line}
                   </div>
                 ))}
                 <MapReputationContext userId={selected.item.reputationId} />
                 <div className="flex items-center gap-2 mt-1">
                   {selected.item.distance && (
-                    <span className="text-[12px] text-[#828282]">
+                    <span className="text-[12px] text-soft">
                       {selected.item.distance}
                     </span>
                   )}
                   {selected.item.rating != null && (
                     <>
-                      {selected.item.distance && <span className="text-[12px] text-[#828282]">•</span>}
+                      {selected.item.distance && <span className="text-[12px] text-soft">•</span>}
                       <span className="flex items-center gap-1 text-[12px] font-medium">
                         <Star />
                         {selected.item.rating}
@@ -190,7 +190,7 @@ export default function MapView() {
             key={f}
             onClick={() => setFilter(f)}
             className={`px-3 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap ${
-              filter === f ? "bg-brand text-white" : "bg-[#F5F5F5] text-black"
+              filter === f ? "bg-brand text-white" : "bg-subtle text-ink"
             }`}
           >
             {f}
@@ -202,11 +202,11 @@ export default function MapView() {
       <div className="py-2">
         <div className="flex items-center justify-between px-4 py-2">
           <h2 className="text-[16px] font-semibold tracking-[-0.32px]">Nearby</h2>
-          <span className="text-[12px] text-[#828282]">{visible.length}</span>
+          <span className="text-[12px] text-soft">{visible.length}</span>
         </div>
 
         {visible.length === 0 ? (
-          <div className="px-4 py-3 text-[14px] text-[#828282]">
+          <div className="px-4 py-3 text-[14px] text-soft">
             Nothing nearby matches this filter
           </div>
         ) : (
@@ -214,7 +214,7 @@ export default function MapView() {
             {visible.map(({ location, item }) => (
               <div
                 key={location.id}
-                className="rounded-lg border border-[#E6E6E6] p-3"
+                className="rounded-lg border border-line p-3"
               >
                 <button
                   onClick={() => setSelectedId(location.id)}
@@ -235,7 +235,7 @@ export default function MapView() {
                     {item.lines.filter(Boolean).map((line) => (
                       <div
                         key={line}
-                        className="text-[12px] text-[#828282] truncate"
+                        className="text-[12px] text-soft truncate"
                       >
                         {line}
                       </div>
@@ -243,13 +243,13 @@ export default function MapView() {
                     {location.kind === "store" && <MapReputationContext userId={item.reputationId} />}
                     <div className="flex items-center gap-2 mt-1">
                       {item.distance && (
-                        <span className="text-[12px] text-[#828282]">
+                        <span className="text-[12px] text-soft">
                           {item.distance}
                         </span>
                       )}
                       {item.rating != null && (
                         <>
-                          {item.distance && <span className="text-[12px] text-[#828282]">•</span>}
+                          {item.distance && <span className="text-[12px] text-soft">•</span>}
                           <span className="flex items-center gap-1 text-[12px] font-medium">
                             <Star />
                             {item.rating}

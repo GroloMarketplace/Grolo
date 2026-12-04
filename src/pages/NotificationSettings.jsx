@@ -171,20 +171,20 @@ export default function NotificationSettings() {
     <MobileScreenLayout>
       <Header title="Notification Settings" onBack={() => navigate(-1)} />
       <div className="flex-1 overflow-y-auto no-scrollbar px-4 py-5">
-        <p className="text-[14px] leading-[140%] text-[#4F4F4F]">Choose which activity can notify you. These preferences apply to in-app and push notifications.</p>
+        <p className="text-[14px] leading-[140%] text-body">Choose which activity can notify you. These preferences apply to in-app and push notifications.</p>
         <div className="mt-5 flex flex-col gap-4">
           {[...new Set(options.map(([, , category]) => category))].map((category) => (
-            <section key={category} className="rounded-lg border border-[#E6E6E6] bg-white p-4">
+            <section key={category} className="rounded-lg border border-line bg-surface p-4">
               <h2 className="text-[12px] font-semibold uppercase tracking-wide text-brand">{category}</h2>
-              <div className="mt-2 flex flex-col divide-y divide-[#F0F0F0]">
+              <div className="mt-2 flex flex-col divide-y divide-line">
                 {options.filter(([, , optionCategory]) => optionCategory === category).map(([key, label]) => <label key={key} className="flex items-center justify-between gap-3 py-3 text-[14px]"><span>{label}</span><input type="checkbox" checked={notifications?.[key] ?? true} onChange={() => toggle(key)} className="h-4 w-4 accent-brand" /></label>)}
               </div>
             </section>
           ))}
         </div>
-        <div className="mt-5 rounded-lg bg-[#F5FFF6] p-4">
-          <div className="flex items-center justify-between gap-3"><div><h2 className="text-[14px] font-semibold">Mobile push notifications</h2><p className="mt-1 text-[12px] text-[#4F4F4F]">Receive alerts even when Grolo is closed.</p><p className="mt-1 text-[12px] font-medium text-brand">Status: {permissionLabel}</p></div><button type="button" disabled={isRequesting} onClick={requestPermission} className="rounded-lg border border-brand px-3 py-2 text-[12px] font-medium text-brand disabled:opacity-50">{isRequesting ? "Checking..." : permissionStatus === "denied" ? "Open Settings" : "Enable"}</button></div>
-          <div className="mt-3 rounded border border-[#D7E8DA] bg-white p-2 text-[10px] text-[#4F4F4F]" role="status" aria-live="polite"><p className="font-semibold">Push diagnostics</p>{diagnostics.length ? diagnostics.map((entry) => <p key={entry}>{entry}</p>) : <p>Waiting for diagnostics...</p>}</div>
+        <div className="mt-5 rounded-lg bg-brand-soft p-4">
+          <div className="flex items-center justify-between gap-3"><div><h2 className="text-[14px] font-semibold">Mobile push notifications</h2><p className="mt-1 text-[12px] text-body">Receive alerts even when Grolo is closed.</p><p className="mt-1 text-[12px] font-medium text-brand">Status: {permissionLabel}</p></div><button type="button" disabled={isRequesting} onClick={requestPermission} className="rounded-lg border border-brand px-3 py-2 text-[12px] font-medium text-brand disabled:opacity-50">{isRequesting ? "Checking..." : permissionStatus === "denied" ? "Open Settings" : "Enable"}</button></div>
+          <div className="mt-3 rounded border border-brand/30 bg-surface p-2 text-[10px] text-body" role="status" aria-live="polite"><p className="font-semibold">Push diagnostics</p>{diagnostics.length ? diagnostics.map((entry) => <p key={entry}>{entry}</p>) : <p>Waiting for diagnostics...</p>}</div>
         </div>
       </div>
     </MobileScreenLayout>

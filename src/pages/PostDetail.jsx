@@ -166,7 +166,7 @@ export default function PostDetail() {
   if (blocked) return <UnavailableAccount onBack={() => navigate(-1)} />;
 
   if (!post) {
-    return <MobileScreenLayout><Header title="Post" onBack={() => navigate(-1)} /><div className="p-6 text-center text-[14px] text-[#828282]">Post not found</div></MobileScreenLayout>;
+    return <MobileScreenLayout><Header title="Post" onBack={() => navigate(-1)} /><div className="p-6 text-center text-[14px] text-soft">Post not found</div></MobileScreenLayout>;
   }
 
   return (
@@ -176,7 +176,7 @@ export default function PostDetail() {
         <div className="flex items-center gap-3">
 
           <button type="button" onClick={openAuthorProfile} aria-label={`Open ${postAuthorName} profile`} className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><img src={postAvatar} alt={postAuthorName} className="h-10 w-10 rounded-full object-cover" /></button>
-          <div className="min-w-0 flex-1"><div className="flex items-center gap-1"><button type="button" onClick={openAuthorProfile} className="truncate text-left text-[16px] font-semibold text-brand hover:underline">{postAuthorName}</button><OfficialBadge accountId={post?.sellerId ?? post?.authorId} /><FoundingMemberBadge sellerId={post.sellerId} iconOnly /></div><div className="flex flex-col gap-1 text-[12px] text-[#828282]"><DistanceLabel content={post} /><span>{post.location ?? seller?.location ?? "Local community"} · {formatRelativeTime(post?.createdAt) || post?.time}{formattedPostDate ? ` · ${formattedPostDate}` : ""}</span></div></div>
+          <div className="min-w-0 flex-1"><div className="flex items-center gap-1"><button type="button" onClick={openAuthorProfile} className="truncate text-left text-[16px] font-semibold text-brand hover:underline">{postAuthorName}</button><OfficialBadge accountId={post?.sellerId ?? post?.authorId} /><FoundingMemberBadge sellerId={post.sellerId} iconOnly /></div><div className="flex flex-col gap-1 text-[12px] text-soft"><DistanceLabel content={post} /><span>{post.location ?? seller?.location ?? "Local community"} · {formatRelativeTime(post?.createdAt) || post?.time}{formattedPostDate ? ` · ${formattedPostDate}` : ""}</span></div></div>
           <TrustSafetyActions contentType="post" contentId={post.id} reportedUserId={post.authorId ?? post.sellerId} blockUserId={post.authorId ?? post.sellerId} compact />
         </div>
         {postImages.length > 0 && (
@@ -202,11 +202,11 @@ export default function PostDetail() {
             </div>
             {postImages.length > 1 && (
               <>
-                <button type="button" aria-label="Previous image" onClick={() => scrollToImage(activeImageIndex - 1)} className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[18px] text-[#1E1E1E] shadow-sm">‹</button>
-                <button type="button" aria-label="Next image" onClick={() => scrollToImage(activeImageIndex + 1)} className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[18px] text-[#1E1E1E] shadow-sm">›</button>
+                <button type="button" aria-label="Previous image" onClick={() => scrollToImage(activeImageIndex - 1)} className="absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-surface/90 text-[18px] text-ink shadow-sm">‹</button>
+                <button type="button" aria-label="Next image" onClick={() => scrollToImage(activeImageIndex + 1)} className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-surface/90 text-[18px] text-ink shadow-sm">›</button>
                 <div className="mt-2 flex justify-center gap-1.5" aria-label={`${activeImageIndex + 1} of ${postImages.length}`}>
                   {postImages.map((_, index) => (
-                    <button key={index} type="button" aria-label={`Go to image ${index + 1}`} onClick={() => scrollToImage(index)} className={`h-1.5 w-1.5 rounded-full ${index === activeImageIndex ? "bg-brand" : "bg-[#D9D9D9]"}`} />
+                    <button key={index} type="button" aria-label={`Go to image ${index + 1}`} onClick={() => scrollToImage(index)} className={`h-1.5 w-1.5 rounded-full ${index === activeImageIndex ? "bg-brand" : "bg-line"}`} />
                   ))}
                 </div>
               </>
@@ -214,30 +214,30 @@ export default function PostDetail() {
           </div>
         )}
         <p className="mt-5 whitespace-pre-wrap text-[16px] leading-7">{post.body}</p>
-        {formattedPostDate && <p className="mt-2 text-[12px] text-[#828282]">Posted {formattedPostDate}</p>}
+        {formattedPostDate && <p className="mt-2 text-[12px] text-soft">Posted {formattedPostDate}</p>}
         {attachedProduct && (
           <button
             type="button"
             onClick={() => navigate(`/product/${attachedProduct.id}`, { state: { sellerId: attachedProduct.sellerId } })}
-            className="mt-4 w-full rounded-lg border border-[#E6E6E6] p-3 text-left"
+            className="mt-4 w-full rounded-lg border border-line p-3 text-left"
           >
-            <p className="mb-2 text-[12px] font-medium text-[#828282]">Attached Listing</p>
+            <p className="mb-2 text-[12px] font-medium text-soft">Attached Listing</p>
             <div className="flex items-center gap-3">
               {attachedProduct.image && <img src={attachedProduct.image} alt={attachedProduct.name} className="h-12 w-12 shrink-0 rounded-lg object-cover" />}
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[14px] font-semibold">{attachedProduct.name}</p>
                 <p className="text-[13px] text-brand">{formatListingPrice(attachedProduct)}</p>
-                <p className="text-[12px] text-[#828282]">Seller: {sellers[attachedProduct.sellerId]?.name ?? attachedProduct.shop}</p>
+                <p className="text-[12px] text-soft">Seller: {sellers[attachedProduct.sellerId]?.name ?? attachedProduct.shop}</p>
                 <TradeBadge listing={attachedProduct} compact className="mt-1" />
               </div>
             </div>
           </button>
         )}
-        <div className="mt-3 flex items-center gap-4 text-[13px] text-[#5D6D64]" aria-label="Post engagement summary"><span>{engagement.likes} likes</span><span>{engagement.comments} comments</span><span>{engagement.shares} shares</span></div>
-        <div className="mt-6 flex items-center justify-between border-y border-[#E6E6E6] py-3"><EngagementButton label={null} active={engagement.liked} ariaLabel="Like post" onClick={handlePostLike}><LikeIcon active={engagement.liked} /></EngagementButton><EngagementButton label={null} ariaLabel="View comments" onClick={() => navigate("/comments", { state: { content: { type: "post", post } } })}><CommentIcon /></EngagementButton><EngagementButton label={null} ariaLabel="Share post" onClick={() => setShowShareSheet(true)}><ShareIcon /></EngagementButton><EngagementButton label={null} active={regrown} ariaLabel="Regrow post" onClick={() => setShowRegrowConfirm(true)}><RegrowIcon active={regrown} /></EngagementButton></div>
-        <section className="mt-6 border-t border-[#E6E6E6] pt-5">
+        <div className="mt-3 flex items-center gap-4 text-[13px] text-soft" aria-label="Post engagement summary"><span>{engagement.likes} likes</span><span>{engagement.comments} comments</span><span>{engagement.shares} shares</span></div>
+        <div className="mt-6 flex items-center justify-between border-y border-line py-3"><EngagementButton label={null} active={engagement.liked} ariaLabel="Like post" onClick={handlePostLike}><LikeIcon active={engagement.liked} /></EngagementButton><EngagementButton label={null} ariaLabel="View comments" onClick={() => navigate("/comments", { state: { content: { type: "post", post } } })}><CommentIcon /></EngagementButton><EngagementButton label={null} ariaLabel="Share post" onClick={() => setShowShareSheet(true)}><ShareIcon /></EngagementButton><EngagementButton label={null} active={regrown} ariaLabel="Regrow post" onClick={() => setShowRegrowConfirm(true)}><RegrowIcon active={regrown} /></EngagementButton></div>
+        <section className="mt-6 border-t border-line pt-5">
           <h2 className="text-[18px] font-semibold">Comments</h2>
-          {state?.commentId && !findComment(comments, state.commentId) ? <p className="mt-3 rounded-lg bg-[#F5F5F5] p-3 text-[14px] text-[#828282]">This comment is no longer available.</p> : (
+          {state?.commentId && !findComment(comments, state.commentId) ? <p className="mt-3 rounded-lg bg-subtle p-3 text-[14px] text-soft">This comment is no longer available.</p> : (
             <div className="mt-4">
               <ThreadedComments
                 comments={comments}
@@ -256,7 +256,7 @@ export default function PostDetail() {
       </div>
 
       {showShareSheet && <ShareSheet content={{ type: "post", title: post.body, name: post.name, sharePath: `/post/${post.id}` }} onClose={() => setShowShareSheet(false)} onSuccess={() => { handleShareSuccess(); setShowShareSheet(false); }} />}
-      {showRegrowConfirm && <div className="absolute inset-0 z-50 flex items-end bg-black/30"><div className="w-full rounded-t-2xl bg-white p-5"><h2 className="text-[18px] font-semibold">Confirm Regrow</h2><p className="mt-2 text-[14px] text-[#4F4F4F]">Share this post to the community feed?</p><div className="mt-5 flex gap-3"><button type="button" onClick={() => setShowRegrowConfirm(false)} className="flex-1 rounded-lg border border-brand py-3 text-[14px] font-medium text-brand">Cancel</button><button type="button" onClick={handlePostRegrow} className="flex-1 rounded-lg bg-brand py-3 text-[14px] font-medium text-white">Regrow Post</button></div></div></div>}
+      {showRegrowConfirm && <div className="absolute inset-0 z-50 flex items-end bg-black/30"><div className="w-full rounded-t-2xl bg-surface p-5"><h2 className="text-[18px] font-semibold">Confirm Regrow</h2><p className="mt-2 text-[14px] text-body">Share this post to the community feed?</p><div className="mt-5 flex gap-3"><button type="button" onClick={() => setShowRegrowConfirm(false)} className="flex-1 rounded-lg border border-brand py-3 text-[14px] font-medium text-brand">Cancel</button><button type="button" onClick={handlePostRegrow} className="flex-1 rounded-lg bg-brand py-3 text-[14px] font-medium text-white">Regrow Post</button></div></div></div>}
     </MobileScreenLayout>
   );
 }
@@ -314,9 +314,9 @@ function formatPostDate(createdAt) {
 }
 
 function EngagementButton({ children, label, onClick, ariaLabel, active }) {
-  return <button type="button" onClick={onClick} aria-label={ariaLabel} aria-pressed={active} className="flex items-center gap-2 text-[14px] font-medium text-[#1E1E1E]">{children}{label !== null && <span>{label}</span>}</button>;
+  return <button type="button" onClick={onClick} aria-label={ariaLabel} aria-pressed={active} className="flex items-center gap-2 text-[14px] font-medium text-ink">{children}{label !== null && <span>{label}</span>}</button>;
 }
-function LikeIcon({ active }) { return <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M17.37 3.84a4.13 4.13 0 0 0-6.49-.5L10 4.22l-.88-.88a4.13 4.13 0 0 0-6.13 5.5l.63.88L10 17.19l6.48-6.48.63-.88a4.13 4.13 0 0 0 .26-6.49Z" stroke={active ? "#098863" : "#1E1E1E"} fill={active ? "#098863" : "none"} strokeWidth="2" /></svg>; }
-function CommentIcon() { return <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M17.5 12.5a1.67 1.67 0 0 1-1.67 1.67H5.83L2.5 17.5V4.17A1.67 1.67 0 0 1 4.17 2.5h11.66a1.67 1.67 0 0 1 1.67 1.67v8.33Z" stroke="#1E1E1E" strokeWidth="2" /></svg>; }
-function ShareIcon() { return <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M18.33 1.67 9.17 10.83M9.17 10.83 1.67 7.5l16.66-5.83-5.83 16.66-3.33-7.5Z" stroke="#1E1E1E" strokeWidth="2" /></svg>; }
-function RegrowIcon({ active }) { return <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5.83 7.5 2.5 4.17 5.83.83M2.5 4.17h11.67a3.33 3.33 0 0 1 3.33 3.33v1.67M14.17 12.5l3.33 3.33-3.33 3.34M17.5 15.83H5.83A3.33 3.33 0 0 1 2.5 12.5v-1.66" stroke={active ? "#098863" : "#1E1E1E"} strokeWidth="2" /></svg>; }
+function LikeIcon({ active }) { return <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M17.37 3.84a4.13 4.13 0 0 0-6.49-.5L10 4.22l-.88-.88a4.13 4.13 0 0 0-6.13 5.5l.63.88L10 17.19l6.48-6.48.63-.88a4.13 4.13 0 0 0 .26-6.49Z" stroke={active ? "#098863" : "currentColor"} fill={active ? "#098863" : "none"} strokeWidth="2" /></svg>; }
+function CommentIcon() { return <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M17.5 12.5a1.67 1.67 0 0 1-1.67 1.67H5.83L2.5 17.5V4.17A1.67 1.67 0 0 1 4.17 2.5h11.66a1.67 1.67 0 0 1 1.67 1.67v8.33Z" stroke="currentColor" strokeWidth="2" /></svg>; }
+function ShareIcon() { return <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M18.33 1.67 9.17 10.83M9.17 10.83 1.67 7.5l16.66-5.83-5.83 16.66-3.33-7.5Z" stroke="currentColor" strokeWidth="2" /></svg>; }
+function RegrowIcon({ active }) { return <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5.83 7.5 2.5 4.17 5.83.83M2.5 4.17h11.67a3.33 3.33 0 0 1 3.33 3.33v1.67M14.17 12.5l3.33 3.33-3.33 3.34M17.5 15.83H5.83A3.33 3.33 0 0 1 2.5 12.5v-1.66" stroke={active ? "#098863" : "currentColor"} strokeWidth="2" /></svg>; }

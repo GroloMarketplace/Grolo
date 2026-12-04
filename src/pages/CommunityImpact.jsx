@@ -94,7 +94,7 @@ export default function CommunityImpact() {
       <Header title="Community Impact" onBack={() => navigate(-1)} />
       <div ref={scrollRef} className="overflow-y-auto flex-1 no-scrollbar px-4 py-6">
         <div className="rounded-lg bg-brand p-5 text-white">
-          <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white/15">
+          <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-surface/15">
             <SproutIcon />
           </div>
           <h1 className="text-[22px] font-semibold tracking-[-0.44px]">Because of you, local businesses continue to grow.</h1>
@@ -107,10 +107,10 @@ export default function CommunityImpact() {
           <h2 className="text-[18px] font-semibold">Your impact so far</h2>
           <div className="mt-3 grid grid-cols-2 gap-3">
             {impactStats.map((stat) => (
-              <div key={stat.label} className="rounded-lg border border-[#E6E6E6] bg-white p-3">
+              <div key={stat.label} className="rounded-lg border border-line bg-surface p-3">
                 <ImpactIcon type={stat.icon} size={20} />
-                <div className="mt-2 text-[22px] font-semibold text-brand">{stat.value}</div>
-                <div className="text-[12px] leading-[130%] text-[#828282]">{stat.label}</div>
+                <div className="mt-2 text-[22px] font-semibold text-identity">{stat.value}</div>
+                <div className="text-[12px] leading-[130%] text-soft">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -122,12 +122,12 @@ export default function CommunityImpact() {
             {recentImpact.length ? recentImpact.map((activity, index) => (
               <div key={activity.id} className="flex gap-3">
                 <div className="flex flex-col items-center">
-                  <span className="mt-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#CFF7D3]"><ImpactIcon type={activity.icon} size={14} /></span>
-                  {index < recentImpact.length - 1 && <span className="h-full w-px bg-[#CFF7D3]" />}
+                  <span className="mt-1 flex h-6 w-6 items-center justify-center rounded-full bg-positive-soft"><ImpactIcon type={activity.icon} size={14} /></span>
+                  {index < recentImpact.length - 1 && <span className="h-full w-px bg-positive-soft" />}
                 </div>
-                <div className="pb-5 text-[14px] leading-[140%]"><p>{activity.title}</p><p className="mt-1 text-[12px] text-[#828282]">{activity.displayDate}</p></div>
+                <div className="pb-5 text-[14px] leading-[140%]"><p>{activity.title}</p><p className="mt-1 text-[12px] text-soft">{activity.displayDate}</p></div>
               </div>
-            )) : <p className="rounded-lg border border-[#E6E6E6] px-4 py-5 text-[14px] text-[#828282]">Your recent community activities will appear here as you shop local and attend events.</p>}
+            )) : <p className="rounded-lg border border-line px-4 py-5 text-[14px] text-soft">Your recent community activities will appear here as you shop local and attend events.</p>}
           </div>
         </section>
 
@@ -135,17 +135,17 @@ export default function CommunityImpact() {
           <h2 className="text-[18px] font-semibold">Achievements</h2>
           <div className="mt-3 flex flex-col gap-3">
             {impactBadges.map((badge) => (
-              <div key={badge.name} className="rounded-lg border border-[#E6E6E6] p-3">
+              <div key={badge.name} className="rounded-lg border border-line p-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#CFF7D3] text-brand">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-positive-soft text-brand">
                       <BadgeIcon />
                     </div>
                     <span className="text-[14px] font-semibold">{badge.name}</span>
                   </div>
-                  <span className="text-[12px] text-[#828282]">{badge.progress}</span>
+                  <span className="text-[12px] text-soft">{badge.progress}</span>
                 </div>
-                <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#E6E6E6]">
+                <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-line">
                   <div
                     className="h-full rounded-full bg-brand"
                     style={{ width: `${Math.min((badge.value / badge.goal) * 100, 100)}%` }}

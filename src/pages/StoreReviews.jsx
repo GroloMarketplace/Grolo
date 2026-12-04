@@ -88,13 +88,13 @@ export default function StoreReviews() {
         <div className="flex gap-0.5 w-20">
           {renderStars(item.stars)}
         </div>
-        <div className="flex-1 h-2 bg-[#E6E6E6] rounded-full overflow-hidden">
+        <div className="flex-1 h-2 bg-line rounded-full overflow-hidden">
           <div
             className="h-full bg-[#FFC107] rounded-full"
             style={{ width: `${(item.count / totalReviews) * 100}%` }}
           />
         </div>
-        <span className="text-[12px] text-[#828282] w-8 text-right">{item.count}</span>
+        <span className="text-[12px] text-soft w-8 text-right">{item.count}</span>
       </div>
     ));
   };
@@ -104,16 +104,16 @@ export default function StoreReviews() {
       <Header title="Store Reviews" onBack={() => navigate("/shop")} />
       <div className="overflow-y-auto flex-1 no-scrollbar">
         {/* Overview Section */}
-        <div className="p-4 border-b border-[#E6E6E6]">
+        <div className="p-4 border-b border-line">
           <div className="flex items-center gap-6">
             <div className="text-center">
-              <div className="text-[48px] font-semibold text-brand">
+              <div className="text-[48px] font-semibold text-identity">
                 {averageRating}
               </div>
               <div className="flex justify-center gap-0.5 mt-1">
                 {renderStars(Math.round(averageRating))}
               </div>
-              <div className="text-[12px] text-[#828282] mt-1">
+              <div className="text-[12px] text-soft mt-1">
                 {totalReviews} reviews
               </div>
             </div>
@@ -123,8 +123,8 @@ export default function StoreReviews() {
           </div>
         </div>
         {hasReputation && (
-          <div className="px-4 py-3 border-b border-[#E6E6E6]">
-            <div className="mb-2 flex items-center gap-2 text-[13px] font-medium text-brand">
+          <div className="px-4 py-3 border-b border-line">
+            <div className="mb-2 flex items-center gap-2 text-[13px] font-medium text-soft">
               Seller reputation
             </div>
             <ReputationSummary snapshot={reputationSnapshot} audience="seller" sellerId={resolvedStoreId} foundingMember={Boolean(storeProfile?.founding_member) || Boolean(storeProfile?.foundingMember)} memberSince={storeProfile?.created_at ?? storeProfile?.createdAt} storeCreatedAt={storeProfile?.store_opened_at ?? storeProfile?.storeOpenedAt} compact className="border-0 p-0" />
@@ -132,7 +132,7 @@ export default function StoreReviews() {
         )}
 
         {/* Filters */}
-        <div className="flex gap-2 px-4 py-3 border-b border-[#E6E6E6] overflow-x-auto no-scrollbar">
+        <div className="flex gap-2 px-4 py-3 border-b border-line overflow-x-auto no-scrollbar">
           {filters.map((f) => (
             <button
               key={f}
@@ -140,7 +140,7 @@ export default function StoreReviews() {
               className={`px-3 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap ${
                 filter === f
                   ? "bg-brand text-white"
-                  : "bg-[#F5F5F5] text-black"
+                  : "bg-subtle text-ink"
               }`}
             >
               {f}
@@ -149,8 +149,8 @@ export default function StoreReviews() {
         </div>
 
         {/* Sorting */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[#E6E6E6]">
-          <span className="text-[12px] text-[#828282]">Sort by:</span>
+        <div className="flex items-center justify-between px-4 py-3 border-b border-line">
+          <span className="text-[12px] text-soft">Sort by:</span>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
@@ -172,7 +172,7 @@ export default function StoreReviews() {
             return (
               <div
                 key={review.id}
-                className="p-4 border-b border-[#E6E6E6]"
+                className="p-4 border-b border-line"
               >
                 <div className="flex items-start gap-3">
                   <img
@@ -190,21 +190,21 @@ export default function StoreReviews() {
                           {renderStars(review.rating)}
                         </div>
                       </div>
-                      <span className="text-[12px] text-[#828282]">
+                      <span className="text-[12px] text-soft">
                         {review.date}
                       </span>
                     </div>
 
                     {/* Product Purchased */}
                     {product && (
-                      <div className="flex items-center gap-2 mt-2 p-2 bg-[#F5F5F5] rounded-lg">
+                      <div className="flex items-center gap-2 mt-2 p-2 bg-subtle rounded-lg">
                         <img
                           src={product.image}
                           alt={product.name}
                           className="w-12 h-12 rounded-lg object-cover shrink-0"
                         />
                         <div className="flex-1">
-                          <div className="text-[12px] text-[#828282]">Purchased:</div>
+                          <div className="text-[12px] text-soft">Purchased:</div>
                           <div className="text-[14px] font-medium">{product.name}</div>
                         </div>
                       </div>

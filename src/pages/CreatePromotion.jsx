@@ -166,11 +166,11 @@ export default function CreatePromotion() {
       <Header title={isEditing ? "Edit Promotion" : "Create Promotion"} onBack={() => navigate(isEditing ? `/promotions/${user.id}` : "/shop")} />
       <form onSubmit={handleSubmit} className="min-h-0 flex-1 overflow-y-auto no-scrollbar flex flex-col gap-5 px-4 py-6 pb-12">
         {draftChoice === null && (
-          <div className="rounded-lg border border-[#DCEBE0] bg-[#F5FFF6] p-4">
+          <div className="rounded-lg border border-brand/30 bg-brand-soft p-4">
             <p className="text-[14px] font-semibold">Continue your unfinished draft?</p>
             <div className="mt-3 flex gap-2">
               <button type="button" onClick={() => setDraftChoice("resume")} className="flex-1 rounded-lg bg-brand py-2 text-[13px] font-medium text-white">Resume Draft</button>
-              <button type="button" onClick={() => { clearLocalDraft(draftKey); setDraftChoice("discard"); }} className="flex-1 rounded-lg border border-[#E6E6E6] py-2 text-[13px] font-medium">Discard Draft</button>
+              <button type="button" onClick={() => { clearLocalDraft(draftKey); setDraftChoice("discard"); }} className="flex-1 rounded-lg border border-line py-2 text-[13px] font-medium">Discard Draft</button>
             </div>
           </div>
         )}
@@ -179,7 +179,7 @@ export default function CreatePromotion() {
           <input
             value={formData.title}
             onChange={(event) => updateField("title", event.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
+            className="w-full px-4 py-3 rounded-lg border border-line focus:outline-none focus:border-brand"
             placeholder="e.g. Weekend harvest special"
             required
           />
@@ -190,7 +190,7 @@ export default function CreatePromotion() {
           <select
             value={formData.type}
             onChange={(event) => updateField("type", event.target.value)}
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
+            className="w-full px-4 py-3 rounded-lg border border-line focus:outline-none focus:border-brand"
           >
             {PROMOTION_TYPES.map((type) => (
               <option key={type.value} value={type.value}>{type.label}</option>
@@ -204,7 +204,7 @@ export default function CreatePromotion() {
               {formData.type === "percentage" ? "Percent off" : "Amount off"}
             </label>
             <div className="relative">
-              <span className="absolute left-4 top-3 text-[#828282]">
+              <span className="absolute left-4 top-3 text-soft">
                 {formData.type === "percentage" ? "%" : "$"}
               </span>
               <input
@@ -213,7 +213,7 @@ export default function CreatePromotion() {
                 step="0.01"
                 value={formData.value}
                 onChange={(event) => updateField("value", event.target.value)}
-                className="w-full px-4 pl-8 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
+                className="w-full px-4 pl-8 py-3 rounded-lg border border-line focus:outline-none focus:border-brand"
                 required
               />
             </div>
@@ -223,17 +223,17 @@ export default function CreatePromotion() {
         <div>
           <label className="block text-[14px] font-medium mb-2">Apply to listings</label>
           {listingsLoading ? (
-            <p className="rounded-lg bg-[#F5F5F5] p-3 text-[13px] text-[#828282]">Loading your listings...</p>
+            <p className="rounded-lg bg-subtle p-3 text-[13px] text-soft">Loading your listings...</p>
           ) : listingsError ? (
-            <p className="rounded-lg bg-[#FFF1F0] p-3 text-[13px] text-[#B42318]">Unable to load your listings. Please refresh and try again.</p>
+            <p className="rounded-lg bg-danger-soft p-3 text-[13px] text-danger-ink">Unable to load your listings. Please refresh and try again.</p>
           ) : sellerProducts.length === 0 ? (
-            <p className="rounded-lg bg-[#F5F5F5] p-3 text-[13px] text-[#828282]">No listings are available for this promotion.</p>
+            <p className="rounded-lg bg-subtle p-3 text-[13px] text-soft">No listings are available for this promotion.</p>
           ) : (
             <div className="flex flex-col gap-2">
               {sellerProducts.map((product) => {
                 const selected = formData.productIds.includes(product.id);
                 return (
-                  <label key={product.id} className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 ${selected ? "border-brand bg-[#F5FFF6]" : "border-[#E6E6E6]"}`}>
+                  <label key={product.id} className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 ${selected ? "border-brand bg-brand-soft" : "border-line"}`}>
                     <input
                       type="checkbox"
                       checked={selected}
@@ -250,7 +250,7 @@ export default function CreatePromotion() {
 
         <div>
           <label className="block text-[14px] font-medium mb-2">Promotion image</label>
-          <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImageUpload} className="w-full text-[13px] text-[#828282] file:mr-3 file:rounded-lg file:border-0 file:bg-[#CFF7D3] file:px-3 file:py-2 file:text-[13px] file:font-medium file:text-[#02542D]" />
+          <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImageUpload} className="w-full text-[13px] text-soft file:mr-3 file:rounded-lg file:border-0 file:bg-positive-soft file:px-3 file:py-2 file:text-[13px] file:font-medium file:text-positive-ink" />
           {formData.image && <img src={formData.image} alt="Promotion preview" className="mt-3 h-32 w-full rounded-lg object-cover" />}
           {imageError && <p role="alert" className="mt-2 text-[12px] text-red-600">{imageError}</p>}
         </div>
@@ -262,7 +262,7 @@ export default function CreatePromotion() {
               type="date"
               value={formData.startsAt}
               onChange={(event) => updateField("startsAt", event.target.value)}
-              className="w-full px-3 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
+              className="w-full px-3 py-3 rounded-lg border border-line focus:outline-none focus:border-brand"
               required
             />
           </div>
@@ -273,11 +273,11 @@ export default function CreatePromotion() {
               type="date"
               value={formData.endsAt}
               onChange={(event) => updateField("endsAt", event.target.value)}
-              className="w-full px-3 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
+              className="w-full px-3 py-3 rounded-lg border border-line focus:outline-none focus:border-brand"
             />
           </div>
         </div>
-        <p className="-mt-3 text-[12px] text-[#828282]">Each promotion may run for up to 14 days.</p>
+        <p className="-mt-3 text-[12px] text-soft">Each promotion may run for up to 14 days.</p>
 
         {formError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-[12px] text-red-700">{formError}</p>}
         <button

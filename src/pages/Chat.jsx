@@ -228,12 +228,12 @@ export default function Chat() {
 
   return (
     <div className="flex min-h-0 flex-col h-full">
-      <div className="flex shrink-0 items-center gap-3 h-14 px-4 border-b border-[#E6E6E6]">
+      <div className="flex shrink-0 items-center gap-3 h-14 px-4 border-b border-line">
         <button onClick={() => navigate(-1)} aria-label="Back">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-ink">
             <path
               d="M9.27 12 16.28 5a.5.5 0 0 0 0-.7l-.57-.57a.5.5 0 0 0-.7 0l-7.93 7.93a.5.5 0 0 0 0 .7l7.93 7.93a.5.5 0 0 0 .7 0l.57-.57a.5.5 0 0 0 0-.7L9.27 12Z"
-              fill="black"
+              fill="currentColor"
             />
           </svg>
         </button>
@@ -253,7 +253,7 @@ export default function Chat() {
               Trade Proposal
             </div>
           ) : (
-            <div className="text-[12px] text-black/50">Active 11m ago</div>
+            <div className="text-[12px] text-ink/50">Active 11m ago</div>
           )}
         </div>
         <TrustSafetyActions contentType="message" contentId={conversation?.databaseId ?? conversation?.id ?? id} reportedUserId={conversationProfile.id} blockUserId={conversationProfile.id} compact />
@@ -262,7 +262,7 @@ export default function Chat() {
         {isOrderThread && currentOrderContext ? (
           <button
             onClick={() => navigate(`/product/${currentOrderContext.productId}`)}
-            className="flex gap-3 p-3 rounded-lg border border-[#E6E6E6] bg-white hover:bg-[#F5F5F5] transition-colors cursor-pointer text-left"
+            className="flex gap-3 p-3 rounded-lg border border-line bg-surface hover:bg-subtle transition-colors cursor-pointer text-left"
           >
             <img
               src={currentOrderContext.productImage}
@@ -271,19 +271,19 @@ export default function Chat() {
             />
             <div className="flex-1 flex flex-col justify-center min-w-0 gap-0.5">
               <h4 className="text-[16px] font-semibold truncate">{currentOrderContext.productName}</h4>
-              <p className="text-[14px] text-[#828282] truncate">{currentOrderContext.storeName}</p>
-              <p className="text-[13px] text-[#4F4F4F]">Order {currentOrderContext.orderNumber}</p>
-              <p className="text-[13px] text-[#4F4F4F]">Qty: {currentOrderContext.quantity}</p>
+              <p className="text-[14px] text-soft truncate">{currentOrderContext.storeName}</p>
+              <p className="text-[13px] text-body">Order {currentOrderContext.orderNumber}</p>
+              <p className="text-[13px] text-body">Qty: {currentOrderContext.quantity}</p>
               <div className="flex flex-wrap gap-x-2 text-[12px] text-brand"><span>{currentOrderContext.fulfillmentMethod === "delivery" ? "Delivery" : "Pickup"}</span><span className={getOrderStatusClass(currentOrderContext.status)}>{getOrderStatusLabel(currentOrderContext.status)}</span></div>
             </div>
           </button>
         ) : isTradeThread && tradeProposal ? (
-          <div className="flex flex-col gap-3 p-3 rounded-lg border border-[#A7DDB5] bg-[#F5FFF6]">
-            <div className="flex items-center gap-2 text-[13px] font-semibold text-[#356B4A]">
+          <div className="flex flex-col gap-3 p-3 rounded-lg border border-brand/30 bg-brand-soft">
+            <div className="flex items-center gap-2 text-[13px] font-semibold text-brand">
               <OutlineIcon name="trade" size={14} />
               Trade Proposal
             </div>
-            <p className="text-[12px] text-[#828282]">From {tradeProposal.buyerName}</p>
+            <p className="text-[12px] text-soft">From {tradeProposal.buyerName}</p>
             <button
               onClick={() => navigate(`/product/${tradeProposal.requestedListing.id}`)}
               className="flex gap-3 text-left"
@@ -294,19 +294,19 @@ export default function Chat() {
                 className="w-16 h-16 rounded-lg object-cover shrink-0"
               />
               <div className="flex-1 flex flex-col justify-center min-w-0">
-                <p className="text-[12px] text-[#828282]">Requesting</p>
+                <p className="text-[12px] text-soft">Requesting</p>
                 <h4 className="text-[14px] font-semibold truncate">{tradeProposal.requestedListing.name}</h4>
               </div>
             </button>
             {tradeOfferings.length > 0 && (
               <div className="flex flex-col gap-2">
-                <p className="text-[12px] text-[#828282]">Buyer offers</p>
+                <p className="text-[12px] text-soft">Buyer offers</p>
                 {tradeOfferings.map((offeredListing) => <div key={offeredListing.id} className="flex gap-3"><img src={offeredListing.image} alt={offeredListing.name} className="w-16 h-16 rounded-lg object-cover shrink-0" /><div className="flex flex-col justify-center min-w-0"><h4 className="text-[14px] font-semibold truncate">{offeredListing.name}</h4></div></div>)}
               </div>
             )}
             {tradeProposal.message && (
-              <div className="whitespace-pre-wrap text-[13px] text-[#4F4F4F]">
-                <span className="font-medium text-[#356B4A]">Message: </span>
+              <div className="whitespace-pre-wrap text-[13px] text-body">
+                <span className="font-medium text-brand">Message: </span>
                 {tradeProposal.message}
               </div>
             )}
@@ -317,14 +317,14 @@ export default function Chat() {
                 ))}
               </div>
             )}
-            {tradeStatus === "accepted" && <p className="text-[13px] font-medium text-[#356B4A]">Trade Accepted</p>}
-            {tradeStatus === "declined" && <p className="text-[13px] font-medium text-[#B42318]">Trade Declined</p>}
+            {tradeStatus === "accepted" && <p className="text-[13px] font-medium text-brand">Trade Accepted</p>}
+            {tradeStatus === "declined" && <p className="text-[13px] font-medium text-danger-ink">Trade Declined</p>}
             {isTradeSeller && tradeStatus === "pending" && <div className="flex gap-2"><button type="button" onClick={() => handleTradeResponse("accept")} className="flex-1 rounded-lg bg-brand py-2 text-[13px] font-medium text-white">Accept</button><button type="button" onClick={() => handleTradeResponse("decline")} className="flex-1 rounded-lg border border-red-400 py-2 text-[13px] font-medium text-red-500">Decline</button></div>}
           </div>
         ) : listing ? (
           <button
             onClick={() => navigate(`/product/${listing.id}`)}
-            className="flex gap-3 p-3 rounded-lg border border-[#E6E6E6] bg-white hover:bg-[#F5F5F5] transition-colors cursor-pointer text-left"
+            className="flex gap-3 p-3 rounded-lg border border-line bg-surface hover:bg-subtle transition-colors cursor-pointer text-left"
           >
             <img
               src={listing.images?.[0] ?? listing.image}
@@ -334,15 +334,15 @@ export default function Chat() {
             <div className="flex-1 flex flex-col justify-center min-w-0">
               {serviceContext && <span className="text-[12px] font-medium text-[#B56576]">In Services</span>}
               <h4 className="text-[16px] font-semibold truncate">{listing.name}</h4>
-              <p className="text-[14px] text-[#828282] truncate">{seller.name}</p>
-              <p className="text-[16px] font-semibold text-brand">{formatListingPrice(listing)}</p>
+              <p className="text-[14px] text-soft truncate">{seller.name}</p>
+              <p className="text-[16px] font-semibold text-price">{formatListingPrice(listing)}</p>
               {serviceContext ? <span className="text-[12px] text-brand">View Service Listing</span> : <div className="flex flex-wrap gap-x-2 text-[12px] text-brand"><span>View Listing</span>{(!Array.isArray(listing.variants) || listing.variants.length === 0) && listing.quantityAvailable != null && <span>Available: {listing.quantityAvailable}</span>}{listing.availableForTrade && <span>Open to Trade</span>}</div>}
             </div>
           </button>
         ) : (
           <button
             onClick={() => navigate(`/seller/${seller.id}`)}
-            className="flex gap-3 p-3 rounded-lg border border-[#E6E6E6] bg-white hover:bg-[#F5F5F5] transition-colors cursor-pointer text-left"
+            className="flex gap-3 p-3 rounded-lg border border-line bg-surface hover:bg-subtle transition-colors cursor-pointer text-left"
           >
             <img
               src={seller.banner}
@@ -351,7 +351,7 @@ export default function Chat() {
             />
             <div className="flex-1 flex flex-col justify-center">
               <h4 className="text-[16px] font-semibold">{seller.name}</h4>
-              <p className="flex items-center gap-1 text-[13px] text-[#828282]"><OutlineIcon name="location" size={14} />{formatLocation(seller)}</p>
+              <p className="flex items-center gap-1 text-[13px] text-soft"><OutlineIcon name="location" size={14} />{formatLocation(seller)}</p>
               <p className="text-[16px] font-semibold text-brand">Active Listings</p>
             </div>
           </button>
@@ -367,25 +367,25 @@ export default function Chat() {
                 className={`w-fit max-w-[75%] whitespace-pre-wrap break-words px-4 py-2 rounded-2xl text-[14px] font-medium leading-5 ${
                   message.from === "me"
                     ? "bg-brand text-white rounded-br-md"
-                    : "bg-[#E9E9EB] text-black rounded-bl-md"
+                    : "bg-subtle text-ink rounded-bl-md"
                 }`}
               >
                 {message.text}
               </div>
-              <span className="text-[11px] text-[#828282] mt-1">{formatMessageTimestamp(message.createdAt ?? message.timestamp)}</span>
+              <span className="text-[11px] text-soft mt-1">{formatMessageTimestamp(message.createdAt ?? message.timestamp)}</span>
             </div>
           </div>
         ))}
 
         {hasPersistedMessage && !isTradeThread && (
-          <div className="text-center text-[12px] text-[#828282]">
+          <div className="text-center text-[12px] text-soft">
             Delivered
           </div>
         )}
       </div>
 
-      <div className="shrink-0 p-2 border-t border-[#E6E6E6]">
-        {blocked && <div className="mb-2 flex items-center justify-between gap-3 rounded-lg bg-[#FFF7F5] px-3 py-2 text-[12px] text-[#B42318]"><span>You have blocked this account.</span><button type="button" onClick={() => unblock(otherParticipantId).catch((error) => setSendError(error.message))} className="shrink-0 font-semibold underline">Unblock</button></div>}
+      <div className="shrink-0 p-2 border-t border-line">
+        {blocked && <div className="mb-2 flex items-center justify-between gap-3 rounded-lg bg-danger-soft px-3 py-2 text-[12px] text-danger-ink"><span>You have blocked this account.</span><button type="button" onClick={() => unblock(otherParticipantId).catch((error) => setSendError(error.message))} className="shrink-0 font-semibold underline">Unblock</button></div>}
         {sendError && (
           <div role="alert" className="mb-2 flex items-center justify-between gap-3 px-2 text-[12px] text-red-600">
             <p>{sendError}</p>
@@ -394,7 +394,7 @@ export default function Chat() {
         )}
         {isTradeThread && tradeOptions.length > 0 && (
           <div className="mb-2 flex flex-wrap items-center gap-2 px-2">
-            <span className="text-[12px] font-medium text-[#4F4F4F]">I have:</span>
+            <span className="text-[12px] font-medium text-body">I have:</span>
             {tradeOptions.map((tradeItem) => (
               <button
                 key={tradeItem}
@@ -403,7 +403,7 @@ export default function Chat() {
                 className={`rounded-full border px-3 py-1 text-[12px] transition-colors ${
                   selectedTradeItem === tradeItem
                     ? "border-brand bg-brand text-white"
-                    : "border-[#D9D9D9] bg-[#F5F5F5] text-[#4F4F4F]"
+                    : "border-line bg-subtle text-body"
                 }`}
               >
                 {tradeItem}
@@ -411,7 +411,7 @@ export default function Chat() {
             ))}
           </div>
         )}
-        <div className="flex items-end gap-4 rounded-lg border border-[#E0E0E0] px-4 py-2">
+        <div className="flex items-end gap-4 rounded-lg border border-line px-4 py-2">
           <textarea
             ref={inputRef}
             rows={1}
@@ -438,7 +438,7 @@ export default function Chat() {
               }));
             }}
             placeholder="Message..."
-            className="min-h-6 max-h-[120px] flex-1 resize-none overflow-y-hidden break-words text-[16px] leading-5 text-[#828282] outline-none"
+            className="min-h-6 max-h-[120px] flex-1 resize-none overflow-y-hidden break-words text-[16px] leading-5 text-soft outline-none"
           />
           <button type="button" onClick={handleSend} disabled={blocked || !user || !conversationUUID || !conversationReady || sending} aria-label="Send message" className="mb-1 shrink-0 text-brand disabled:opacity-50">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">

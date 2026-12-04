@@ -56,7 +56,7 @@ export default function Profit() {
               type="button"
               onClick={() => setTab(item)}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-[14px] font-medium ${
-                tab === item ? "bg-brand text-white" : "bg-[#F6F6F6] text-black"
+                tab === item ? "bg-brand text-white" : "bg-subtle text-ink"
               }`}
             >
               {item}
@@ -104,7 +104,7 @@ function OverviewTab({ orders, productsSold, followers, communityStatus, progres
         <MetricCard label="Store Followers" value={followers} />
         <MetricCard label="Seller Status" value={<InteractiveStatusBadge status={communityStatus} prominent className="mt-0 flex-col gap-1 text-center" />} valueClassName="text-center" />
       </div>
-      {communityStatus.nextLevel && <section className="mt-4 rounded-lg border border-[#E0E0E0] bg-white p-4"><h2 className="text-[16px] font-semibold">Progress to {communityStatus.nextLevel.name}</h2><div className="mt-3 flex flex-col gap-3">{progressItems.map(({ key, label, target, value }) => <div key={key}><div className="flex justify-between text-[12px]"><span>{label}</span><span className="font-medium text-brand">{Math.min(value, target)} / {target}</span></div><div className="mt-1 h-1.5 rounded-full bg-[#E6E6E6]"><div className="h-full rounded-full bg-brand" style={{ width: `${Math.min((value / target) * 100, 100)}%` }} /></div></div>)}</div></section>}
+      {communityStatus.nextLevel && <section className="mt-4 rounded-lg border border-line bg-surface p-4"><h2 className="text-[16px] font-semibold">Progress to {communityStatus.nextLevel.name}</h2><div className="mt-3 flex flex-col gap-3">{progressItems.map(({ key, label, target, value }) => <div key={key}><div className="flex justify-between text-[12px]"><span>{label}</span><span className="font-medium text-soft">{Math.min(value, target)} / {target}</span></div><div className="mt-1 h-1.5 rounded-full bg-line"><div className="h-full rounded-full bg-brand" style={{ width: `${Math.min((value / target) * 100, 100)}%` }} /></div></div>)}</div></section>}
     </div>
   );
 }
@@ -118,10 +118,10 @@ function OrdersTab({ orders, completedOrders, cancelledOrders, averageFulfillmen
         <MetricCard label="Cancelled Orders" value={cancelledOrders.length} />
         <MetricCard label="Average Fulfillment Time" value={averageFulfillmentTime} />
       </div>
-      <section className="mt-4 rounded-lg border border-[#E0E0E0] p-4">
+      <section className="mt-4 rounded-lg border border-line p-4">
         <h2 className="text-[14px] font-semibold">Orders This Month</h2>
         <OrdersChart />
-        <div className="mt-2 flex justify-between text-[10px] text-[#828282]">
+        <div className="mt-2 flex justify-between text-[10px] text-soft">
           {["Week 1", "Week 2", "Week 3", "Week 4"].map((label) => <span key={label}>{label}</span>)}
         </div>
       </section>
@@ -157,9 +157,9 @@ function ProductsTab({ topProduct, products }) {
 
 function MetricCard({ label, value, valueClassName = "" }) {
   return (
-    <div className="flex min-h-[112px] flex-col justify-between rounded-lg border border-[#E0E0E0] bg-white p-4">
-      <div className="text-[13px] font-medium text-[#4F4F4F]">{label}</div>
-      <div className={`break-words text-[22px] font-semibold leading-[120%] text-brand ${valueClassName}`}>{value}</div>
+    <div className="flex min-h-[112px] flex-col justify-between rounded-lg border border-line bg-surface p-4">
+      <div className="text-[13px] font-medium text-body">{label}</div>
+      <div className={`break-words text-[22px] font-semibold leading-[120%] text-identity ${valueClassName}`}>{value}</div>
     </div>
   );
 }

@@ -111,19 +111,19 @@ export default function NotificationCenter() {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <Header title="Notifications" onBack={() => navigate(-1)} right={<button type="button" aria-label="Notification settings" onClick={() => navigate("/notification-settings")} className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E6ECE8] bg-[#F8FAF8] text-[#1F5A45]"><Settings className="h-4 w-4" /></button>} />
+      <Header title="Notifications" onBack={() => navigate(-1)} right={<button type="button" aria-label="Notification settings" onClick={() => navigate("/notification-settings")} className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-brand-soft text-brand"><Settings className="h-4 w-4" /></button>} />
       <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5">
-        {loading && <p className="py-8 text-center text-[14px] text-[#777]">Loading notifications...</p>}
+        {loading && <p className="py-8 text-center text-[14px] text-soft">Loading notifications...</p>}
         {!loading && !chronologicalNotifications.length && (
-          <div className="rounded-2xl border border-dashed border-[#DDE6E0] px-4 py-8 text-center">
+          <div className="rounded-2xl border border-dashed border-brand/30 px-4 py-8 text-center">
             <p className="text-[17px] font-semibold">No activity yet</p>
-            <p className="mt-1 text-[13px] text-[#777]">We&apos;ll keep you updated when something happens.</p>
+            <p className="mt-1 text-[13px] text-soft">We&apos;ll keep you updated when something happens.</p>
           </div>
         )}
         <div className="flex flex-col gap-5">
           {groupedNotifications.map(({ group, items }) => (
             <section key={group} aria-labelledby={`notification-group-${group}`}>
-              <h2 id={`notification-group-${group}`} className="mb-2 px-1 text-[12px] font-bold uppercase tracking-[0.12em] text-[#8A8A8A]">{group}</h2>
+              <h2 id={`notification-group-${group}`} className="mb-2 px-1 text-[12px] font-bold uppercase tracking-[0.12em] text-soft">{group}</h2>
               <div className="flex flex-col gap-2">
                 {items.map((notification) => {
                   const avatar = notificationAvatar(notification, storeAvatar);
@@ -131,22 +131,22 @@ export default function NotificationCenter() {
                   const actions = notificationActions(notification);
                   const isAttendanceConfirmation = notification.type === "event_attendance_confirmation" && !attendanceResponses[notification.id];
                   return (
-                    <article key={notification.id} className={`rounded-2xl border px-3 py-3 transition-all ${notification.read ? "border-[#ECECEC] bg-white" : "border-[#D5E7DB] bg-[#F7FCF8]"}`}>
+                    <article key={notification.id} className={`rounded-2xl border px-3 py-3 transition-all ${notification.read ? "border-line bg-surface" : "border-brand/30 bg-brand-soft"}`}>
                       <button type="button" onClick={() => openNotification(notification)} className="w-full text-left active:scale-[0.99]">
                         <div className="flex items-center gap-3">
-                          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F1E9DE]">
+                          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-warning-soft">
                             {avatar ? <img src={avatar} alt={`${actorName(notification)} avatar`} className="h-full w-full object-cover" /> : <span className="text-[15px] font-bold text-brand">{notificationInitial(notification)}</span>}
                             {!notification.read && <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-brand" aria-label="Unread" />}
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-start justify-between gap-3">
-                              <p className="text-[14px] font-semibold leading-5 text-[#292929]">{activityCopy(notification)}</p>
-                              <time className="shrink-0 pt-0.5 text-[11px] font-medium text-[#999]">{formatRelativeTime(notification.created_at)}</time>
+                              <p className="text-[14px] font-semibold leading-5 text-ink">{activityCopy(notification)}</p>
+                              <time className="shrink-0 pt-0.5 text-[11px] font-medium text-faint">{formatRelativeTime(notification.created_at)}</time>
                             </div>
-                            <p className="mt-0.5 text-[13px] leading-5 text-[#666]">{notification.message}</p>
+                            <p className="mt-0.5 text-[13px] leading-5 text-soft">{notification.message}</p>
                           </div>
                           {subjectImage && (
-                            <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white bg-[#F2F2F2] shadow-sm">
+                            <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white bg-subtle shadow-sm">
                               <img src={subjectImage} alt="" className="h-full w-full object-cover" />
                             </div>
                           )}
@@ -154,8 +154,8 @@ export default function NotificationCenter() {
                       </button>
                       {isAttendanceConfirmation && (
                         <div className="ml-14 mt-2 flex flex-wrap gap-2">
-                          <button type="button" onClick={() => respondToAttendance(notification, true)} className="rounded-full border border-[#CFE1D5] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#397354] transition-colors hover:bg-[#EDF7F0]">✅ Yes, I attended</button>
-                          <button type="button" onClick={() => respondToAttendance(notification, false)} className="rounded-full border border-[#E7D5D5] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#A44] transition-colors hover:bg-[#FFF4F4]">❌ No, I didn&apos;t attend</button>
+                          <button type="button" onClick={() => respondToAttendance(notification, true)} className="rounded-full border border-brand/30 bg-surface px-3 py-1.5 text-[12px] font-semibold text-brand transition-colors hover:bg-brand-soft">✅ Yes, I attended</button>
+                          <button type="button" onClick={() => respondToAttendance(notification, false)} className="rounded-full border border-[#E7D5D5] bg-surface px-3 py-1.5 text-[12px] font-semibold text-[#A44] transition-colors hover:bg-danger-soft">❌ No, I didn&apos;t attend</button>
                           {attendanceErrors[notification.id] && <p role="alert" className="w-full text-[12px] text-red-600">{attendanceErrors[notification.id]}</p>}
                         </div>
                       )}
@@ -170,7 +170,7 @@ export default function NotificationCenter() {
                                 if (!notification.read) markRead(notification.id);
                                 if (action.path) navigate(action.path);
                               }}
-                              className="rounded-full border border-[#CFE1D5] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#397354] transition-colors hover:bg-[#EDF7F0] disabled:cursor-not-allowed disabled:opacity-50"
+                              className="rounded-full border border-brand/30 bg-surface px-3 py-1.5 text-[12px] font-semibold text-brand transition-colors hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-50"
                             >
                               {action.label}
                             </button>

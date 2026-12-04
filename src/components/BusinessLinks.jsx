@@ -46,7 +46,7 @@ export default function BusinessLinks({ profile, className = "" }) {
             rel="noopener noreferrer"
             aria-label={`${link.label} (opens in a new tab)`}
             title={link.label}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E6E6] text-[#4F4F4F] transition-colors hover:border-brand hover:text-brand"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-body transition-colors hover:border-brand hover:text-brand"
           >
             {LucideIcon ? <LucideIcon size={17} /> : CustomIcon ? <CustomIcon size={17} /> : null}
           </a>

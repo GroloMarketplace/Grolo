@@ -35,10 +35,10 @@ function Section({ title, events }) {
     <div className="py-2">
       <div className="flex items-center justify-between px-4 py-2">
         <h2 className="text-[16px] font-semibold tracking-[-0.32px]">{title}</h2>
-        <span className="text-[12px] text-[#828282]">{events.length}</span>
+        <span className="text-[12px] text-soft">{events.length}</span>
       </div>
       {events.length === 0 ? (
-        <div className="px-4 py-3 text-[14px] text-[#828282]">
+        <div className="px-4 py-3 text-[14px] text-soft">
           No events yet. Host your first community event.
         </div>
       ) : (

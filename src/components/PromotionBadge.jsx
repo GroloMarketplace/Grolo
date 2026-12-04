@@ -5,22 +5,22 @@ const BADGE_STYLES = {
   featured: {
     label: "Featured",
     icon: Sparkles,
-    className: "border-[#E8E1D2] bg-[#FFFDF7] text-[#1F5A45]",
+    className: "border-[#E8E1D2] bg-warning-soft text-brand",
   },
   localDeal: {
     label: "Local Deal",
     icon: Tag,
-    className: "border-[#CFE0D5] bg-[#F6FAF7] text-[#1F5A45]",
+    className: "border-brand/30 bg-brand-soft text-brand",
   },
   discount: {
     label: "Off",
     icon: Percent,
-    className: "border-[#CFE0D5] bg-white text-[#1F5A45]",
+    className: "border-brand/30 bg-surface text-brand",
   },
   seasonal: {
     label: "Seasonal",
     icon: Leaf,
-    className: "border-[#DCE4C9] bg-[#FAFCF3] text-[#1F5A45]",
+    className: "border-brand/30 bg-brand-soft text-brand",
   },
 };
 

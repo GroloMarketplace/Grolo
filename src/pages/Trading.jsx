@@ -45,33 +45,33 @@ export default function Trading() {
                 key={direction}
                 type="button"
                 onClick={() => setTradeDirection(direction)}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium ${tradeDirection === direction ? "bg-brand text-white" : "bg-[#F5F5F5] text-[#828282]"}`}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium ${tradeDirection === direction ? "bg-brand text-white" : "bg-subtle text-soft"}`}
               >
                 {direction}
               </button>
             ))}
-            <span aria-hidden="true" className="text-[#D9D9D9]">|</span>
+            <span aria-hidden="true" className="text-faint">|</span>
             {TRADE_TYPES.map((type) => (
               <button
                 key={type}
                 type="button"
                 onClick={() => setTradeType(type)}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium ${tradeType === type ? "bg-brand text-white" : "bg-[#F5F5F5] text-[#828282]"}`}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium ${tradeType === type ? "bg-brand text-white" : "bg-subtle text-soft"}`}
               >
                 {type}
               </button>
             ))}
           </div>
-          <div className="mb-5 mt-4 rounded-lg bg-[#F5FFF6] p-4">
+          <div className="mb-5 mt-4 rounded-lg bg-brand-soft p-4">
             <h2 className="text-[18px] font-semibold">Trade with your local community</h2>
-            <p className="mt-1 text-[14px] leading-[140%] text-[#4F4F4F]">Discover local listings and propose a trade that works for both sides.</p>
+            <p className="mt-1 text-[14px] leading-[140%] text-body">Discover local listings and propose a trade that works for both sides.</p>
           </div>
           <div className="mb-3 mt-5 flex items-center justify-between">
             <h2 className="text-[18px] font-semibold">Available for Trade</h2>
-            <span className="text-[12px] text-[#828282]">{tradeListings.length} listings</span>
+            <span className="text-[12px] text-soft">{tradeListings.length} listings</span>
           </div>
           {tradeListings.length === 0 ? (
-            <div className="rounded-lg border border-[#E6E6E6] px-4 py-8 text-center text-[14px] text-[#828282]">No listings are available for trade yet.</div>
+            <div className="rounded-lg border border-line px-4 py-8 text-center text-[14px] text-soft">No listings are available for trade yet.</div>
           ) : (
             <div className="flex flex-col gap-4">
               {tradeListings.map((product) => <TradeListingCard key={product.id} product={product} navigate={navigate} />)}
@@ -102,7 +102,7 @@ function TradeListingCard({ product, navigate }) {
     });
   };
   return (
-    <article className="overflow-hidden rounded-lg border border-[#E6E6E6]">
+    <article className="overflow-hidden rounded-lg border border-line">
       <button type="button" onClick={() => navigate(`/product/${product.id}`)} className="block w-full text-left">
         <img src={product.image} alt={product.name} className="h-[180px] w-full object-cover" />
         <div className="flex flex-col gap-1 p-3">
@@ -110,7 +110,7 @@ function TradeListingCard({ product, navigate }) {
           <p className="text-[14px] text-brand">{seller?.name ?? product.shop}</p>
           <CompactReputationHeader snapshot={reputationSnapshot} audience="seller" className="mt-1 max-w-full" />
           <DistanceLabel content={product} />
-          <div className="mt-2 rounded-lg bg-[#F5FFF6] p-3">
+          <div className="mt-2 rounded-lg bg-brand-soft p-3">
             <p className="text-[12px] font-medium text-brand">Looking For</p>
             <p className="mt-1 whitespace-pre-wrap text-[14px]">{product.desiredTradeItems}</p>
           </div>

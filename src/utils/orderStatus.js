@@ -12,5 +12,5 @@ export function getOrderStatusLabel(status) {
 }
 
 export function getOrderStatusClass(status) {
-  return STATUS_COLORS[status] ?? "text-[#4F4F4F]";
+  return STATUS_COLORS[status] ?? "text-body";
 }

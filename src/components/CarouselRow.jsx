@@ -11,12 +11,12 @@ export default function CarouselRow({ title, products, onSeeAll, onProductClick 
           type="button"
           onClick={onSeeAll}
           aria-label={`See all ${title}`}
-          className="p-0.5 rounded-full bg-[#F5F5F5]"
+          className="p-0.5 rounded-full bg-subtle"
         >
-          <svg width="14" height="14" viewBox="0 0 7 14" fill="none">
+          <svg width="14" height="14" viewBox="0 0 7 14" fill="none" className="text-soft">
             <path
               d="M4.78 7 .79 3.01a.4.4 0 0 1 0-.55l.53-.53a.4.4 0 0 1 .55 0l4.73 4.73a.4.4 0 0 1 0 .55l-4.73 4.73a.4.4 0 0 1-.55 0l-.53-.53a.4.4 0 0 1 0-.55L4.78 7Z"
-              fill="black"
+              fill="currentColor"
             />
           </svg>
         </button>

@@ -21,17 +21,17 @@ export default function EventRsvp({ eventId }) {
   };
 
   return (
-    <section className="rounded-lg border border-[#E6E6E6] p-4">
+    <section className="rounded-lg border border-line p-4">
       <div className="flex items-center gap-2 text-[16px] font-semibold">
         <span aria-hidden="true">👥</span>
         <span>Attending</span>
       </div>
-      <p className="mt-2 text-[14px] text-[#4F4F4F]">{getAttendeeCount(eventId)} Attending</p>
+      <p className="mt-2 text-[14px] text-body">{getAttendeeCount(eventId)} Attending</p>
       {error && <p role="alert" className="mt-2 text-[12px] text-red-600">{error}</p>}
       <button
         type="button"
         onClick={handleToggle}
-        className={`mt-3 w-full rounded-lg py-2.5 text-[14px] font-medium ${attending ? "border border-brand bg-[#F5FFF6] text-brand" : "bg-brand text-white"}`}
+        className={`mt-3 w-full rounded-lg py-2.5 text-[14px] font-medium ${attending ? "border border-brand bg-brand-soft text-brand" : "bg-brand text-white"}`}
       >
         {attending ? "✅ Attending" : "I'm Attending!"}
       </button>

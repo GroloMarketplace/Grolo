@@ -66,13 +66,13 @@ export default function SellerListingCard({ product, onDelete, onRestore, onPerm
 
   const statusColors = {
     Active: "bg-brand text-white",
-    Sold: "bg-[#828282] text-white",
-    Draft: "bg-[#E6E6E6] text-black",
-    Archived: "bg-[#E6E6E6] text-[#4F4F4F]",
+    Sold: "bg-soft text-white",
+    Draft: "bg-line text-ink",
+    Archived: "bg-line text-body",
     "Accepting New Clients": "bg-brand text-white",
     "Limited Availability": "bg-[#F5A623] text-white",
-    "Waitlist Available": "bg-[#6B7280] text-white",
-    "Temporarily Not Accepting New Clients": "bg-[#828282] text-white",
+    "Waitlist Available": "bg-soft text-white",
+    "Temporarily Not Accepting New Clients": "bg-soft text-white",
   };
 
   return (
@@ -101,22 +101,22 @@ export default function SellerListingCard({ product, onDelete, onRestore, onPerm
         {/* Product Info */}
         <div className="flex flex-col gap-0.5">
           <ServiceCategoryLabel listing={product} />
-          <div className="flex items-center gap-1 text-[12px] text-black/50 line-clamp-2">
+          <div className="flex items-center gap-1 text-[12px] text-ink/50 line-clamp-2">
             {product.shop}
             <OfficialBadge accountId={product.sellerId} className="scale-75" />
           </div>
           <DistanceLabel content={product} />
-          <div className="text-[14px] text-black line-clamp-2">
+          <div className="text-[14px] text-ink line-clamp-2">
             {product.name}
           </div>
-          {hasDiscount ? <div className="flex items-baseline gap-2 text-[16px] font-medium"><span>${discountedPrice.toFixed(2)}</span><span className="text-[12px] text-[#828282] line-through">${originalPrice.toFixed(2)}</span></div> : <div className="text-[16px] font-medium text-black">{formatListingPrice(product)}</div>}
+          {hasDiscount ? <div className="flex items-baseline gap-2 text-[16px] font-medium"><span>${discountedPrice.toFixed(2)}</span><span className="text-[12px] text-soft line-through">${originalPrice.toFixed(2)}</span></div> : <div className="text-[16px] font-medium text-ink">{formatListingPrice(product)}</div>}
           <TradeBadge listing={product} compact />
           <ReviewSummary product={product} />
-          <div className="text-[12px] text-[#828282]">{isService ? (serviceStatusFor(product)) : inventoryTracked ? `${available} Available` : `Availability: ${product.availableForOrders === false ? "Unavailable" : "Available"}`}</div>
+          <div className="text-[12px] text-soft">{isService ? (serviceStatusFor(product)) : inventoryTracked ? `${available} Available` : `Availability: ${product.availableForOrders === false ? "Unavailable" : "Available"}`}</div>
         </div>
 
         {/* Performance Metrics */}
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#828282]">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-soft">
           <div className="flex items-center gap-1">
             <svg width="12" height="12" viewBox="0 0 20 20" fill="none">
               <path

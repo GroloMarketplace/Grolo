@@ -8,11 +8,11 @@ import { readPendingVerificationEmail, useAuth } from "../context/AuthContext";
 
 function ConfirmationCard({ children }) {
   return (
-    <MobileScreenLayout className="min-h-full overflow-y-auto bg-[#F8FBF7] px-6 py-8 sm:px-10">
+    <MobileScreenLayout className="min-h-full overflow-y-auto bg-brand-soft px-6 py-8 sm:px-10">
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
         <img src={groloLogo} alt="Grolo" className="h-auto w-32 self-end object-contain" />
         <div className="my-auto py-10">
-          <div className="rounded-2xl border border-[#C9DCCB] bg-white p-6 text-center shadow-sm">
+          <div className="rounded-2xl border border-brand/30 bg-surface p-6 text-center shadow-sm">
             {children}
           </div>
         </div>
@@ -96,8 +96,8 @@ export default function ConfirmEmail() {
     return (
       <ConfirmationCard>
         <CheckCircle2 className="mx-auto mb-3 animate-pulse text-brand" size={34} />
-        <h1 className="text-2xl font-semibold text-[#202A21]">Confirming your email…</h1>
-        <p className="mt-2 text-[15px] leading-6 text-[#687368]">Please wait while we verify your account.</p>
+        <h1 className="text-2xl font-semibold text-ink">Confirming your email…</h1>
+        <p className="mt-2 text-[15px] leading-6 text-soft">Please wait while we verify your account.</p>
       </ConfirmationCard>
     );
   }
@@ -105,9 +105,9 @@ export default function ConfirmEmail() {
   if (status === "error") {
     return (
       <ConfirmationCard>
-        <AlertCircle className="mx-auto mb-3 text-[#B42318]" size={34} />
-        <h1 className="text-2xl font-semibold text-[#202A21]">Confirmation failed</h1>
-        <p role="alert" className="mt-2 text-[15px] leading-6 text-[#687368]">{error}</p>
+        <AlertCircle className="mx-auto mb-3 text-danger-ink" size={34} />
+        <h1 className="text-2xl font-semibold text-ink">Confirmation failed</h1>
+        <p role="alert" className="mt-2 text-[15px] leading-6 text-soft">{error}</p>
         <button type="button" onClick={() => navigate("/signin", { replace: true })} className="mt-6 h-12 w-full rounded-xl bg-brand text-[15px] font-semibold text-white shadow-sm">
           Go to Sign In
         </button>
@@ -121,9 +121,9 @@ export default function ConfirmEmail() {
   return (
     <ConfirmationCard>
       <CheckCircle2 className="mx-auto mb-3 text-brand" size={48} />
-      <h1 className="text-2xl font-semibold text-[#202A21]">✅ Email Confirmed!</h1>
-      <p className="mt-2 text-[15px] leading-6 text-[#687368]">Your email has been successfully verified.</p>
-      <p className="mt-1 text-[15px] leading-6 text-[#687368]">Please return to the Grolo app and log in to continue.</p>
+      <h1 className="text-2xl font-semibold text-ink">✅ Email Confirmed!</h1>
+      <p className="mt-2 text-[15px] leading-6 text-soft">Your email has been successfully verified.</p>
+      <p className="mt-1 text-[15px] leading-6 text-soft">Please return to the Grolo app and log in to continue.</p>
     </ConfirmationCard>
   );
 }
@@ -178,20 +178,20 @@ export function VerifyEmail() {
   };
 
   return (
-    <MobileScreenLayout className="min-h-full overflow-y-auto bg-[#F8FBF7] px-6 py-8 sm:px-10">
+    <MobileScreenLayout className="min-h-full overflow-y-auto bg-brand-soft px-6 py-8 sm:px-10">
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
         <img src={groloLogo} alt="Grolo" className="h-auto w-32 self-end object-contain" />
         <div className="my-auto py-10">
-          <div className="rounded-2xl border border-[#C9DCCB] bg-white p-6 text-center shadow-sm">
+          <div className="rounded-2xl border border-brand/30 bg-surface p-6 text-center shadow-sm">
             <CheckCircle2 className="mx-auto mb-3 text-brand" size={34} />
-            <h1 className="text-2xl font-semibold text-[#202A21]">Verify your email</h1>
-            <p className="mt-2 text-[15px] leading-6 text-[#687368]">Confirm your email before setting up your Grolo profile.</p>
-            <p className="mt-1 break-words text-[14px] leading-6 text-[#687368]">We sent a verification link to {user?.email || pendingEmail || "your account email"}.</p>
-            {status === "sent" && <p className="mt-3 text-[13px] text-[#355F45]">Verification email sent.</p>}
-            {error && <p role="alert" className="mt-3 text-[13px] text-[#B42318]">{error}</p>}
+            <h1 className="text-2xl font-semibold text-ink">Verify your email</h1>
+            <p className="mt-2 text-[15px] leading-6 text-soft">Confirm your email before setting up your Grolo profile.</p>
+            <p className="mt-1 break-words text-[14px] leading-6 text-soft">We sent a verification link to {user?.email || pendingEmail || "your account email"}.</p>
+            {status === "sent" && <p className="mt-3 text-[13px] text-brand">Verification email sent.</p>}
+            {error && <p role="alert" className="mt-3 text-[13px] text-danger-ink">{error}</p>}
             <button type="button" onClick={checkVerification} disabled={status === "working"} className="mt-6 h-12 w-full rounded-xl bg-brand text-[15px] font-semibold text-white shadow-sm disabled:cursor-not-allowed disabled:opacity-60">{status === "working" ? "Checking..." : "I've verified my email"}</button>
             <button type="button" onClick={resend} disabled={status === "working"} className="mt-3 w-full py-2 text-[14px] font-medium text-brand disabled:opacity-60">Resend verification email</button>
-            <button type="button" onClick={leave} className="mt-2 w-full py-2 text-[14px] font-medium text-[#687368]">Sign out</button>
+            <button type="button" onClick={leave} className="mt-2 w-full py-2 text-[14px] font-medium text-soft">Sign out</button>
           </div>
         </div>
       </div>

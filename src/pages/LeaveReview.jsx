@@ -77,7 +77,7 @@ export default function LeaveReview() {
           <h1 className="text-[24px] font-semibold mb-3">
             Thanks for supporting local!
           </h1>
-          <p className="text-[14px] text-black/70 mb-8">
+          <p className="text-[14px] text-ink/70 mb-8">
             Your review has been added to {product.name} and {product.shop}.
           </p>
           <button
@@ -96,7 +96,7 @@ export default function LeaveReview() {
       <MobileScreenLayout>
         <Header title="Leave a Review" onBack={() => navigate(-1)} />
         <div className="overflow-y-auto flex-1 no-scrollbar px-4 py-8 text-center">
-          <p className="text-[14px] text-[#828282]">
+          <p className="text-[14px] text-soft">
             {alreadyReviewed
               ? "You have already reviewed this product."
               : "You can only review products from completed purchases."}
@@ -114,7 +114,7 @@ export default function LeaveReview() {
         className="overflow-y-auto flex-1 no-scrollbar px-4 py-4 flex flex-col gap-6"
       >
         {/* Product Information */}
-        <div className="flex items-center gap-3 p-3 bg-[#F5F5F5] rounded-lg">
+        <div className="flex items-center gap-3 p-3 bg-subtle rounded-lg">
           <img
             src={product.image}
             alt={product.name}
@@ -122,7 +122,7 @@ export default function LeaveReview() {
           />
           <div className="flex-1">
             <div className="text-[16px] font-medium">{product.name}</div>
-            <div className="text-[14px] text-[#828282]">{product.shop}</div>
+            <div className="text-[14px] text-soft">{product.shop}</div>
           </div>
         </div>
 
@@ -140,7 +140,7 @@ export default function LeaveReview() {
             onChange={(e) => setText(e.target.value)}
             rows="5"
             placeholder="Tell others about your experience"
-            className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand resize-none text-[14px]"
+            className="w-full px-4 py-3 rounded-lg border border-line focus:outline-none focus:border-brand resize-none text-[14px]"
             required
           />
         </div>
@@ -148,7 +148,7 @@ export default function LeaveReview() {
         {/* Photo Upload */}
         <div>
           <label className="block text-[14px] font-medium mb-2">
-            Photos <span className="text-[#828282] font-normal">(optional)</span>
+            Photos <span className="text-soft font-normal">(optional)</span>
           </label>
           <input
             ref={fileInput}
@@ -161,14 +161,14 @@ export default function LeaveReview() {
           <button
             type="button"
             onClick={() => fileInput.current?.click()}
-            className="w-full px-4 py-8 rounded-lg border-2 border-dashed border-[#E6E6E6] flex flex-col items-center justify-center gap-2 bg-[#F5F5F5]"
+            className="w-full px-4 py-8 rounded-lg border-2 border-dashed border-line flex flex-col items-center justify-center gap-2 bg-subtle"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#828282" strokeWidth="2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-soft">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" strokeLinecap="round" strokeLinejoin="round" />
               <polyline points="17 8 12 3 7 8" strokeLinecap="round" strokeLinejoin="round" />
               <line x1="12" y1="3" x2="12" y2="15" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <span className="text-[14px] text-[#828282]">Upload photos</span>
+            <span className="text-[14px] text-soft">Upload photos</span>
           </button>
 
           {photos.length > 0 && (

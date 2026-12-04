@@ -50,10 +50,10 @@ function mediaLabel(kind) {
 
 function MediaPreview({ item, index, onRemove }) {
   return (
-    <div className="relative min-w-0 shrink-0 overflow-hidden rounded-lg border border-[#E6E6E6] bg-black">
+    <div className="relative min-w-0 shrink-0 overflow-hidden rounded-lg border border-line bg-black">
       {item.kind === "image" && <img src={item.url} alt={`Post photo ${index + 1}`} className="h-28 w-28 object-cover" />}
       {item.kind === "video" && <video src={item.url} controls playsInline className="h-28 w-44 object-cover" />}
-      {item.kind === "audio" && <div className="flex h-28 w-64 items-center bg-[#F5F5F5] p-2"><audio src={item.url} controls className="w-full" /></div>}
+      {item.kind === "audio" && <div className="flex h-28 w-64 items-center bg-subtle p-2"><audio src={item.url} controls className="w-full" /></div>}
       <button type="button" aria-label={`Remove ${mediaLabel(item.kind).toLowerCase()}`} onClick={() => onRemove(index)} className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/75 text-white">
         <svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="white" strokeWidth="1.6" strokeLinecap="round" /></svg>
       </button>
@@ -255,37 +255,37 @@ export default function CreatePost() {
       <Header title="Create Post" onBack={() => navigate("/my-shop")} />
       <div className="overflow-y-auto flex-1 no-scrollbar p-4">
         {draftChoice === null && (
-          <div className="mb-4 rounded-lg border border-[#DCEBE0] bg-[#F5FFF6] p-4">
+          <div className="mb-4 rounded-lg border border-brand/30 bg-brand-soft p-4">
             <p className="text-[14px] font-semibold">Continue your unfinished draft?</p>
             <div className="mt-3 flex gap-2">
               <button type="button" onClick={() => setDraftChoice("resume")} className="flex-1 rounded-lg bg-brand py-2 text-[13px] font-medium text-white">Resume Draft</button>
-              <button type="button" onClick={() => { clearLocalDraft(draftKey); setDraftChoice("discard"); }} className="flex-1 rounded-lg border border-[#E6E6E6] py-2 text-[13px] font-medium">Discard Draft</button>
+              <button type="button" onClick={() => { clearLocalDraft(draftKey); setDraftChoice("discard"); }} className="flex-1 rounded-lg border border-line py-2 text-[13px] font-medium">Discard Draft</button>
             </div>
           </div>
         )}
         {/* Post Content */}
         <div className="mb-4">
-          <textarea value={content} onChange={(event) => setContent(event.target.value)} placeholder="What's on your mind?" className="h-32 w-full resize-none rounded-lg border border-[#E6E6E6] p-3 text-[14px] outline-none" />
+          <textarea value={content} onChange={(event) => setContent(event.target.value)} placeholder="What's on your mind?" className="h-32 w-full resize-none rounded-lg border border-line p-3 text-[14px] outline-none" />
         </div>
 
         <div className="mb-4">
           <label className="mb-2 block text-[14px] font-semibold">Post Classification</label>
-          <select required value={classification} onChange={(event) => setClassification(event.target.value)} className="w-full rounded-lg border border-[#E6E6E6] px-3 py-3 text-[14px] outline-none focus:border-brand"><option value="">Select classification</option>{POST_CLASSIFICATIONS.map((option) => <option key={option} value={option}>{option}</option>)}</select>
+          <select required value={classification} onChange={(event) => setClassification(event.target.value)} className="w-full rounded-lg border border-line px-3 py-3 text-[14px] outline-none focus:border-brand"><option value="">Select classification</option>{POST_CLASSIFICATIONS.map((option) => <option key={option} value={option}>{option}</option>)}</select>
         </div>
 
         {/* Photos */}
         <div className="mb-4">
-          <div className="mb-2 flex items-center justify-between"><p className="text-[14px] font-semibold">Add to your post</p><span className="text-[12px] text-[#828282]">{media.length}/{MAX_MEDIA}</span></div>
+          <div className="mb-2 flex items-center justify-between"><p className="text-[14px] font-semibold">Add to your post</p><span className="text-[12px] text-soft">{media.length}/{MAX_MEDIA}</span></div>
           <input ref={cameraPhotoInputRef} type="file" accept="image/*" capture="environment" onChange={handleFiles} className="hidden" />
           <input ref={photoInputRef} type="file" accept={mediaAccept(IMAGE_MEDIA_TYPES)} multiple onChange={handleFiles} className="hidden" />
           <input ref={cameraVideoInputRef} type="file" accept={mediaAccept(VIDEO_MEDIA_TYPES)} capture="camcorder" onChange={handleFiles} className="hidden" />
           <input ref={videoInputRef} type="file" accept={mediaAccept(VIDEO_MEDIA_TYPES)} multiple onChange={handleFiles} className="hidden" />
           <input ref={audioInputRef} type="file" accept={mediaAccept(AUDIO_MEDIA_TYPES)} onChange={handleFiles} className="hidden" />
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={handleCameraPhoto} disabled={uploading || media.length >= MAX_MEDIA} className="flex items-start gap-2 rounded-lg border border-[#E6E6E6] bg-[#F5F5F5] px-3 py-3 text-left text-[13px] font-medium disabled:opacity-50"><CameraIcon className="h-4 w-4 text-brand" /> <span>Camera<span className="mt-1 block text-[11px] font-normal text-[#828282]">Take a photo</span></span></button>
-            <button type="button" onClick={() => photoInputRef.current?.click()} disabled={uploading || media.length >= MAX_MEDIA} className="flex items-start gap-2 rounded-lg border border-[#E6E6E6] bg-[#F5F5F5] px-3 py-3 text-left text-[13px] font-medium disabled:opacity-50"><ImageIcon className="h-4 w-4 text-brand" /> <span>Photos<span className="mt-1 block text-[11px] font-normal text-[#828282]">Choose from gallery</span></span></button>
-            <button type="button" onClick={() => cameraVideoInputRef.current?.click()} disabled={uploading || media.length >= MAX_MEDIA} className="flex items-start gap-2 rounded-lg border border-[#E6E6E6] bg-[#F5F5F5] px-3 py-3 text-left text-[13px] font-medium disabled:opacity-50"><VideoIcon className="h-4 w-4 text-brand" /> <span>Video<span className="mt-1 block text-[11px] font-normal text-[#828282]">Record up to 90 sec</span></span></button>
-            <button type="button" onClick={recording ? stopAudioRecording : startAudioRecording} disabled={uploading || (!recording && media.length >= MAX_MEDIA)} className={`flex items-start gap-2 rounded-lg border px-3 py-3 text-left text-[13px] font-medium disabled:opacity-50 ${recording ? "border-red-500 bg-red-50 text-red-700" : "border-[#E6E6E6] bg-[#F5F5F5]"}`}><Mic className="h-4 w-4" /> <span>{recording ? "Stop Recording" : "Record Audio"}<span className="mt-1 block text-[11px] font-normal text-[#828282]">Up to 2 minutes</span></span></button>
+            <button type="button" onClick={handleCameraPhoto} disabled={uploading || media.length >= MAX_MEDIA} className="flex items-start gap-2 rounded-lg border border-line bg-subtle px-3 py-3 text-left text-[13px] font-medium disabled:opacity-50"><CameraIcon className="h-4 w-4 text-brand" /> <span>Camera<span className="mt-1 block text-[11px] font-normal text-soft">Take a photo</span></span></button>
+            <button type="button" onClick={() => photoInputRef.current?.click()} disabled={uploading || media.length >= MAX_MEDIA} className="flex items-start gap-2 rounded-lg border border-line bg-subtle px-3 py-3 text-left text-[13px] font-medium disabled:opacity-50"><ImageIcon className="h-4 w-4 text-brand" /> <span>Photos<span className="mt-1 block text-[11px] font-normal text-soft">Choose from gallery</span></span></button>
+            <button type="button" onClick={() => cameraVideoInputRef.current?.click()} disabled={uploading || media.length >= MAX_MEDIA} className="flex items-start gap-2 rounded-lg border border-line bg-subtle px-3 py-3 text-left text-[13px] font-medium disabled:opacity-50"><VideoIcon className="h-4 w-4 text-brand" /> <span>Video<span className="mt-1 block text-[11px] font-normal text-soft">Record up to 90 sec</span></span></button>
+            <button type="button" onClick={recording ? stopAudioRecording : startAudioRecording} disabled={uploading || (!recording && media.length >= MAX_MEDIA)} className={`flex items-start gap-2 rounded-lg border px-3 py-3 text-left text-[13px] font-medium disabled:opacity-50 ${recording ? "border-red-500 bg-red-50 text-red-700" : "border-line bg-subtle"}`}><Mic className="h-4 w-4" /> <span>{recording ? "Stop Recording" : "Record Audio"}<span className="mt-1 block text-[11px] font-normal text-soft">Up to 2 minutes</span></span></button>
           </div>
           <button type="button" onClick={() => videoInputRef.current?.click()} disabled={uploading || media.length >= MAX_MEDIA} className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-brand px-3 py-2 text-[13px] font-medium text-brand disabled:opacity-50"><Upload className="h-4 w-4" /> Add Video From Gallery</button>
           {uploading && <p className="mt-2 text-[13px] text-brand">Uploading media…</p>}
@@ -297,9 +297,9 @@ export default function CreatePost() {
         <div className="mb-4">
           <p className="mb-2 text-[14px] font-semibold">Attach a listing (optional)</p>
           {attachedListing ? (
-            <div className="rounded-lg border border-[#E6E6E6] p-3"><p className="mb-2 text-[12px] font-medium text-[#828282]">Attached Listing</p><div className="flex items-center gap-3"><img src={attachedListing.image} alt={attachedListing.name} className="h-12 w-12 rounded-lg object-cover" /><div className="min-w-0 flex-1"><p className="truncate text-[14px] font-semibold">{attachedListing.name}</p><p className="text-[13px] text-brand">{formatListingPrice(attachedListing)}</p><p className="text-[12px] text-[#828282]">Seller: {getSellerProfile(sellerId).name || "You"}</p><TradeBadge listing={attachedListing} compact className="mt-1" /></div></div><div className="mt-3 flex gap-2"><button type="button" onClick={() => setShowListingPicker(true)} className="flex-1 rounded-lg border border-brand py-2 text-[13px] font-medium text-brand">Change</button><button type="button" onClick={() => setAttachedListingId(null)} className="flex-1 rounded-lg border border-red-500 py-2 text-[13px] font-medium text-red-500">Remove</button></div></div>
+            <div className="rounded-lg border border-line p-3"><p className="mb-2 text-[12px] font-medium text-soft">Attached Listing</p><div className="flex items-center gap-3"><img src={attachedListing.image} alt={attachedListing.name} className="h-12 w-12 rounded-lg object-cover" /><div className="min-w-0 flex-1"><p className="truncate text-[14px] font-semibold">{attachedListing.name}</p><p className="text-[13px] text-price">{formatListingPrice(attachedListing)}</p><p className="text-[12px] text-soft">Seller: {getSellerProfile(sellerId).name || "You"}</p><TradeBadge listing={attachedListing} compact className="mt-1" /></div></div><div className="mt-3 flex gap-2"><button type="button" onClick={() => setShowListingPicker(true)} className="flex-1 rounded-lg border border-brand py-2 text-[13px] font-medium text-brand">Change</button><button type="button" onClick={() => setAttachedListingId(null)} className="flex-1 rounded-lg border border-red-500 py-2 text-[13px] font-medium text-red-500">Remove</button></div></div>
           ) : (
-            <button type="button" onClick={() => setShowListingPicker(true)} className="w-full rounded-lg border border-[#E6E6E6] p-3 text-left"><div className="flex items-center gap-3"><div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#F5F5F5]"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-[#828282]"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></div><div className="flex-1"><p className="text-[14px] text-[#828282]">Select a listing to attach</p></div></div></button>
+            <button type="button" onClick={() => setShowListingPicker(true)} className="w-full rounded-lg border border-line p-3 text-left"><div className="flex items-center gap-3"><div className="flex h-12 w-12 items-center justify-center rounded-lg bg-subtle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-soft"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></div><div className="flex-1"><p className="text-[14px] text-soft">Select a listing to attach</p></div></div></button>
           )}
         </div>
 

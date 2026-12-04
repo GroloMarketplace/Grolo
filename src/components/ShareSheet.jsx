@@ -138,13 +138,13 @@ export default function ShareSheet({ content, onClose, onSuccess }) {
     <div className="fixed inset-0 z-[100] flex items-end overflow-hidden bg-black/30">
       <button type="button" aria-label="Close share menu" onClick={onClose} className="absolute inset-0 h-full w-full" />
       <section
-        className="relative flex max-h-[calc(100dvh-env(safe-area-inset-top))] min-h-0 w-full flex-col rounded-t-2xl bg-white px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl"
+        className="relative flex max-h-[calc(100dvh-env(safe-area-inset-top))] min-h-0 w-full flex-col rounded-t-2xl bg-surface px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl"
         onClick={(event) => event.stopPropagation()}
         onPointerDown={(event) => { startY.current = event.clientY; }}
         onPointerUp={pointerUp}
         onPointerCancel={() => { startY.current = null; }}
       >
-        <div className="mx-auto mb-3 h-1 w-10 shrink-0 rounded-full bg-[#D9D9D9]" />
+        <div className="mx-auto mb-3 h-1 w-10 shrink-0 rounded-full bg-line" />
         {view === "menu" && <ShareMenu onRecipients={() => setView("recipients")} onCopy={copyLink} />}
         {view === "recipients" && <RecipientView items={filteredRecipients} query={query} setQuery={setQuery} selected={selected} onToggle={toggleRecipient} onSend={() => sendTo(recipients.find((recipient) => recipient.id === selected[0]))} onBack={() => setView("menu")} />}
       </section>
@@ -168,17 +168,17 @@ function RecipientView({ items, query, setQuery, selected, onToggle, onSend, onB
     <div className="flex min-h-0 flex-1 flex-col">
       <button type="button" onClick={onBack} className="mb-3 shrink-0 text-left text-[14px] font-medium text-brand">Back</button>
       <h2 className="shrink-0 text-[18px] font-semibold">Send to people and stores</h2>
-      <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search people and stores..." className="mt-3 shrink-0 rounded-lg border border-[#E6E6E6] px-3 py-2.5 text-[14px] outline-none focus:border-brand" />
+      <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search people and stores..." className="mt-3 shrink-0 rounded-lg border border-line px-3 py-2.5 text-[14px] outline-none focus:border-brand" />
       <div className="mt-3 min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div className="flex flex-col gap-2 pb-2">
-          {items.length === 0 && <p className="py-8 text-center text-[14px] text-[#828282]">No people or stores found.</p>}
+          {items.length === 0 && <p className="py-8 text-center text-[14px] text-soft">No people or stores found.</p>}
           {items.map((item) => {
             const isSelected = selected.includes(item.id);
             return (
-              <button key={item.id} type="button" onClick={() => onToggle(item)} className={`flex items-center gap-3 rounded-lg border px-3 py-3 text-left text-[14px] ${isSelected ? "border-brand bg-[#F5FFF6] text-brand" : "border-[#E6E6E6]"}`}>
-                {item.image ? <img src={item.image} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" /> : <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DCEBE0] text-[11px] font-semibold text-brand">{item.name.slice(0, 1).toUpperCase()}</span>}
-                <span className="min-w-0 flex-1"><span className="block truncate font-medium">{item.name}</span>{item.summary && <span className="block truncate text-[12px] text-[#828282]">{item.summary}</span>}</span>
-                {item.kind === "store" && <span className="text-[11px] text-[#828282]">Store</span>}
+              <button key={item.id} type="button" onClick={() => onToggle(item)} className={`flex items-center gap-3 rounded-lg border px-3 py-3 text-left text-[14px] ${isSelected ? "border-brand bg-brand-soft text-brand" : "border-line"}`}>
+                {item.image ? <img src={item.image} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" /> : <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[11px] font-semibold text-brand">{item.name.slice(0, 1).toUpperCase()}</span>}
+                <span className="min-w-0 flex-1"><span className="block truncate font-medium">{item.name}</span>{item.summary && <span className="block truncate text-[12px] text-soft">{item.summary}</span>}</span>
+                {item.kind === "store" && <span className="text-[11px] text-soft">Store</span>}
               </button>
             );
           })}
@@ -190,5 +190,5 @@ function RecipientView({ items, query, setQuery, selected, onToggle, onSend, onB
 }
 
 function ShareAction({ label, onClick }) {
-  return <button type="button" onClick={onClick} className="rounded-lg px-3 py-3 text-left text-[15px] hover:bg-[#F5FFF6]">{label}</button>;
+  return <button type="button" onClick={onClick} className="rounded-lg px-3 py-3 text-left text-[15px] hover:bg-brand-soft">{label}</button>;
 }

@@ -28,7 +28,7 @@ export default function EventDetail() {
     return (
       <MobileScreenLayout>
         <Header title="Event" onBack={() => navigate(-1)} />
-        <div className="overflow-y-auto flex-1 no-scrollbar px-4 py-8 text-center text-[14px] text-[#828282]">
+        <div className="overflow-y-auto flex-1 no-scrollbar px-4 py-8 text-center text-[14px] text-soft">
           This event is no longer available.
         </div>
       </MobileScreenLayout>
@@ -58,20 +58,20 @@ export default function EventDetail() {
               <span
                 className={`text-[12px] font-medium px-2 py-1 rounded-full whitespace-nowrap ${
                   status === "Past"
-                    ? "bg-[#F5F5F5] text-[#828282]"
-                    : "bg-[#CFF7D3] text-[#02542D]"
+                    ? "bg-subtle text-soft"
+                    : "bg-positive-soft text-positive-ink"
                 }`}
               >
                 {status}
               </span>
             </div>
-            <span className="inline-flex w-fit items-center rounded-lg bg-[#CFF7D3] text-[#02542D] text-[14px] px-2 py-1">
+            <span className="inline-flex w-fit items-center rounded-lg bg-positive-soft text-positive-ink text-[14px] px-2 py-1">
               {event.type}
             </span>
             {seller && (
               <button
                 onClick={() => navigate(`/seller/${seller.id}`)}
-                className="w-fit text-[16px] text-brand hover:underline"
+                className="w-fit text-[16px] text-identity hover:underline"
               >
                 {seller.name}
               </button>
@@ -80,7 +80,7 @@ export default function EventDetail() {
             <DistanceLabel content={event} />
           </div>
 
-          <div className="rounded-lg border border-[#E6E6E6] p-4 flex flex-col gap-3">
+          <div className="rounded-lg border border-line p-4 flex flex-col gap-3">
             <DetailRow label="Date" value={formatEventDate(event.date)} />
             <DetailRow
               label="Time"
@@ -113,7 +113,7 @@ export default function EventDetail() {
 function DetailRow({ label, value }) {
   return (
     <div className="flex items-start justify-between gap-3">
-      <span className="text-[14px] text-[#828282]">{label}</span>
+      <span className="text-[14px] text-soft">{label}</span>
       <span className="text-[14px] font-medium text-right">{value}</span>
     </div>
   );

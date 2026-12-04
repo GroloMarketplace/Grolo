@@ -35,13 +35,13 @@ function number(value) {
 
 function MetricCard({ label, value, icon, detail }) {
   return (
-    <div className="rounded-lg border border-[#E0E0E0] p-4">
+    <div className="rounded-lg border border-line p-4">
       <div className="flex items-center gap-2">
-        <span className="flex h-5 w-5 items-center justify-center text-[#4F4F4F]"><OutlineIcon name={icon} size={16} /></span>
-        <div className="text-[12px] font-medium text-[#828282]">{label}</div>
+        <span className="flex h-5 w-5 items-center justify-center text-body"><OutlineIcon name={icon} size={16} /></span>
+        <div className="text-[12px] font-medium text-soft">{label}</div>
       </div>
       <div className="mt-2 text-[24px] font-semibold tracking-[-0.48px]">{value}</div>
-      {detail && <div className="mt-1 text-[11px] text-[#828282]">{detail}</div>}
+      {detail && <div className="mt-1 text-[11px] text-soft">{detail}</div>}
     </div>
   );
 }
@@ -50,13 +50,13 @@ function ChartCard({ title, daily, field, color, format = number }) {
   const values = daily.map((item) => Number(item[field] ?? 0));
   const labels = daily.map((item) => item.label);
   return (
-    <div className="mx-4 mb-4 rounded-lg border border-[#E0E0E0] p-4">
+    <div className="mx-4 mb-4 rounded-lg border border-line p-4">
       <div className="mb-4 text-[14px] font-semibold">{title}</div>
       <Chart data={values.length ? values : [0]} color={color} />
-      <div className="mt-2 flex justify-between gap-2 overflow-hidden text-[10px] text-[#828282]">
+      <div className="mt-2 flex justify-between gap-2 overflow-hidden text-[10px] text-soft">
         {(labels.length ? labels : ["No activity"]).filter((_, index, items) => index === 0 || index === items.length - 1 || index === Math.floor(items.length / 2)).map((label, index) => <span key={`${label}-${index}`}>{label}</span>)}
       </div>
-      <div className="mt-2 text-right text-[12px] text-[#666]">Total: {format(values.reduce((sum, value) => sum + value, 0))}</div>
+      <div className="mt-2 text-right text-[12px] text-soft">Total: {format(values.reduce((sum, value) => sum + value, 0))}</div>
     </div>
   );
 }
@@ -128,12 +128,12 @@ export default function Analytics() {
         <div className="flex-1 overflow-y-auto no-scrollbar pb-6">
           <div className="flex gap-2 overflow-x-auto px-4 py-4 no-scrollbar">
             {FILTER_OPTIONS.map((option) => (
-              <button key={option.value} type="button" onClick={() => setPeriodDays(option.value)} className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-medium ${periodDays === option.value ? "bg-brand text-white" : "bg-[#F6F6F6] text-black"}`}>
+              <button key={option.value} type="button" onClick={() => setPeriodDays(option.value)} className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-medium ${periodDays === option.value ? "bg-brand text-white" : "bg-subtle text-ink"}`}>
                 {option.label}
               </button>
             ))}
           </div>
-          {loading && <p className="px-4 py-10 text-center text-[14px] text-[#777]">Loading analytics...</p>}
+          {loading && <p className="px-4 py-10 text-center text-[14px] text-soft">Loading analytics...</p>}
           {error && <div role="alert" className="mx-4 mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-[13px] text-red-700">{error}</div>}
           {!loading && !error && (
             <>
@@ -173,7 +173,7 @@ export default function Analytics() {
                   <MetricCard label="Revenue Generated" value={money(analytics.promotions.revenue)} icon="sales" />
                 </div>
               </section>
-              {!hasActivity && <div className="mx-4 mb-4 rounded-lg bg-[#F5FFF6] px-4 py-4 text-center"><p className="text-[15px] font-semibold">No analytics yet.</p><p className="mt-1 text-[13px] text-[#5D7459]">Activity will appear as your store receives views, favorites, orders, and promotion engagement.</p></div>}
+              {!hasActivity && <div className="mx-4 mb-4 rounded-lg bg-brand-soft px-4 py-4 text-center"><p className="text-[15px] font-semibold">No analytics yet.</p><p className="mt-1 text-[13px] text-soft">Activity will appear as your store receives views, favorites, orders, and promotion engagement.</p></div>}
               <ChartCard title="Views Over Time" daily={daily} field="views" color="#098863" />
               <ChartCard title="Favorites Over Time" daily={daily} field="favorites" color="#FF6B6B" />
               <ChartCard title="Revenue Over Time" daily={daily} field="revenue" color="#4ECDC4" format={money} />

@@ -129,7 +129,7 @@ export default function Featured() {
                 key={option}
                 type="button"
                 onClick={() => { filterRef.current = option; setFilter(option); }}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium ${filter === option ? "bg-brand text-white" : "bg-[#F5F5F5] text-[#828282]"}`}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium ${filter === option ? "bg-brand text-white" : "bg-subtle text-soft"}`}
               >
                 {option}
               </button>
@@ -139,9 +139,9 @@ export default function Featured() {
 
         <div className="flex items-center justify-between px-4 py-3">
           <h2 className="text-[18px] font-semibold">Featured</h2>
-          <label className="flex items-center gap-1.5 text-[12px] text-[#828282]">
+          <label className="flex items-center gap-1.5 text-[12px] text-soft">
             Sort by
-            <select value={sort} onChange={(event) => { sortRef.current = event.target.value; setSort(event.target.value); }} className="rounded-md border border-[#E6E6E6] bg-white px-2 py-1 text-[12px] text-black outline-none">
+            <select value={sort} onChange={(event) => { sortRef.current = event.target.value; setSort(event.target.value); }} className="rounded-md border border-line bg-surface px-2 py-1 text-[12px] text-ink outline-none">
               {SORT_OPTIONS.map((option) => <option key={option}>{option}</option>)}
             </select>
           </label>
@@ -149,7 +149,7 @@ export default function Featured() {
 
         <div className="flex flex-col gap-3 px-4 pb-6">
           {filteredFeed.length === 0 ? (
-            <div className="rounded-lg border border-[#E6E6E6] px-4 py-8 text-center text-[14px] text-[#828282]">
+            <div className="rounded-lg border border-line px-4 py-8 text-center text-[14px] text-soft">
               No featured content matches your search.
             </div>
           ) : filteredFeed.map((entry, index) => (
@@ -171,7 +171,7 @@ function FeaturedListingCard({ product, promotion, onProduct }) {
   if (!product || typeof product !== "object") return null;
   const openReviews = () => onProduct?.(product.id, `/product/${product.id}/reviews`);
   return (
-    <article className="rounded-lg border border-[#E6E6E6] p-3">
+    <article className="rounded-lg border border-line p-3">
       <Link to={`/product/${product.id}`} onClick={(event) => { if (onProduct) { event.preventDefault(); onProduct(product.id); } }} className="block">
         <div className="relative">
           <img src={promotedContentImage({ listing: product, promotion })} alt={product.name} className="h-[180px] w-full rounded-lg object-cover" />
@@ -181,7 +181,7 @@ function FeaturedListingCard({ product, promotion, onProduct }) {
           <div className="min-w-0">
             <ServiceCategoryLabel listing={product} className="mb-1 block" />
             <h3 className="truncate text-[16px] font-semibold">{product.name ?? "Untitled listing"}</h3>
-            <div className="flex flex-wrap items-center gap-2"><p className="text-[13px] text-brand">{product.shop ?? ""}</p><FoundingMemberBadge sellerId={product.sellerId} compact /></div>
+            <div className="flex flex-wrap items-center gap-2"><p className="text-[13px] text-soft">{product.shop ?? ""}</p><FoundingMemberBadge sellerId={product.sellerId} compact /></div>
             <DistanceLabel content={product} />
           </div>
           <span className="shrink-0 text-[16px] font-semibold">{formatListingPrice(product)}</span>
@@ -198,14 +198,14 @@ function FeaturedEventCard({ event }) {
   const seller = sellers[event.sellerId];
 
   return (
-    <button type="button" onClick={() => navigate(`/event/${event.id}`)} className="w-full overflow-hidden rounded-lg border border-[#E6E6E6] text-left">
+    <button type="button" onClick={() => navigate(`/event/${event.id}`)} className="w-full overflow-hidden rounded-lg border border-line text-left">
       <img src={promotedContentImage({ event })} alt={event.title} className="h-[180px] w-full object-cover" />
       <div className="flex flex-col gap-1 p-3">
         <h3 className="text-[16px] font-semibold">{event.title}</h3>
-        <p className="text-[13px] text-brand">{seller?.name}</p>
+        <p className="text-[13px] text-identity">{seller?.name}</p>
         <DistanceLabel content={event} />
-        <p className="text-[12px] text-[#828282]">{formatEventDate(event.date)} • {formatEventTime(event.startTime)} – {formatEventTime(event.endTime)}</p>
-        <p className="text-[12px] text-[#828282]">{formatLocation(event)}</p>
+        <p className="text-[12px] text-soft">{formatEventDate(event.date)} • {formatEventTime(event.startTime)} – {formatEventTime(event.endTime)}</p>
+        <p className="text-[12px] text-soft">{formatLocation(event)}</p>
         <EventAttendanceCount eventId={event.id} />
       </div>
     </button>
@@ -218,14 +218,14 @@ function FeaturedStoreCard({ store }) {
   const following = isFollowing(store.id);
 
   return (
-    <article className="flex items-center gap-3 rounded-lg border border-[#E6E6E6] p-3">
+    <article className="flex items-center gap-3 rounded-lg border border-line p-3">
       <button type="button" onClick={() => navigate(`/seller/${store.id}`)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
         <img src={store.avatar} alt={store.name} className="h-16 w-16 shrink-0 rounded-full object-cover" />
         <span className="min-w-0">
           <span className="flex flex-wrap items-center gap-2"><span className="truncate text-[16px] font-semibold">{store.name}</span><OfficialBadge accountId={store.id} /><FoundingMemberBadge sellerId={store.id} compact /></span>
-          <span className="block text-[13px] text-[#828282]">{STORE_CATEGORIES[store.id] ?? "Local store"}</span>
+          <span className="block text-[13px] text-soft">{STORE_CATEGORIES[store.id] ?? "Local store"}</span>
           <DistanceLabel content={store} className="mt-1 block" />
-          <span className="mt-1 block text-[12px] text-[#828282]"><span className="text-brand">★</span> {Number.isFinite(Number(store.rating)) ? Number(store.rating).toFixed(1) : "New"} ({Number(store.reviewCount) || 0})</span>
+          <span className="mt-1 block text-[12px] text-soft"><span className="text-brand">★</span> {Number.isFinite(Number(store.rating)) ? Number(store.rating).toFixed(1) : "New"} ({Number(store.reviewCount) || 0})</span>
         </span>
       </button>
       <button type="button" onClick={() => toggleFollow(store.id)} className={`shrink-0 rounded-lg px-3 py-2 text-[12px] font-medium ${following ? "border border-brand text-brand" : "bg-brand text-white"}`}>

@@ -32,7 +32,6 @@ import LocationAutocomplete from "../components/LocationAutocomplete";
 import { formatLocation, friendlyLocation } from "../data/locations";
 import { SaveButton, SaveToast, useSaveFeedback } from "../components/SaveFeedback";
 import { contentTimestamp } from "../utils/feedRanking";
-import { formatRelativeTime } from "../utils/relativeTime";
 import BusinessLinks from "../components/BusinessLinks";
 
 export default function ShopHome() {
@@ -259,7 +258,7 @@ export default function ShopHome() {
 
             {/* Profile Info */}
             <div className="px-4 -mt-8 relative z-10">
-              <div className="bg-white rounded-lg p-4 shadow-sm">
+              <div className="bg-surface rounded-lg p-4 shadow-sm">
                 <div className="flex items-start gap-3">
                   <img
                     src={sellerProfile.avatar}
@@ -271,7 +270,7 @@ export default function ShopHome() {
                       <input
                         value={storeName}
                         onChange={(e) => setStoreName(e.target.value)}
-                        className="text-[20px] font-semibold w-full outline-none border-b border-[#E6E6E6] pb-1"
+                        className="text-[20px] font-semibold w-full outline-none border-b border-line pb-1"
                       />
                     ) : (
                       <h1 className="flex items-center gap-1.5 text-[20px] font-semibold">{storeName}<OfficialBadge accountId={seller?.id ?? user?.id} /></h1>
@@ -280,7 +279,7 @@ export default function ShopHome() {
                     {isEditing ? (
                       <LocationAutocomplete label="Store location" value={location} location={locationDetails} onChange={(value) => { setLocationDetails(value); setLocation(friendlyLocation(value)); }} placeholder="Search neighborhood, city, or postal code" />
                     ) : !officialAccount && (
-                      <p className="flex items-center gap-1 text-[13px] text-[#828282]"><OutlineIcon name="location" size={14} />{formatLocation(locationDetails) || location}</p>
+                      <p className="flex items-center gap-1 text-[13px] text-soft"><OutlineIcon name="location" size={14} />{formatLocation(locationDetails) || location}</p>
                     )}
                     <FulfillmentType methods={fulfillmentMethods} />
                   </div>
@@ -290,7 +289,7 @@ export default function ShopHome() {
                   <textarea
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="text-[14px] mt-3 leading-[140%] w-full outline-none border border-[#E6E6E6] rounded-lg p-2 resize-none"
+                    className="text-[14px] mt-3 leading-[140%] w-full outline-none border border-line rounded-lg p-2 resize-none"
                     rows={3}
                   />
                 ) : (
@@ -298,7 +297,7 @@ export default function ShopHome() {
                 )}
 
                 {isEditing && (
-                  <div className="mt-4 rounded-lg border border-[#E6E6E6] p-3">
+                  <div className="mt-4 rounded-lg border border-line p-3">
                     <div className="mb-2 text-[14px] font-medium">Accepted Payment Methods</div>
                     {[{ id: "cash", label: "Cash" }, { id: "etransfer", label: "E-Transfer" }, { id: "creditdebit", label: "Credit / Debit" }].map((method) => (
                       <label key={method.id} className="flex items-center gap-3 py-1.5 text-[14px]">
@@ -311,7 +310,7 @@ export default function ShopHome() {
                         {method.label}
                       </label>
                     ))}
-                    <div className="mt-3 border-t border-[#E6E6E6] pt-3">
+                    <div className="mt-3 border-t border-line pt-3">
                       <div className="mb-2 text-[14px] font-medium">Fulfillment Preferences</div>
                       {[{ id: "pickup", label: "Pickup" }, { id: "delivery", label: "Delivery" }].map((method) => (
                         <label key={method.id} className="flex items-center gap-3 py-1.5 text-[14px]">
@@ -326,14 +325,14 @@ export default function ShopHome() {
                       ))}
                       {fulfillmentMethods.includes("delivery") && (
                         <div className="mt-2 flex gap-2">
-                          <label className="flex-1 text-[12px] text-[#828282]">Delivery fee<input type="number" min="0" step="0.01" value={deliveryFee} onChange={(event) => setDeliveryFee(event.target.value)} className="mt-1 w-full rounded-lg border border-[#E6E6E6] px-2 py-2 text-[14px] text-black outline-none focus:border-brand" /></label>
-                          <label className="flex-1 text-[12px] text-[#828282]">Radius (km)<input type="number" min="0" value={deliveryRadius} onChange={(event) => setDeliveryRadius(event.target.value)} className="mt-1 w-full rounded-lg border border-[#E6E6E6] px-2 py-2 text-[14px] text-black outline-none focus:border-brand" /></label>
+                          <label className="flex-1 text-[12px] text-soft">Delivery fee<input type="number" min="0" step="0.01" value={deliveryFee} onChange={(event) => setDeliveryFee(event.target.value)} className="mt-1 w-full rounded-lg border border-line px-2 py-2 text-[14px] text-ink outline-none focus:border-brand" /></label>
+                          <label className="flex-1 text-[12px] text-soft">Radius (km)<input type="number" min="0" value={deliveryRadius} onChange={(event) => setDeliveryRadius(event.target.value)} className="mt-1 w-full rounded-lg border border-line px-2 py-2 text-[14px] text-ink outline-none focus:border-brand" /></label>
                         </div>
                       )}
                       {fulfillmentMethods.includes("pickup") && (
                         <div className="mt-2 flex flex-col gap-2">
-                          <label className="text-[12px] text-[#828282]">Pickup Location<input value={pickupLocation} onChange={(event) => setPickupLocation(event.target.value)} className="mt-1 w-full rounded-lg border border-[#E6E6E6] px-2 py-2 text-[14px] text-black outline-none focus:border-brand" /></label>
-                          <label className="text-[12px] text-[#828282]">Pickup Notes<input value={pickupNotes} onChange={(event) => setPickupNotes(event.target.value)} placeholder="Optional pickup instructions" className="mt-1 w-full rounded-lg border border-[#E6E6E6] px-2 py-2 text-[14px] text-black outline-none focus:border-brand" /></label>
+                          <label className="text-[12px] text-soft">Pickup Location<input value={pickupLocation} onChange={(event) => setPickupLocation(event.target.value)} className="mt-1 w-full rounded-lg border border-line px-2 py-2 text-[14px] text-ink outline-none focus:border-brand" /></label>
+                          <label className="text-[12px] text-soft">Pickup Notes<input value={pickupNotes} onChange={(event) => setPickupNotes(event.target.value)} placeholder="Optional pickup instructions" className="mt-1 w-full rounded-lg border border-line px-2 py-2 text-[14px] text-ink outline-none focus:border-brand" /></label>
                         </div>
                       )}
                     </div>
@@ -361,12 +360,12 @@ export default function ShopHome() {
                   </div>
                   <button
                     onClick={() => navigate("/my-shop/reviews")}
-                    className="text-[14px] text-[#828282] hover:text-brand"
+                    className="text-[14px] text-soft hover:text-brand"
                   >
                     ({localSellerRating.count} reviews)
                   </button>
-                  <span className="text-[14px] text-[#828282]">•</span>
-                  <span className="text-[14px] text-[#828282]">{getFollowerCount(profileSellerId)} followers</span>
+                  <span className="text-[14px] text-soft">•</span>
+                  <span className="text-[14px] text-soft">{getFollowerCount(profileSellerId)} followers</span>
                 </div>
 
                 {/* Action Buttons */}
@@ -379,7 +378,7 @@ export default function ShopHome() {
                     />
                     <button
                       onClick={handleCancelEdit}
-                      className="flex-1 border border-[#B2B2B2] text-black py-2.5 rounded-lg text-[14px] font-medium"
+                      className="flex-1 border border-line-strong text-ink py-2.5 rounded-lg text-[14px] font-medium"
                     >
                       Cancel
                     </button>
@@ -413,19 +412,19 @@ export default function ShopHome() {
                   <button
                     key={item.label}
                     onClick={() => navigate("/my-shop/orders")}
-                    className="flex-1 rounded-lg border border-[#E6E6E6] py-3 flex flex-col items-center gap-1"
+                    className="flex-1 rounded-lg border border-line py-3 flex flex-col items-center gap-1"
                   >
-                    <span className="text-[20px] font-semibold text-brand">
+                    <span className="text-[20px] font-semibold text-identity">
                       {item.count}
                     </span>
-                    <span className="text-[12px] text-[#828282]">{item.label}</span>
+                    <span className="text-[12px] text-soft">{item.label}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             <div className="mt-4">
-              <div className="sticky top-0 z-20 border-y border-[#E6E6E6] bg-white">
+              <div className="sticky top-0 z-20 border-y border-line bg-surface">
                 <div className="flex">
                   {tabs.map((tab, index) => (
                     <button
@@ -433,7 +432,7 @@ export default function ShopHome() {
                       type="button"
                       onClick={() => handleTabChange(index)}
                       className={`relative flex-1 py-3 text-[14px] font-semibold ${
-                        activeTab === index ? "text-brand" : "text-black/40"
+                        activeTab === index ? "text-brand" : "text-ink/40"
                       }`}
                     >
                       {tab}
@@ -472,7 +471,7 @@ function FulfillmentType({ methods = [] }) {
   const delivery = methods.includes("delivery");
   if (!pickup && !delivery) return null;
   const label = pickup && delivery ? "Pickup & Delivery" : pickup ? "Pickup Only" : "Delivery Available";
-  return <p className="mt-1 flex items-center gap-1 text-[13px] text-[#4F4F4F]"><OutlineIcon name={delivery && !pickup ? "sales" : "home"} size={15} />{label}</p>;
+  return <p className="mt-1 flex items-center gap-1 text-[13px] text-body"><OutlineIcon name={delivery && !pickup ? "sales" : "home"} size={15} />{label}</p>;
 }
 
 function PaymentMethodsList({ methods }) {
@@ -482,9 +481,9 @@ function PaymentMethodsList({ methods }) {
     methods.includes("creditdebit") && "Credit / Debit",
   ].filter(Boolean);
   return (
-    <div className="mt-4 rounded-lg bg-[#F5FFF6] p-3">
-      <div className="text-[12px] font-medium text-brand">Accepted Payment Methods</div>
-      {labels.length > 0 && <div className="mt-1 text-[13px] text-[#4F4F4F]">{labels.join(" · ")}</div>}
+    <div className="mt-4 rounded-lg bg-brand-soft p-3">
+      <div className="text-[12px] font-medium text-soft">Accepted Payment Methods</div>
+      {labels.length > 0 && <div className="mt-1 text-[13px] text-body">{labels.join(" · ")}</div>}
     </div>
   );
 }
@@ -494,7 +493,7 @@ function ShopTabPanel({ children }) {
 }
 
 function ShopEmptyTab({ children }) {
-  return <div className="py-10 text-center text-[14px] text-[#828282]">{children}</div>;
+  return <div className="py-10 text-center text-[14px] text-soft">{children}</div>;
 }
 
 function groupListingsByCategory(products) {
@@ -517,52 +516,72 @@ function ShopListingsTab({ sellerId, products, lowStockProducts, outOfStockProdu
       {products.length === 0 ? <ShopEmptyTab>No listings yet. Create your first listing to start selling on Grolo.</ShopEmptyTab> : categoryGroups.map(([category, categoryProducts]) => {
         const { subcategories, ungrouped } = groupListingsBySubcategory(categoryProducts);
         const renderRow = (items) => <div className="flex gap-3 overflow-x-auto no-scrollbar pb-2">{items.map((product) => <SellerListingCard key={product.id} product={product} hasOrderHistory={hasOrderHistory(product)} onDelete={onDelete} />)}</div>;
-        return <section key={category} className="mb-5 last:mb-0"><button type="button" onClick={() => navigate(`/seller/${encodeURIComponent(sellerId)}/category/${encodeURIComponent(category)}`)} className="mb-3 flex w-full items-center justify-between text-left"><h2 className="text-[16px] font-semibold">{category} ({categoryProducts.length})</h2><span aria-hidden="true" className="text-[20px] text-[#828282]">›</span></button>{subcategories.map((group) => <div key={group.name} className="mb-3"><h3 className="mb-2 text-[14px] font-semibold text-[#4F5B51]">{group.name} ({group.products.length})</h3>{renderRow(group.products)}</div>)}{ungrouped.length > 0 && renderRow(ungrouped)}</section>;
+        return <section key={category} className="mb-5 last:mb-0"><button type="button" onClick={() => navigate(`/seller/${encodeURIComponent(sellerId)}/category/${encodeURIComponent(category)}`)} className="mb-3 flex w-full items-center justify-between text-left"><h2 className="text-[16px] font-semibold">{category} ({categoryProducts.length})</h2><span aria-hidden="true" className="text-[20px] text-soft">›</span></button>{subcategories.map((group) => <div key={group.name} className="mb-3"><h3 className="mb-2 text-[14px] font-semibold text-body">{group.name} ({group.products.length})</h3>{renderRow(group.products)}</div>)}{ungrouped.length > 0 && renderRow(ungrouped)}</section>;
       })}
-      {lowStockProducts.length > 0 && <section className="mt-6 border-t border-black/5 pt-4"><h2 className="mb-3 text-[18px] font-semibold">Low Stock</h2><p className="mb-3 text-[13px] text-[#9A6700]">These listings have five or fewer items remaining.</p><div className="flex gap-3 overflow-x-auto no-scrollbar pb-2">{lowStockProducts.map((product) => <SellerListingCard key={product.id} product={product} hasOrderHistory={hasOrderHistory(product)} onDelete={onDelete} />)}</div></section>}
+      {lowStockProducts.length > 0 && <section className="mt-6 border-t border-black/5 pt-4"><h2 className="mb-3 text-[18px] font-semibold">Low Stock</h2><p className="mb-3 text-[13px] text-warning-ink">These listings have five or fewer items remaining.</p><div className="flex gap-3 overflow-x-auto no-scrollbar pb-2">{lowStockProducts.map((product) => <SellerListingCard key={product.id} product={product} hasOrderHistory={hasOrderHistory(product)} onDelete={onDelete} />)}</div></section>}
       {unavailableServiceProducts.length > 0 && <section className="mt-6 border-t border-black/5 pt-4"><h2 className="mb-3 text-[18px] font-semibold">Unavailable Services</h2><div className="flex gap-3 overflow-x-auto no-scrollbar pb-2">{unavailableServiceProducts.map((product) => <SellerListingCard key={product.id} product={product} hasOrderHistory={hasOrderHistory(product)} onDelete={onDelete} />)}</div></section>}
-      {outOfStockProducts.length > 0 && <section className="mt-6 border-t border-black/5 pt-4"><button type="button" onClick={() => navigate(`/seller/${encodeURIComponent(sellerId)}/category/Out%20of%20Stock`)} className="mb-3 flex w-full items-center justify-between text-left"><h2 className="text-[18px] font-semibold">Out of Stock ({outOfStockProducts.length})</h2><span aria-hidden="true" className="text-[20px] text-[#828282]">›</span></button><div className="flex gap-3 overflow-x-auto no-scrollbar pb-2">{outOfStockProducts.map((product) => <SellerListingCard key={product.id} product={product} hasOrderHistory={hasOrderHistory(product)} onDelete={onDelete} />)}</div></section>}
-      {archivedProducts.length > 0 && <section className="mt-6 border-t border-black/5 pt-4"><h2 className="mb-3 text-[18px] font-semibold">Archived Listings</h2><p className="mb-3 text-[13px] text-[#828282]">Listings with previous orders are retained here for historical records.</p><div className="flex gap-3 overflow-x-auto no-scrollbar pb-2">{archivedProducts.map((product) => <SellerListingCard key={product.id} product={product} archived onRestore={onRestore} onPermanentDelete={onPermanentDelete} />)}</div></section>}
+      {outOfStockProducts.length > 0 && <section className="mt-6 border-t border-black/5 pt-4"><button type="button" onClick={() => navigate(`/seller/${encodeURIComponent(sellerId)}/category/Out%20of%20Stock`)} className="mb-3 flex w-full items-center justify-between text-left"><h2 className="text-[18px] font-semibold">Out of Stock ({outOfStockProducts.length})</h2><span aria-hidden="true" className="text-[20px] text-soft">›</span></button><div className="flex gap-3 overflow-x-auto no-scrollbar pb-2">{outOfStockProducts.map((product) => <SellerListingCard key={product.id} product={product} hasOrderHistory={hasOrderHistory(product)} onDelete={onDelete} />)}</div></section>}
+      {archivedProducts.length > 0 && <section className="mt-6 border-t border-black/5 pt-4"><h2 className="mb-3 text-[18px] font-semibold">Archived Listings</h2><p className="mb-3 text-[13px] text-soft">Listings with previous orders are retained here for historical records.</p><div className="flex gap-3 overflow-x-auto no-scrollbar pb-2">{archivedProducts.map((product) => <SellerListingCard key={product.id} product={product} archived onRestore={onRestore} onPermanentDelete={onPermanentDelete} />)}</div></section>}
     </ShopTabPanel>
   );
 }
 
 function getPostMedia(post) {
-  if (post.media?.length) return post.media.map((item) => typeof item === "string" ? item : item.url).filter(Boolean);
-  if (post.images?.length) return post.images.filter(Boolean);
-  return post.image ? [post.image] : [];
-}
-
-function formatPostTimestamp(post) {
-  const relative = formatRelativeTime(post.createdAt);
-  if (relative) return relative;
-  if (typeof post.time === "string") {
-    const trimmed = post.time.trim();
-    if (trimmed === "Just now") return trimmed;
-    if (/^\d+[mhdw](?: ago)?$/.test(trimmed)) return trimmed.endsWith(" ago") ? trimmed : `${trimmed} ago`;
-    if (/^\d+mo(?: ago)?$/.test(trimmed)) return trimmed.endsWith(" ago") ? trimmed : `${trimmed} ago`;
-  }
-  return "";
+  const media = post.media?.length
+    ? post.media.map((item) => typeof item === "string" ? item : item.url).filter(Boolean)
+    : post.images?.length ? post.images.filter(Boolean) : post.image ? [post.image] : [];
+  const images = media.filter((url) => /\.(png|jpe?g|gif|webp|avif)(\?.*)?$/i.test(url) || url.startsWith("data:image/"));
+  return images.length ? images : media;
 }
 
 function ShopPostsTab({ posts, getPostEngagement, navigate, onEdit, onDelete, onCreate }) {
+  const [menuPostId, setMenuPostId] = useState(null);
+  const postItems = posts.map((post) => ({ post, media: getPostMedia(post) }));
   return (
     <ShopTabPanel>
       <div className="mb-3 flex items-center justify-between"><h2 className="text-[18px] font-semibold">Posts</h2><button type="button" onClick={onCreate} className="text-[14px] font-medium text-brand">+ New Post</button></div>
-      {posts.length === 0 ? <ShopEmptyTab>No posts yet. Share an update with your community.</ShopEmptyTab> : <div className="flex w-full min-w-0 flex-col gap-4">{posts.map((post) => {
-        const engagement = getPostEngagement(post);
-        const media = getPostMedia(post);
-        return <article key={post.id} onClick={() => navigate(`/post/${post.id}`)} className="relative w-full cursor-pointer rounded-lg border border-[#E6E6E6] p-3 text-left transition-colors hover:bg-[#F5FFF6]">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2"><img src={post.avatar} alt={post.name} className="h-8 w-8 shrink-0 rounded-full object-cover" /><div className="min-w-0"><p className="flex items-center gap-1 truncate text-[14px] font-semibold">{post.name}<OfficialBadge accountId={post.sellerId ?? post.authorId} /></p><p className="text-[12px] text-[#828282]">{formatPostTimestamp(post)}</p></div></div>
-            <div className="relative shrink-0">
-
-            </div>
-          </div>
-          {media.length > 0 && <div className={`mt-3 grid gap-2 ${media.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>{media.map((image, index) => <img key={`${image}-${index}`} src={image} alt="" className="aspect-square w-full rounded-lg object-cover" />)}</div>}<p className="whitespace-pre-wrap mt-3 text-[14px] leading-[140%]">{post.body}</p>
-          <div className="mt-3 flex items-center gap-4 text-[13px] text-[#5D6D64]" aria-label="Post engagement"><span>❤️ {engagement.likes}</span><span>💬 {engagement.comments}</span><span>↗️ {engagement.shares}</span></div>
-        </article>;
-      })}</div>}
+      {menuPostId && <button type="button" aria-hidden="true" tabIndex={-1} onClick={() => setMenuPostId(null)} className="fixed inset-0 z-10 cursor-default" />}
+      {postItems.length === 0 ? <ShopEmptyTab>No posts yet. Share an update with your community.</ShopEmptyTab> : (
+        <div className="grid w-full min-w-0 grid-cols-3 gap-1">
+          {postItems.map(({ post, media }) => {
+            const engagement = getPostEngagement(post);
+            const menuOpen = menuPostId === post.id;
+            return (
+              <div key={post.id} className="group relative aspect-square overflow-hidden rounded-sm bg-subtle">
+                <button type="button" onClick={() => navigate(`/post/${post.id}`)} className="block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+                  {media.length > 0 ? (
+                    <img src={media[0]} alt={post.body || post.name || "Post"} className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105 group-active:scale-105" loading="lazy" />
+                  ) : (
+                    <div className="flex h-full w-full flex-col justify-between bg-brand-soft p-2">
+                      <span className="text-[10px] font-semibold uppercase tracking-wide text-brand">Text post</span>
+                      <p className="line-clamp-3 text-[11px] leading-snug text-body">{post.body || post.name || "Community update"}</p>
+                    </div>
+                  )}
+                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 to-transparent px-1.5 pb-1.5 pt-6 text-[10px] font-medium text-white">
+                    <span>❤️ {engagement.likes}</span>
+                    <span>💬 {engagement.comments}</span>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Post options"
+                  aria-expanded={menuOpen}
+                  onClick={() => setMenuPostId(menuOpen ? null : post.id)}
+                  className="absolute right-1 top-1 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-black/50 text-[13px] font-bold leading-none text-white"
+                >
+                  ⋯
+                </button>
+                {menuOpen && (
+                  <div className="absolute right-1 top-8 z-20 w-28 overflow-hidden rounded-lg border border-line bg-surface shadow-md">
+                    <button type="button" onClick={() => { setMenuPostId(null); onEdit(post); }} className="block w-full px-3 py-2 text-left text-[13px] font-medium hover:bg-brand-soft">Edit</button>
+                    <button type="button" onClick={() => { setMenuPostId(null); onDelete(post.id); }} className="block w-full px-3 py-2 text-left text-[13px] font-medium text-red-500 hover:bg-red-50">Delete</button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
     </ShopTabPanel>
   );
 }
@@ -571,7 +590,7 @@ function ShopEventsTab({ events, navigate, onEdit, onDelete }) {
   return (
     <ShopTabPanel>
       <div className="mb-3 flex items-center justify-between"><h2 className="text-[18px] font-semibold">Events</h2><button type="button" onClick={() => navigate("/create-event")} className="text-[14px] font-medium text-brand">+ New Event</button></div>
-      {events.length === 0 ? <ShopEmptyTab>No events yet. Host your first community event.</ShopEmptyTab> : <div className="flex w-full min-w-0 flex-col gap-4">{events.map((event) => <div key={event.id} className="rounded-lg border border-[#E6E6E6] p-3"><div className="flex gap-3"><img src={event.image} alt={event.title} className="h-16 w-16 shrink-0 rounded-lg object-cover" /><div className="min-w-0 flex-1"><p className="text-[14px] font-semibold">{event.title}</p><p className="text-[12px] text-brand">{event.type}</p><p className="text-[12px] text-[#828282]">{formatEventDate(event.date)} · {formatEventTime(event.startTime)} – {formatEventTime(event.endTime)}</p><p className="text-[12px] text-[#828282]">{formatLocation(event)}</p></div></div><div className="mt-3 flex gap-2"><button type="button" onClick={() => onEdit(event)} className="flex-1 rounded border border-brand py-1 text-[12px] font-medium text-brand">Edit</button><button type="button" onClick={() => onDelete(event.id)} className="flex-1 rounded border border-red-500 py-1 text-[12px] font-medium text-red-500">Delete</button></div></div>)}</div>}
+      {events.length === 0 ? <ShopEmptyTab>No events yet. Host your first community event.</ShopEmptyTab> : <div className="flex w-full min-w-0 flex-col gap-4">{events.map((event) => <div key={event.id} className="rounded-lg border border-line p-3"><div className="flex gap-3"><img src={event.image} alt={event.title} className="h-16 w-16 shrink-0 rounded-lg object-cover" /><div className="min-w-0 flex-1"><p className="text-[14px] font-semibold">{event.title}</p><p className="text-[12px] text-soft">{event.type}</p><p className="text-[12px] text-soft">{formatEventDate(event.date)} · {formatEventTime(event.startTime)} – {formatEventTime(event.endTime)}</p><p className="text-[12px] text-soft">{formatLocation(event)}</p></div></div><div className="mt-3 flex gap-2"><button type="button" onClick={() => onEdit(event)} className="flex-1 rounded border border-brand py-1 text-[12px] font-medium text-brand">Edit</button><button type="button" onClick={() => onDelete(event.id)} className="flex-1 rounded border border-red-500 py-1 text-[12px] font-medium text-red-500">Delete</button></div></div>)}</div>}
     </ShopTabPanel>
   );
 }
@@ -586,7 +605,7 @@ function ShopRegrowsTab({ products, posts, events, isRegrown }) {
   return (
     <ShopTabPanel>
       <h2 className="mb-3 text-[18px] font-semibold">Regrows</h2>
-      {items.length === 0 ? <ShopEmptyTab>No regrows yet. Regrown community content will appear here.</ShopEmptyTab> : <div className="grid w-full min-w-0 grid-cols-2 gap-3">{items.map((item) => <div key={item.id} className="rounded-lg border border-[#E6E6E6] p-2">{item.image ? <img src={item.image} alt="" className="aspect-square w-full rounded object-cover" /> : <div className="flex aspect-square items-center justify-center rounded bg-[#F5FFF6] text-brand">Community</div>}<span className="mt-2 block text-[12px] font-medium text-brand">{item.type}</span><p className="mt-1 line-clamp-2 text-[14px]">{item.title}</p></div>)}</div>}
+      {items.length === 0 ? <ShopEmptyTab>No regrows yet. Regrown community content will appear here.</ShopEmptyTab> : <div className="grid w-full min-w-0 grid-cols-2 gap-3">{items.map((item) => <div key={item.id} className="rounded-lg border border-line p-2">{item.image ? <img src={item.image} alt="" className="aspect-square w-full rounded object-cover" /> : <div className="flex aspect-square items-center justify-center rounded bg-brand-soft text-brand">Community</div>}<span className="mt-2 block text-[12px] font-medium text-brand">{item.type}</span><p className="mt-1 line-clamp-2 text-[14px]">{item.title}</p></div>)}</div>}
     </ShopTabPanel>
   );
 }

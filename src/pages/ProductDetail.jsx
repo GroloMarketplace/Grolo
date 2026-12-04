@@ -120,7 +120,7 @@ export default function ProductDetail() {
     return (
       <MobileScreenLayout>
         <Header onBack={() => navigate(-1)} />
-        <div className="p-6 text-center text-[14px] text-[#757575]">Listing unavailable.</div>
+        <div className="p-6 text-center text-[14px] text-soft">Listing unavailable.</div>
       </MobileScreenLayout>
     );
   }
@@ -161,7 +161,7 @@ export default function ProductDetail() {
             </h1>
             <div className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex w-fit items-center rounded-lg bg-[#CFF7D3] text-[#02542D] text-[16px] px-2 py-2">
+                <span className="inline-flex w-fit items-center rounded-lg bg-positive-soft text-positive-ink text-[16px] px-2 py-2">
                   {product.tag ?? "Tag"}
                 </span>
                 <TradeBadge listing={product} />
@@ -177,10 +177,10 @@ export default function ProductDetail() {
               <div className="flex flex-wrap items-baseline gap-3">
                 {hasDiscount ? (
                   <>
-                    <span className="text-[24px] font-bold text-brand">${discountedPrice.toFixed(2)}</span>
-                    <span className="text-[16px] text-[#757575] line-through">${originalPrice.toFixed(2)}</span>
+                    <span className="text-[24px] font-bold text-price">${discountedPrice.toFixed(2)}</span>
+                    <span className="text-[16px] text-soft line-through">${originalPrice.toFixed(2)}</span>
                   </>
-                ) : isService ? <span className="text-[24px] font-bold text-brand">{formatListingPrice(product)}</span> : <>
+                ) : isService ? <span className="text-[24px] font-bold text-price">{formatListingPrice(product)}</span> : <>
                   <span className="text-[24px] font-bold">$</span>
                   <span className="text-[48px] font-bold leading-none">{Math.floor(Number(product.price) || 0)}</span>
                 </>}
@@ -189,14 +189,14 @@ export default function ProductDetail() {
                 <button
                   type="button"
                   onClick={handleMessageSeller}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-brand bg-white py-3 text-[16px] font-medium text-brand transition-colors hover:bg-[#F5FFF6]"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-brand bg-surface py-3 text-[16px] font-medium text-brand transition-colors hover:bg-brand-soft"
                 >
                   Message Seller
                 </button>
               )}
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 text-[16px] text-[#757575]">
+          <div className="flex flex-wrap items-center gap-2 text-[16px] text-soft">
             {seller ? (
               <>
                 <button
@@ -218,7 +218,7 @@ export default function ProductDetail() {
           <FoundingMemberBadge sellerId={seller?.id} foundingMember={sellerProfile?.foundingMember} />
           <CompactReputationHeader snapshot={reputationSnapshot} audience="seller" className="mt-3" />
           {reputationSnapshot?.sellerStatus && <TrustMetricSummary metrics={reputationSnapshot.sellerStatus.metrics} audience="seller" memberSince={sellerProfile?.createdAt} storeCreatedAt={sellerProfile?.storeOpenedAt} compact />}
-          {vacationMode && <div className="rounded-lg border border-[#D9D9D9] bg-[#F5FFF6] p-3 text-[14px] text-[#4F4F4F]">This store is temporarily not accepting orders.{sellerProfile.vacationMessage && <div className="mt-1 whitespace-pre-wrap text-[13px] text-[#828282]">{sellerProfile.vacationMessage}</div>}</div>}
+          {vacationMode && <div className="rounded-lg border border-line bg-brand-soft p-3 text-[14px] text-body">This store is temporarily not accepting orders.{sellerProfile.vacationMessage && <div className="mt-1 whitespace-pre-wrap text-[13px] text-soft">{sellerProfile.vacationMessage}</div>}</div>}
           <PaymentMethodsList paymentSettings={sellerPaymentMethods} />
           {!isService && <FulfillmentInfo paymentSettings={sellerPaymentMethods} />}
           <button
@@ -234,7 +234,7 @@ export default function ProductDetail() {
         </div>
 
         {isService ? (
-          <div className="flex flex-col gap-2 rounded-lg border border-[#E6E6E6] p-4 text-[14px] text-[#4F4F4F]">
+          <div className="flex flex-col gap-2 rounded-lg border border-line p-4 text-[14px] text-body">
             <span><strong>Service Area:</strong> {formatLocation(product.serviceArea || product.location) || "Contact provider"}</span>
             {product.serviceAreaType === "radius" && product.serviceAreaRadius != null && <span><strong>Service Radius:</strong> {product.serviceAreaRadius} km from the selected location</span>}
             <span><strong>Service Status:</strong> {product.serviceStatus ?? product.service_status ?? "Accepting New Clients"}</span>
@@ -245,36 +245,36 @@ export default function ProductDetail() {
           </div>
         ) : (
           <>
-            {variants.length > 0 && <div className="flex flex-col gap-2 rounded-lg border border-[#E6E6E6] p-4">
+            {variants.length > 0 && <div className="flex flex-col gap-2 rounded-lg border border-line p-4">
               <span className="text-[16px] font-semibold">Choose an option</span>
               <div className="flex flex-col gap-2">
-                {variants.map((variant) => <button key={variant.name} type="button" onClick={() => { setSelectedVariant(variant); setVariantError(""); }} className={`flex items-center justify-between rounded-lg border px-3 py-3 text-left ${selectedVariant?.name === variant.name ? "border-brand bg-[#F5FFF6]" : "border-[#E6E6E6]"}`}><span className="text-[14px] font-medium">{variant.name}</span><span className="text-[14px] text-brand">${Number(variant.price).toFixed(2)}</span></button>)}
+                {variants.map((variant) => <button key={variant.name} type="button" onClick={() => { setSelectedVariant(variant); setVariantError(""); }} className={`flex items-center justify-between rounded-lg border px-3 py-3 text-left ${selectedVariant?.name === variant.name ? "border-brand bg-brand-soft" : "border-line"}`}><span className="text-[14px] font-medium">{variant.name}</span><span className="text-[14px] text-price">${Number(variant.price).toFixed(2)}</span></button>)}
               </div>
-              {variantError && <p role="alert" className="text-[13px] text-[#B42318]">{variantError}</p>}
+              {variantError && <p role="alert" className="text-[13px] text-danger-ink">{variantError}</p>}
             </div>}
             <div className="flex flex-col gap-4">
-              {inventoryTracked ? <span className="text-[14px] text-[#757575]">Listing Inventory: {available}</span> : <span className="text-[14px] text-[#757575]">Availability: {availableForOrders ? "Available" : "Unavailable"}</span>}
+              {inventoryTracked ? <span className="text-[14px] text-soft">Listing Inventory: {available}</span> : <span className="text-[14px] text-soft">Availability: {availableForOrders ? "Available" : "Unavailable"}</span>}
               {!soldOut && <div className="flex flex-col gap-2">
                 <label className="text-[16px]">Quantity</label>
-                <div className="h-10 flex items-center justify-between rounded-lg border border-[#D9D9D9] px-4">
+                <div className="h-10 flex items-center justify-between rounded-lg border border-line px-4">
                   <button type="button" aria-label="Decrease quantity" onClick={() => setQuantity((value) => Math.max(1, value - 1))} disabled={quantity === 1} className="text-[20px] disabled:opacity-40">−</button>
                   <span className="text-[16px]">{quantity}</span>
                   <button type="button" aria-label="Increase quantity" onClick={() => setQuantity((value) => Math.min(available, value + 1))} disabled={quantity >= available} className="text-[20px] text-brand disabled:opacity-40">+</button>
                 </div>
               </div>}
             </div>
-            {soldOut ? <div className="w-full rounded-lg bg-[#E6E6E6] text-[#757575] text-center text-[16px] py-3">Sold Out</div> : vacationMode ? <div className="w-full rounded-lg bg-[#E6E6E6] text-[#757575] text-center text-[16px] py-3">Orders Paused</div> : <button type="button" onClick={() => { if (variants.length > 0 && !selectedVariant) { setVariantError("Choose an option before adding this item to your cart."); return; } addToCart(product, quantity, undefined, selectedVariant); }} className="w-full rounded-lg bg-brand text-[#F5F5F5] text-[16px] py-3 border border-[#B2B2B2]">Add to Cart</button>}
+            {soldOut ? <div className="w-full rounded-lg bg-line text-soft text-center text-[16px] py-3">Sold Out</div> : vacationMode ? <div className="w-full rounded-lg bg-line text-soft text-center text-[16px] py-3">Orders Paused</div> : <button type="button" onClick={() => { if (variants.length > 0 && !selectedVariant) { setVariantError("Choose an option before adding this item to your cart."); return; } addToCart(product, quantity, undefined, selectedVariant); }} className="w-full rounded-lg bg-brand text-[#F5F5F5] text-[16px] py-3 border border-line-strong">Add to Cart</button>}
           </>
         )}
 
         {product.availableForTrade && seller && (
-          <div className="rounded-lg border border-[#D9D9D9] bg-white p-4 flex flex-col gap-3">
+          <div className="rounded-lg border border-line bg-surface p-4 flex flex-col gap-3">
             <div className="flex items-center gap-2 text-[16px] font-semibold text-brand">
               <OutlineIcon name="trade" size={18} className="text-brand" />
               <span>Trade Availability</span>
             </div>
-            <p className="text-[14px] text-[#4F4F4F]">This seller is open to trade offers.</p>
-            <div className="text-[14px] text-[#4F4F4F]">
+            <p className="text-[14px] text-body">This seller is open to trade offers.</p>
+            <div className="text-[14px] text-body">
               <div className="font-medium">Looking For:</div>
               <div className="mt-1 whitespace-pre-wrap">{tradePreferences || "Open to offers"}</div>
             </div>
@@ -297,7 +297,7 @@ export default function ProductDetail() {
           </div>
         )}
 
-        <div className="rounded-lg border border-[#D9D9D9] p-4 flex flex-col gap-2">
+        <div className="rounded-lg border border-line p-4 flex flex-col gap-2">
           <button
             className="flex items-center justify-between w-full"
             onClick={() => setOpen((o) => !o)}
@@ -308,11 +308,11 @@ export default function ProductDetail() {
               height="20"
               viewBox="0 0 20 20"
               fill="none"
-              className={open ? "" : "rotate-180"}
+              className={`text-ink ${open ? "" : "rotate-180"}`}
             >
               <path
                 d="M15 12.5 10 7.5 5 12.5"
-                stroke="#1E1E1E"
+                stroke="currentColor"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -353,7 +353,7 @@ export default function ProductDetail() {
           {productReviewList.slice(0, 3).map((review) => (
             <div
               key={review.id}
-              className="rounded-lg border border-[#D9D9D9] p-6 flex flex-col gap-6"
+              className="rounded-lg border border-line p-6 flex flex-col gap-6"
             >
               <StarRating rating={review.rating} size={20} />
               <div className="flex flex-col gap-1">
@@ -378,10 +378,10 @@ export default function ProductDetail() {
                   className="w-10 h-10 rounded-full object-cover"
                 />
                 <div className="flex flex-col gap-0.5">
-                  <div className="text-[16px] font-semibold text-[#757575]">
+                  <div className="text-[16px] font-semibold text-soft">
                     {review.reviewer}
                   </div>
-                  <div className="text-[16px] text-[#B3B3B3]">
+                  <div className="text-[16px] text-faint">
                     {review.date}
                   </div>
                 </div>
@@ -389,7 +389,7 @@ export default function ProductDetail() {
             </div>
           ))}
           {productReviewList.length === 0 && (
-            <p className="text-[16px] text-[#828282]">No reviews yet</p>
+            <p className="text-[16px] text-soft">No reviews yet</p>
           )}
         </div>
       </div>
@@ -415,10 +415,10 @@ function PaymentMethodsList({ paymentSettings }) {
   const methods = (paymentSettings.methods ?? []).filter((method) => methodLabels[method]);
 
   return (
-    <div className="rounded-lg bg-[#F5FFF6] p-3">
-      <div className="text-[12px] font-medium text-brand">Accepted Payment Methods</div>
+    <div className="rounded-lg bg-brand-soft p-3">
+      <div className="text-[12px] font-medium text-soft">Accepted Payment Methods</div>
       {methods.map((method) => (
-        <div key={method} className="mt-1 text-[13px] text-[#4F4F4F]">• {methodLabels[method]}</div>
+        <div key={method} className="mt-1 text-[13px] text-body">• {methodLabels[method]}</div>
       ))}
     </div>
   );
@@ -433,9 +433,9 @@ function FulfillmentInfo({ paymentSettings }) {
       : "Pickup Only";
 
   return (
-    <div className="rounded-lg bg-[#F5FFF6] p-3">
-      <div className="text-[12px] font-medium text-brand">Fulfillment</div>
-      <div className="mt-1 flex items-center gap-1 text-[13px] text-[#4F4F4F]"><OutlineIcon name="home" size={15} className="text-brand" /> {label}</div>
+    <div className="rounded-lg bg-brand-soft p-3">
+      <div className="text-[12px] font-medium text-soft">Fulfillment</div>
+      <div className="mt-1 flex items-center gap-1 text-[13px] text-body"><OutlineIcon name="home" size={15} className="text-brand" /> {label}</div>
     </div>
   );
 }

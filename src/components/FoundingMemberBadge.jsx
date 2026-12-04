@@ -28,11 +28,11 @@ export default function FoundingMemberBadge({ sellerId, ownerId = sellerId, foun
   };
 
   if (iconOnly) {
-    return <button type="button" aria-label="Open Founding Member details" title="Founding Member • 2026" onClick={openFoundingMember} className="group inline-flex shrink-0 items-center rounded-md border border-[#E7C66A] bg-[#FFF9E6] px-1.5 py-0.5 leading-none transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6F5B1A]"><FounderIcon compact={compact} /><span aria-hidden="true" className="text-[14px] text-[#6F5B1A] opacity-60">›</span></button>;
+    return <button type="button" aria-label="Open Founding Member details" title="Founding Member • 2026" onClick={openFoundingMember} className="group inline-flex shrink-0 items-center rounded-md border border-warning-ink/50 bg-warning-soft px-1.5 py-0.5 leading-none transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning-ink"><FounderIcon compact={compact} /><span aria-hidden="true" className="text-[14px] text-warning-ink opacity-60">›</span></button>;
   }
 
   return (
-    <button type="button" aria-label="Learn more about Founding Member • 2026 status" onClick={openFoundingMember} className={`group inline-flex max-w-full min-w-0 items-center gap-1 rounded-md border border-[#E7C66A] bg-[#FFF9E6] px-1.5 py-0.5 text-left font-medium text-[#6F5B1A] transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6F5B1A] ${compact ? "text-[10px]" : "text-[11px]"}`}>
+    <button type="button" aria-label="Learn more about Founding Member • 2026 status" onClick={openFoundingMember} className={`group inline-flex max-w-full min-w-0 items-center gap-1 rounded-md border border-warning-ink/50 bg-warning-soft px-1.5 py-0.5 text-left font-medium text-warning-ink transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning-ink ${compact ? "text-[10px]" : "text-[11px]"}`}>
       <FounderIcon compact={compact} />
       <span className="min-w-0 break-words group-hover:underline">Founding Member • 2026</span>
       <span aria-hidden="true" className="text-[14px] opacity-60">›</span>

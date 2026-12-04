@@ -37,10 +37,10 @@ export default function StoreCategory() {
       <div className="flex-1 overflow-y-auto no-scrollbar px-4 py-4">
         <div className="mb-4 flex items-center justify-between">
           <h1 className="text-[20px] font-semibold">{category}</h1>
-          <span className="text-[13px] text-[#828282]">{categoryListings.length} listings</span>
+          <span className="text-[13px] text-soft">{categoryListings.length} listings</span>
         </div>
         {categoryListings.length === 0 ? (
-          <div className="rounded-lg border border-[#E6E6E6] px-4 py-8 text-center text-[14px] text-[#828282]">No listings found in this category.</div>
+          <div className="rounded-lg border border-line px-4 py-8 text-center text-[14px] text-soft">No listings found in this category.</div>
         ) : (
           <div className="grid w-full min-w-0 grid-cols-2 gap-3">
             {categoryListings.map((product) => (

@@ -34,7 +34,7 @@ export default function ProductReviews() {
       <Header title="Reviews" onBack={() => navigate(-1)} />
       <div className="overflow-y-auto flex-1 no-scrollbar">
         {/* Overview */}
-        <div className="p-4 border-b border-[#E6E6E6]">
+        <div className="p-4 border-b border-line">
           {product && (
             <div className="flex items-center gap-3 mb-4">
               <img
@@ -44,15 +44,15 @@ export default function ProductReviews() {
               />
               <div className="flex-1">
                 <div className="text-[14px] font-medium">{product.name}</div>
-                <div className="text-[12px] text-[#828282]">{product.shop}</div>
+                <div className="text-[12px] text-soft">{product.shop}</div>
               </div>
             </div>
           )}
           <div className="flex items-center gap-3">
-            <div className="text-[32px] font-semibold text-brand">{average}</div>
+            <div className="text-[32px] font-semibold text-identity">{average}</div>
             <div>
               <StarRating rating={average} />
-              <div className="text-[12px] text-[#828282] mt-1">
+              <div className="text-[12px] text-soft mt-1">
                 ({count} Reviews)
               </div>
             </div>
@@ -68,13 +68,13 @@ export default function ProductReviews() {
         </div>
 
         {/* Filters */}
-        <div className="flex gap-2 px-4 py-3 border-b border-[#E6E6E6] overflow-x-auto no-scrollbar">
+        <div className="flex gap-2 px-4 py-3 border-b border-line overflow-x-auto no-scrollbar">
           {filters.map((f) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
               className={`px-3 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap ${
-                filter === f ? "bg-brand text-white" : "bg-[#F5F5F5] text-black"
+                filter === f ? "bg-brand text-white" : "bg-subtle text-ink"
               }`}
             >
               {f}
@@ -83,8 +83,8 @@ export default function ProductReviews() {
         </div>
 
         {/* Sorting */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[#E6E6E6]">
-          <span className="text-[12px] text-[#828282]">Sort by:</span>
+        <div className="flex items-center justify-between px-4 py-3 border-b border-line">
+          <span className="text-[12px] text-soft">Sort by:</span>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
@@ -104,7 +104,7 @@ export default function ProductReviews() {
             <ReviewCard key={review.id} review={review} />
           ))}
           {visibleReviews.length === 0 && (
-            <div className="px-4 py-8 text-center text-[14px] text-[#828282]">
+            <div className="px-4 py-8 text-center text-[14px] text-soft">
               No reviews yet
             </div>
           )}
@@ -116,7 +116,7 @@ export default function ProductReviews() {
 
 export function ReviewCard({ review }) {
   return (
-    <div className="p-4 border-b border-[#E6E6E6]">
+    <div className="p-4 border-b border-line">
       <div className="flex items-start gap-3">
         <img
           src={review.avatar}
@@ -129,7 +129,7 @@ export function ReviewCard({ review }) {
               <span className="text-[14px] font-semibold">{review.reviewer}</span>
               <StarRating rating={review.rating} />
             </div>
-            <span className="text-[12px] text-[#828282]">{review.date}</span>
+            <span className="text-[12px] text-soft">{review.date}</span>
           </div>
 
           <p className="whitespace-pre-wrap text-[14px] mt-2 leading-[140%]">{review.text}</p>

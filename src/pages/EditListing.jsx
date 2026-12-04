@@ -10,16 +10,16 @@ import { useListings } from "../context/ListingContext";
 function VariantEditor({ variants, onChange }) {
   const updateVariant = (index, field, value) => onChange(variants.map((variant, variantIndex) => variantIndex === index ? { ...variant, [field]: value } : variant));
   return (
-    <div className="mb-4 rounded-lg border border-[#E6E6E6] p-3">
+    <div className="mb-4 rounded-lg border border-line p-3">
       <div className="flex items-center justify-between gap-3">
-        <div><p className="text-[14px] font-medium">Variants <span className="font-normal text-[#828282]">(optional)</span></p><p className="mt-1 text-[12px] text-[#828282]">Offer package sizes or options with their own prices.</p></div>
+        <div><p className="text-[14px] font-medium">Variants <span className="font-normal text-soft">(optional)</span></p><p className="mt-1 text-[12px] text-soft">Offer package sizes or options with their own prices.</p></div>
         <button type="button" onClick={() => onChange([...variants, { name: "", price: "" }])} className="shrink-0 text-[13px] font-medium text-brand">Add variant</button>
       </div>
       {variants.length > 0 && <div className="mt-3 flex flex-col gap-2">
         {variants.map((variant, index) => <div key={`variant-${index}`} className="flex items-end gap-2">
-          <label className="min-w-0 flex-1"><span className="mb-1 block text-[12px] text-[#828282]">Option Name</span><input value={variant.name} onChange={(event) => updateVariant(index, "name", event.target.value)} placeholder="e.g. Half Dozen" className="w-full rounded-lg border border-[#E6E6E6] px-3 py-2 text-[14px] outline-none focus:border-brand" /></label>
-          <label className="w-28"><span className="mb-1 block text-[12px] text-[#828282]">Price</span><input type="number" min="0.01" step="0.01" value={variant.price} onChange={(event) => updateVariant(index, "price", event.target.value)} placeholder="0.00" className="w-full rounded-lg border border-[#E6E6E6] px-3 py-2 text-[14px] outline-none focus:border-brand" /></label>
-          <button type="button" aria-label={`Remove variant ${index + 1}`} onClick={() => onChange(variants.filter((_, variantIndex) => variantIndex !== index))} className="h-9 px-2 text-[18px] text-[#B42318]">×</button>
+          <label className="min-w-0 flex-1"><span className="mb-1 block text-[12px] text-soft">Option Name</span><input value={variant.name} onChange={(event) => updateVariant(index, "name", event.target.value)} placeholder="e.g. Half Dozen" className="w-full rounded-lg border border-line px-3 py-2 text-[14px] outline-none focus:border-brand" /></label>
+          <label className="w-28"><span className="mb-1 block text-[12px] text-soft">Price</span><input type="number" min="0.01" step="0.01" value={variant.price} onChange={(event) => updateVariant(index, "price", event.target.value)} placeholder="0.00" className="w-full rounded-lg border border-line px-3 py-2 text-[14px] outline-none focus:border-brand" /></label>
+          <button type="button" aria-label={`Remove variant ${index + 1}`} onClick={() => onChange(variants.filter((_, variantIndex) => variantIndex !== index))} className="h-9 px-2 text-[18px] text-danger-ink">×</button>
         </div>)}
       </div>}
     </div>
@@ -139,7 +139,7 @@ export default function EditListing() {
     return (
       <MobileScreenLayout>
         <Header title="Edit Listing" onBack={() => navigate("/shop")} />
-        <div className="flex flex-1 items-center justify-center px-6 text-center text-[14px] text-[#828282]">Loading listing…</div>
+        <div className="flex flex-1 items-center justify-center px-6 text-center text-[14px] text-soft">Loading listing…</div>
       </MobileScreenLayout>
     );
   }
@@ -156,7 +156,7 @@ export default function EditListing() {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full p-3 border border-[#E6E6E6] rounded-lg text-[14px] outline-none"
+            className="w-full p-3 border border-line rounded-lg text-[14px] outline-none"
           />
         </div>
 
@@ -164,14 +164,14 @@ export default function EditListing() {
         <div className="mb-4">
           <label className="text-[14px] font-semibold mb-2 block">Price</label>
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[14px] text-[#828282]">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[14px] text-soft">
               $
             </span>
             <input
               type={category === "Services" ? "text" : "number"}
               value={price}
               onChange={(e) => setPrice(category === "Services" ? e.target.value : parseFloat(e.target.value))}
-              className="w-full p-3 pl-8 border border-[#E6E6E6] rounded-lg text-[14px] outline-none"
+              className="w-full p-3 pl-8 border border-line rounded-lg text-[14px] outline-none"
               step="0.01"
             />
           </div>
@@ -180,13 +180,13 @@ export default function EditListing() {
         {category !== "Services" && <>
           {variants.length === 0 && <div className="mb-4">
             <label className="text-[14px] font-semibold mb-2 block">Quantity Available</label>
-            <input type="number" value={quantityAvailable} onChange={(e) => setQuantityAvailable(e.target.value === "" ? "" : Number(e.target.value))} className="w-full p-3 border border-[#E6E6E6] rounded-lg text-[14px] outline-none" min="0" step="1" required />
+            <input type="number" value={quantityAvailable} onChange={(e) => setQuantityAvailable(e.target.value === "" ? "" : Number(e.target.value))} className="w-full p-3 border border-line rounded-lg text-[14px] outline-none" min="0" step="1" required />
           </div>}
           <VariantEditor variants={variants} onChange={setVariants} />
-          {variants.length > 0 && <div className="mb-4 rounded-lg border border-[#E6E6E6] p-3">
+          {variants.length > 0 && <div className="mb-4 rounded-lg border border-line p-3">
             <p className="text-[14px] font-medium">Availability</p>
             <label className="mt-2 flex items-center gap-3 text-[14px]"><input type="checkbox" checked={availableForOrders} onChange={(event) => setAvailableForOrders(event.target.checked)} /> Available for Orders</label>
-            <p className="mt-1 text-[12px] text-[#828282]">Inventory tracking is disabled for variant listings.</p>
+            <p className="mt-1 text-[12px] text-soft">Inventory tracking is disabled for variant listings.</p>
           </div>}
         </>}
 
@@ -196,7 +196,7 @@ export default function EditListing() {
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full h-24 p-3 border border-[#E6E6E6] rounded-lg text-[14px] outline-none resize-none"
+            className="w-full h-24 p-3 border border-line rounded-lg text-[14px] outline-none resize-none"
           />
         </div>
 
@@ -206,7 +206,7 @@ export default function EditListing() {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full p-3 border border-[#E6E6E6] rounded-lg text-[14px] outline-none"
+            className="w-full p-3 border border-line rounded-lg text-[14px] outline-none"
           >
             <option value="" disabled>Select category</option>
             <option value="Garden">Garden</option>
@@ -224,7 +224,7 @@ export default function EditListing() {
               type="text"
               value={customCategory}
               onChange={(e) => setCustomCategory(e.target.value)}
-              className="w-full p-3 border border-[#E6E6E6] rounded-lg text-[14px] outline-none"
+              className="w-full p-3 border border-line rounded-lg text-[14px] outline-none"
               placeholder="Enter a category"
               required
             />
@@ -232,13 +232,13 @@ export default function EditListing() {
         )}
         {category && category !== "Other" && (
           <div className="mb-4">
-            <label className="text-[14px] font-semibold mb-2 block">Subcategory <span className="font-normal text-[#828282]">(optional)</span></label>
+            <label className="text-[14px] font-semibold mb-2 block">Subcategory <span className="font-normal text-soft">(optional)</span></label>
             <input
               type="text"
               value={subcategory}
               onChange={(e) => setSubcategory(e.target.value)}
               maxLength={50}
-              className="w-full p-3 border border-[#E6E6E6] rounded-lg text-[14px] outline-none"
+              className="w-full p-3 border border-line rounded-lg text-[14px] outline-none"
               placeholder="e.g. Pottery Mugs"
             />
           </div>
@@ -248,14 +248,14 @@ export default function EditListing() {
           <select
             value={category === "Services" ? serviceStatus : listingStatus}
             onChange={(event) => category === "Services" ? setServiceStatus(event.target.value) : setListingStatus(event.target.value)}
-            className="w-full p-3 border border-[#E6E6E6] rounded-lg text-[14px] outline-none"
+            className="w-full p-3 border border-line rounded-lg text-[14px] outline-none"
           >
             {(category === "Services"
               ? ["Accepting New Clients", "Temporarily Not Accepting New Clients", "Archived"]
               : ["Available", "Archived"]
             ).map((option) => <option key={option} value={option}>{option}</option>)}
           </select>
-          <p className="mt-1 text-[12px] text-[#828282]">
+          <p className="mt-1 text-[12px] text-soft">
             {category === "Services"
               ? serviceStatus === "Archived" ? "Hidden from marketplace and seller profiles." : serviceStatus === "Temporarily Not Accepting New Clients" ? "Visible, but not accepting new work." : "Visible and accepting inquiries."
               : listingStatus === "Archived" ? "Hidden from marketplace, profiles, and search." : "Visible, searchable, and available for purchase."
@@ -264,7 +264,7 @@ export default function EditListing() {
         </div>
 
         {/* Trade */}
-        <div className="rounded-lg border border-[#E6E6E6] p-3 mb-4">
+        <div className="rounded-lg border border-line p-3 mb-4">
           <label className="flex items-center gap-3 text-[14px] font-medium">
             <input
               type="checkbox"
@@ -281,7 +281,7 @@ export default function EditListing() {
                 type="text"
                 value={desiredTradeItems}
                 onChange={(e) => setDesiredTradeItems(e.target.value)}
-                className="w-full rounded-lg border border-[#E6E6E6] px-4 py-3 text-[14px] outline-none focus:border-brand"
+                className="w-full rounded-lg border border-line px-4 py-3 text-[14px] outline-none focus:border-brand"
                 placeholder="e.g. Tomatoes, herbs, honey"
               />
             </div>
@@ -292,10 +292,10 @@ export default function EditListing() {
         <div className="mb-4">
           {category === "Services" ? <>
             <LocationAutocomplete label="Service Area" value={serviceArea} locations={serviceLocations} multiple onChange={(values) => { const primary = values[0] ?? null; setServiceLocations(values); setLocationDetails(primary); setServiceArea(values.map((value) => formatLocation(value) || friendlyLocation(value)).join(", ")); setLocation(formatLocation(primary) || friendlyLocation(primary)); }} placeholder="Search a city or neighbourhood, then add more" required />
-            <label className="mt-3 block text-[14px] font-medium">Optional Service Radius (km)<input type="number" min="0" max="500" value={serviceAreaRadius} onChange={(event) => setServiceAreaRadius(event.target.value)} placeholder="e.g. 25" className="mt-2 w-full rounded-lg border border-[#E6E6E6] p-3 text-[14px] outline-none" /></label>
+            <label className="mt-3 block text-[14px] font-medium">Optional Service Radius (km)<input type="number" min="0" max="500" value={serviceAreaRadius} onChange={(event) => setServiceAreaRadius(event.target.value)} placeholder="e.g. 25" className="mt-2 w-full rounded-lg border border-line p-3 text-[14px] outline-none" /></label>
           </> : <>
             <label className="text-[14px] font-semibold mb-2 block">Location</label>
-            <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} className="w-full p-3 border border-[#E6E6E6] rounded-lg text-[14px] outline-none" />
+            <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} className="w-full p-3 border border-line rounded-lg text-[14px] outline-none" />
           </>}
         </div>
 
@@ -308,7 +308,7 @@ export default function EditListing() {
         <div className="flex gap-3">
           <button
             onClick={handleCancel}
-            className="flex-1 py-3 rounded-lg text-[14px] font-medium border border-[#E6E6E6]"
+            className="flex-1 py-3 rounded-lg text-[14px] font-medium border border-line"
           >
             Cancel
           </button>

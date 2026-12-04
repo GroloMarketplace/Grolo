@@ -18,7 +18,7 @@ function TextField({ label, type = "text", value, onChange, placeholder, require
   return (
     <div>
       <label className="mb-2 block text-[14px] font-medium">{label}</label>
-      <input type={type} value={value} onChange={onChange} placeholder={placeholder} required={required} min={type === "number" ? "0" : undefined} step={type === "number" ? "0.01" : undefined} className="w-full rounded-lg border border-[#E6E6E6] px-4 py-3 focus:border-brand focus:outline-none" />
+      <input type={type} value={value} onChange={onChange} placeholder={placeholder} required={required} min={type === "number" ? "0" : undefined} step={type === "number" ? "0.01" : undefined} className="w-full rounded-lg border border-line px-4 py-3 focus:border-brand focus:outline-none" />
     </div>
   );
 }
@@ -27,7 +27,7 @@ function SelectField({ label, value, onChange, options, required }) {
   return (
     <div>
       <label className="mb-2 block text-[14px] font-medium">{label}</label>
-      <select value={value} onChange={onChange} required={required} className="w-full rounded-lg border border-[#E6E6E6] px-4 py-3 focus:border-brand focus:outline-none">
+      <select value={value} onChange={onChange} required={required} className="w-full rounded-lg border border-line px-4 py-3 focus:border-brand focus:outline-none">
         <option value="">Select {label.toLowerCase()}</option>
         {options.map((option) => { const optionValue = typeof option === "string" ? option : option.value; const optionLabel = typeof option === "string" ? option : option.label; return <option key={optionValue} value={optionValue}>{optionLabel}</option>; })}
       </select>
@@ -38,16 +38,16 @@ function SelectField({ label, value, onChange, options, required }) {
 function VariantEditor({ variants, onChange }) {
   const updateVariant = (index, field, value) => onChange(variants.map((variant, variantIndex) => variantIndex === index ? { ...variant, [field]: value } : variant));
   return (
-    <div className="rounded-lg border border-[#E6E6E6] p-3">
+    <div className="rounded-lg border border-line p-3">
       <div className="flex items-center justify-between gap-3">
-        <div><p className="text-[14px] font-medium">Variants <span className="font-normal text-[#828282]">(optional)</span></p><p className="mt-1 text-[12px] text-[#828282]">Offer package sizes or options with their own prices.</p></div>
+        <div><p className="text-[14px] font-medium">Variants <span className="font-normal text-soft">(optional)</span></p><p className="mt-1 text-[12px] text-soft">Offer package sizes or options with their own prices.</p></div>
         <button type="button" onClick={() => onChange([...variants, { name: "", price: "" }])} className="shrink-0 text-[13px] font-medium text-brand">Add variant</button>
       </div>
       {variants.length > 0 && <div className="mt-3 flex flex-col gap-2">
         {variants.map((variant, index) => <div key={`variant-${index}`} className="flex items-end gap-2">
-          <label className="min-w-0 flex-1"><span className="mb-1 block text-[12px] text-[#828282]">Option Name</span><input value={variant.name} onChange={(event) => updateVariant(index, "name", event.target.value)} placeholder="e.g. Half Dozen" className="w-full rounded-lg border border-[#E6E6E6] px-3 py-2 text-[14px] outline-none focus:border-brand" /></label>
-          <label className="w-28"><span className="mb-1 block text-[12px] text-[#828282]">Price</span><input type="number" min="0.01" step="0.01" value={variant.price} onChange={(event) => updateVariant(index, "price", event.target.value)} placeholder="0.00" className="w-full rounded-lg border border-[#E6E6E6] px-3 py-2 text-[14px] outline-none focus:border-brand" /></label>
-          <button type="button" aria-label={`Remove variant ${index + 1}`} onClick={() => onChange(variants.filter((_, variantIndex) => variantIndex !== index))} className="h-9 px-2 text-[18px] text-[#B42318]">×</button>
+          <label className="min-w-0 flex-1"><span className="mb-1 block text-[12px] text-soft">Option Name</span><input value={variant.name} onChange={(event) => updateVariant(index, "name", event.target.value)} placeholder="e.g. Half Dozen" className="w-full rounded-lg border border-line px-3 py-2 text-[14px] outline-none focus:border-brand" /></label>
+          <label className="w-28"><span className="mb-1 block text-[12px] text-soft">Price</span><input type="number" min="0.01" step="0.01" value={variant.price} onChange={(event) => updateVariant(index, "price", event.target.value)} placeholder="0.00" className="w-full rounded-lg border border-line px-3 py-2 text-[14px] outline-none focus:border-brand" /></label>
+          <button type="button" aria-label={`Remove variant ${index + 1}`} onClick={() => onChange(variants.filter((_, variantIndex) => variantIndex !== index))} className="h-9 px-2 text-[18px] text-danger-ink">×</button>
         </div>)}
       </div>}
     </div>
@@ -234,11 +234,11 @@ export default function CreateListing() {
       <div className="min-h-0 flex-1 overflow-y-auto no-scrollbar pb-24">
         <form onSubmit={handleSubmit} className="flex flex-col gap-6 px-4 py-6 pb-8">
           {draftChoice === null && (
-            <div className="rounded-lg border border-[#DCEBE0] bg-[#F5FFF6] p-4">
+            <div className="rounded-lg border border-brand/30 bg-brand-soft p-4">
               <p className="text-[14px] font-semibold">Continue your unfinished draft?</p>
               <div className="mt-3 flex gap-2">
                 <button type="button" onClick={() => setDraftChoice("resume")} className="flex-1 rounded-lg bg-brand py-2 text-[13px] font-medium text-white">Resume Draft</button>
-                <button type="button" onClick={() => { clearLocalDraft(draftKey); setDraftChoice("discard"); }} className="flex-1 rounded-lg border border-[#E6E6E6] py-2 text-[13px] font-medium">Discard Draft</button>
+                <button type="button" onClick={() => { clearLocalDraft(draftKey); setDraftChoice("discard"); }} className="flex-1 rounded-lg border border-line py-2 text-[13px] font-medium">Discard Draft</button>
               </div>
             </div>
           )}
@@ -249,7 +249,7 @@ export default function CreateListing() {
               type="text"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
+              className="w-full px-4 py-3 rounded-lg border border-line focus:outline-none focus:border-brand"
               placeholder="Enter listing title"
               required
             />
@@ -260,7 +260,7 @@ export default function CreateListing() {
             <select
               value={formData.category}
               onChange={updateField("category")}
-              className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
+              className="w-full px-4 py-3 rounded-lg border border-line focus:outline-none focus:border-brand"
               required
             >
               <option value="">Select category</option>
@@ -280,7 +280,7 @@ export default function CreateListing() {
                 type="text"
                 value={formData.customCategory}
                 onChange={updateField("customCategory")}
-                className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
+                className="w-full px-4 py-3 rounded-lg border border-line focus:outline-none focus:border-brand"
                 placeholder="Enter a category"
                 required
               />
@@ -289,13 +289,13 @@ export default function CreateListing() {
 
           {formData.category && formData.category !== "Other" && (
             <div>
-              <label className="block text-[14px] font-medium mb-2">Subcategory <span className="font-normal text-[#828282]">(optional)</span></label>
+              <label className="block text-[14px] font-medium mb-2">Subcategory <span className="font-normal text-soft">(optional)</span></label>
               <input
                 type="text"
                 value={formData.subcategory}
                 onChange={updateField("subcategory")}
                 maxLength={50}
-                className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand"
+                className="w-full px-4 py-3 rounded-lg border border-line focus:outline-none focus:border-brand"
                 placeholder="e.g. Pottery Mugs"
               />
             </div>
@@ -309,9 +309,9 @@ export default function CreateListing() {
               <SelectField label="Service Area Type" value={formData.serviceAreaType} onChange={(event) => { const type = event.target.value; setFormData((current) => ({ ...current, serviceAreaType: type, serviceArea: type === "nationwide" ? "Canada" : type === "province" ? current.serviceProvince : current.serviceArea, serviceLocations: type === "province" || type === "nationwide" ? [] : current.serviceLocations })); }} options={["city", "cities", "radius", "province", "nationwide"].map((type) => ({ value: type, label: { city: "City", cities: "Multiple Cities", radius: "Radius Based", province: "Province", nationwide: "Nationwide" }[type] }))} required />
               {(formData.serviceAreaType === "city" || formData.serviceAreaType === "cities" || formData.serviceAreaType === "radius") && <LocationAutocomplete label={formData.serviceAreaType === "radius" ? "Radius Origin" : "Service Area"} value={formData.serviceArea} locations={formData.serviceLocations} multiple={formData.serviceAreaType === "cities"} onChange={(values) => { const selected = Array.isArray(values) ? values : [values].filter(Boolean); const primary = selected[0] ?? null; setFormData((current) => ({ ...current, serviceLocations: selected, locationDetails: primary, serviceArea: selected.map((value) => formatLocation(value) || friendlyLocation(value)).join(", "), location: formatLocation(primary) || friendlyLocation(primary) })); }} placeholder="Search any city, town, address, or postal code" required />}
               {formData.serviceAreaType === "province" && <SelectField label="Province" value={formData.serviceProvince} onChange={(event) => setFormData((current) => ({ ...current, serviceProvince: event.target.value, serviceArea: event.target.value }))} options={CANADIAN_PROVINCES} required />}
-              {formData.serviceAreaType === "nationwide" && <p className="rounded-lg bg-[#F1F8F2] p-3 text-[13px] text-[#315D47]">This service is available across Canada.</p>}
+              {formData.serviceAreaType === "nationwide" && <p className="rounded-lg bg-brand-soft p-3 text-[13px] text-brand">This service is available across Canada.</p>}
               {formData.serviceAreaType === "radius" && <TextField label="Service Radius (km)" type="number" value={formData.serviceAreaRadius} onChange={updateField("serviceAreaRadius")} placeholder="e.g. 25" required />}
-              <p className="-mt-4 text-[12px] text-[#828282]">Search locations anywhere in Canada, including small towns, rural communities, addresses, and postal codes.</p>
+              <p className="-mt-4 text-[12px] text-soft">Search locations anywhere in Canada, including small towns, rural communities, addresses, and postal codes.</p>
               <SelectField label="Service Status" value={formData.serviceStatus} onChange={updateField("serviceStatus")} options={["Accepting New Clients", "Limited Availability", "Waitlist Available", "Temporarily Not Accepting New Clients", "Archived"]} required />
               <SelectField label="Availability" value={formData.availability} onChange={updateField("availability")} options={["Weekdays", "Weekends", "Evenings", "By Appointment", "Flexible"]} required />
               <TextField label="Years of Experience" value={formData.yearsOfExperience} onChange={updateField("yearsOfExperience")} placeholder="e.g. 5 Years" />
@@ -326,13 +326,13 @@ export default function CreateListing() {
                 variants={formData.variants}
                 onChange={(variants) => setFormData((current) => ({ ...current, variants }))}
               />
-              {formData.variants.length > 0 && <div className="mt-3 rounded-lg border border-[#E6E6E6] p-3">
+              {formData.variants.length > 0 && <div className="mt-3 rounded-lg border border-line p-3">
                 <p className="text-[14px] font-medium">Availability</p>
                 <label className="mt-2 flex items-center gap-3 text-[14px]">
                   <input type="checkbox" checked={formData.availableForOrders} onChange={(event) => setFormData((current) => ({ ...current, availableForOrders: event.target.checked }))} />
                   Available for Orders
                 </label>
-                <p className="mt-1 text-[12px] text-[#828282]">Variant listings use seller-managed availability; inventory tracking is disabled.</p>
+                <p className="mt-1 text-[12px] text-soft">Variant listings use seller-managed availability; inventory tracking is disabled.</p>
               </div>}
             </>
           )}
@@ -342,7 +342,7 @@ export default function CreateListing() {
             <textarea
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              className="w-full px-4 py-3 rounded-lg border border-[#E6E6E6] focus:outline-none focus:border-brand resize-none"
+              className="w-full px-4 py-3 rounded-lg border border-line focus:outline-none focus:border-brand resize-none"
               rows="4"
               placeholder={isService ? "What do you offer?\nWho do you serve?\nWhat makes your service unique?\nAny certifications or special training?" : "Describe your listing..."}
               required
@@ -351,7 +351,7 @@ export default function CreateListing() {
 
           {!isService && <LocationAutocomplete label="Location" value={formData.location} location={formData.locationDetails} onChange={(value) => setFormData((current) => ({ ...current, locationDetails: value, location: friendlyLocation(value) }))} required />}
 
-          <div className="rounded-lg border border-[#E6E6E6] p-3">
+          <div className="rounded-lg border border-line p-3">
             <label className="flex items-center gap-3 text-[14px] font-medium">
               <input
                 type="checkbox"
@@ -368,7 +368,7 @@ export default function CreateListing() {
                   type="text"
                   value={formData.desiredTradeItems}
                   onChange={(e) => setFormData({ ...formData, desiredTradeItems: e.target.value })}
-                  className="w-full rounded-lg border border-[#E6E6E6] px-4 py-3 focus:border-brand focus:outline-none"
+                  className="w-full rounded-lg border border-line px-4 py-3 focus:border-brand focus:outline-none"
                   placeholder="e.g. Tomatoes, herbs, honey"
                   required
                 />

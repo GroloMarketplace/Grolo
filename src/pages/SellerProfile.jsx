@@ -163,7 +163,7 @@ export default function SellerProfile() {
     <MobileScreenLayout>
       <Header onBack={() => navigate(-1)} shareButton={<ShareProfileButton onClick={() => setIsShareModalOpen(true)} />} right={<TrustSafetyActions contentType="user" contentId={seller.id} reportedUserId={seller.id} blockUserId={seller.id} compact />} />
       <div ref={pageScrollRef} className="overflow-y-auto flex-1 no-scrollbar">
-        {sellerProfile.vacationMode && <div className="mx-4 mt-4 mb-4 rounded-lg border border-[#F5A623] bg-[#FFF4E5] p-3"><div className="text-[14px] font-semibold text-[#8A4B08]">🟠 Store Temporarily Closed</div><p className="mt-1 whitespace-pre-wrap text-[13px] text-[#8A4B08]">{sellerProfile.vacationMessage || "This seller is currently not accepting orders."}</p>{sellerProfile.returnDate && <p className="mt-1 text-[12px] text-[#8A4B08]">Returning {new Date(`${sellerProfile.returnDate}T00:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</p>}</div>}
+        {sellerProfile.vacationMode && <div className="mx-4 mt-4 mb-4 rounded-lg border border-[#F5A623] bg-warning-soft p-3"><div className="text-[14px] font-semibold text-[#8A4B08]">🟠 Store Temporarily Closed</div><p className="mt-1 whitespace-pre-wrap text-[13px] text-[#8A4B08]">{sellerProfile.vacationMessage || "This seller is currently not accepting orders."}</p>{sellerProfile.returnDate && <p className="mt-1 text-[12px] text-[#8A4B08]">Returning {new Date(`${sellerProfile.returnDate}T00:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</p>}</div>}
         {/* Banner */}
         <div className="h-[136px] relative">
           <img
@@ -175,7 +175,7 @@ export default function SellerProfile() {
 
         {/* Profile Info */}
         <div className="px-4 -mt-8 relative z-10">
-          <div className="bg-white rounded-lg p-4 shadow-sm">
+          <div className="bg-surface rounded-lg p-4 shadow-sm">
             <div className="flex items-start gap-3">
               <img
                 src={sellerProfile.avatar}
@@ -187,7 +187,7 @@ export default function SellerProfile() {
 
                 {!isOfficialAccount(sellerProfile) && (
                   <>
-                    <p className="mt-0.5 flex items-center gap-1 text-[13px] text-[#828282]"><OutlineIcon name="location" size={14} />{formatLocation(sellerProfile)}</p>
+                    <p className="mt-0.5 flex items-center gap-1 text-[13px] text-soft"><OutlineIcon name="location" size={14} />{formatLocation(sellerProfile)}</p>
                     <DistanceLabel content={sellerProfile} accountId={seller.id} />
                   </>
                 )}
@@ -214,9 +214,9 @@ export default function SellerProfile() {
                 </svg>
                 <span className="text-[14px] font-semibold">{average}</span>
               </div>
-              <button type="button" onClick={() => navigate("/my-shop/reviews")} className="text-[14px] text-[#828282] hover:text-brand">({count} reviews)</button>
-              <span className="text-[14px] text-[#828282]">•</span>
-              <span className="flex items-center gap-1 text-[14px] text-[#828282]"><OutlineIcon name="users" size={14} />{getFollowerCount(profileSellerId)} followers</span>
+              <button type="button" onClick={() => navigate("/my-shop/reviews")} className="text-[14px] text-soft hover:text-brand">({count} reviews)</button>
+              <span className="text-[14px] text-soft">•</span>
+              <span className="flex items-center gap-1 text-[14px] text-soft"><OutlineIcon name="users" size={14} />{getFollowerCount(profileSellerId)} followers</span>
             </div>
 
             {/* Action Buttons */}
@@ -245,7 +245,7 @@ export default function SellerProfile() {
         </div>
 
         <div className="mt-4">
-          <div className="sticky top-0 z-20 border-y border-[#E6E6E6] bg-white">
+          <div className="sticky top-0 z-20 border-y border-line bg-surface">
             <div className="flex">
               {tabs.map((tab, index) => (
                 <button
@@ -253,7 +253,7 @@ export default function SellerProfile() {
                   type="button"
                   onClick={() => handleTabChange(index)}
                   className={`relative flex-1 py-3 text-[14px] font-semibold ${
-                    activeTab === index ? "text-brand" : "text-black/40"
+                    activeTab === index ? "text-brand" : "text-ink/40"
                   }`}
                 >
                   {tab}
@@ -287,17 +287,17 @@ function FulfillmentAvailability({ methods }) {
   const pickup = methods.includes("pickup");
   const delivery = methods.includes("delivery");
   const label = pickup && delivery ? "Pickup & Local Delivery" : pickup ? "Pickup Only" : "Delivery Only";
-  return <p className="mt-1 flex items-center gap-1 text-[14px] text-black"><span className="text-brand"><OutlineIcon name={delivery && !pickup ? "sales" : "home"} size={16} /></span> {label}</p>;
+  return <p className="mt-1 flex items-center gap-1 text-[14px] text-ink"><span className="text-brand"><OutlineIcon name={delivery && !pickup ? "sales" : "home"} size={16} /></span> {label}</p>;
 }
 
 function PaymentMethodsList({ paymentSettings }) {
   const { methods } = paymentSettings;
   return (
-    <div className="mt-3 rounded-lg bg-[#F5FFF6] p-3">
-      <div className="text-[12px] font-medium text-brand">Accepted Payment Methods</div>
-      {methods.includes("cash") && <div className="mt-1 text-[13px] text-[#4F4F4F]">Cash · Pay at pickup</div>}
-      {methods.includes("etransfer") && <div className="mt-1 text-[13px] text-[#4F4F4F]">E-Transfer Available</div>}
-      {methods.includes("creditdebit") && <div className="mt-1 text-[13px] text-[#4F4F4F]">Credit / Debit Accepted</div>}
+    <div className="mt-3 rounded-lg bg-brand-soft p-3">
+      <div className="text-[12px] font-medium text-soft">Accepted Payment Methods</div>
+      {methods.includes("cash") && <div className="mt-1 text-[13px] text-body">Cash · Pay at pickup</div>}
+      {methods.includes("etransfer") && <div className="mt-1 text-[13px] text-body">E-Transfer Available</div>}
+      {methods.includes("creditdebit") && <div className="mt-1 text-[13px] text-body">Credit / Debit Accepted</div>}
     </div>
   );
 }
@@ -307,7 +307,7 @@ function TabPanel({ children }) {
 }
 
 function EmptyTab({ children }) {
-  return <div className="py-10 text-center text-[14px] text-[#828282]">{children}</div>;
+  return <div className="py-10 text-center text-[14px] text-soft">{children}</div>;
 }
 
 function groupListingsByCategory(products) {
@@ -333,17 +333,17 @@ function ListingsTab({ sellerId, products, navigate }) {
       {unavailableServices.length > 0 && <ListingSection title="Unavailable Services" count={unavailableServices.length} products={unavailableServices} navigate={navigate} onCategory={() => navigate(`/seller/${encodeURIComponent(sellerId)}/category/Unavailable%20Services`)} />}
       {outOfStockProducts.length > 0 && (
         <section className="mt-6 border-t border-black/5 pt-4">
-          <button type="button" onClick={() => navigate(`/seller/${encodeURIComponent(sellerId)}/category/Out%20of%20Stock`)} className="mb-3 flex w-full items-center justify-between text-left"><h2 className="text-[16px] font-semibold">Out of Stock ({outOfStockProducts.length})</h2><span aria-hidden="true" className="text-[20px] text-[#828282]">›</span></button>
+          <button type="button" onClick={() => navigate(`/seller/${encodeURIComponent(sellerId)}/category/Out%20of%20Stock`)} className="mb-3 flex w-full items-center justify-between text-left"><h2 className="text-[16px] font-semibold">Out of Stock ({outOfStockProducts.length})</h2><span aria-hidden="true" className="text-[20px] text-soft">›</span></button>
           <div className="grid w-full min-w-0 grid-cols-2 gap-3">
             {outOfStockProducts.map((product) => (
-              <button key={product.id} type="button" onClick={() => navigate(`/product/${product.id}`)} className="rounded-lg border border-[#E6E6E6] p-3 text-left">
+              <button key={product.id} type="button" onClick={() => navigate(`/product/${product.id}`)} className="rounded-lg border border-line p-3 text-left">
                 <div className="relative">
                   <img src={product.image} alt={product.name} className="aspect-square w-full rounded-lg object-cover" />
-                  <span className="absolute left-2 top-2 rounded-full bg-[#828282] px-2 py-0.5 text-[10px] font-semibold uppercase text-white">Sold Out</span>
+                  <span className="absolute left-2 top-2 rounded-full bg-soft px-2 py-0.5 text-[10px] font-semibold uppercase text-white">Sold Out</span>
                 </div>
                 <ServiceCategoryLabel listing={product} className="mt-2 block" />
                 <span className="mt-1 block text-[14px] font-medium">{product.name}</span>
-                <span className="mt-0.5 block text-[16px] font-semibold text-brand">{formatListingPrice(product)}</span>
+                <span className="mt-0.5 block text-[16px] font-semibold text-price">{formatListingPrice(product)}</span>
               </button>
             ))}
           </div>
@@ -365,7 +365,7 @@ function ListingSection({ title, count, products, navigate, onCategory }) {
             </div>
             <ServiceCategoryLabel listing={product} className="mt-2 block" />
             <span className="mt-1 block text-[14px] font-medium">{product.name}</span>
-            <span className="mt-0.5 block text-[16px] font-semibold text-brand">{formatListingPrice(product)}</span>
+            <span className="mt-0.5 block text-[16px] font-semibold text-price">{formatListingPrice(product)}</span>
           </button>
         );
       })}
@@ -375,7 +375,7 @@ function ListingSection({ title, count, products, navigate, onCategory }) {
     <section>
       <button type="button" onClick={onCategory} className="mb-3 flex w-full items-center justify-between text-left">
         <h2 className="text-[16px] font-semibold">{title} ({count})</h2>
-        <span aria-hidden="true" className="text-[20px] text-[#828282]">›</span>
+        <span aria-hidden="true" className="text-[20px] text-soft">›</span>
       </button>
       {products.length === 0 ? (
         <EmptyTab>No active listings</EmptyTab>
@@ -383,7 +383,7 @@ function ListingSection({ title, count, products, navigate, onCategory }) {
         <>
           {subcategories.map((group) => (
             <div key={group.name} className="mb-4 last:mb-0">
-              <h3 className="mb-2 text-[14px] font-semibold text-[#4F5B51]">{group.name} ({group.products.length})</h3>
+              <h3 className="mb-2 text-[14px] font-semibold text-body">{group.name} ({group.products.length})</h3>
               {renderGrid(group.products)}
             </div>
           ))}
@@ -412,13 +412,13 @@ function PostsTab({ posts, navigate }) {
           {postItems.map(({ post, media }) => {
             const engagement = getPostEngagement(post);
             return (
-              <button key={post.id} type="button" onClick={() => navigate(`/post/${post.id}`)} className="group relative aspect-square overflow-hidden rounded-sm bg-[#F5F5F5] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+              <button key={post.id} type="button" onClick={() => navigate(`/post/${post.id}`)} className="group relative aspect-square overflow-hidden rounded-sm bg-subtle text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
                 {media.length > 0 ? (
                   <img src={media[0]} alt={post.body || post.name || "Post"} className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105 group-active:scale-105" loading="lazy" />
                 ) : (
-                  <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#F5FFF6] to-[#EEF5F0] p-2">
+                  <div className="flex h-full w-full flex-col justify-between bg-brand-soft p-2">
                     <span className="text-[10px] font-semibold uppercase tracking-wide text-brand">Text post</span>
-                    <p className="line-clamp-3 text-[11px] leading-snug text-[#4F5B51]">{post.body || post.name || "Community update"}</p>
+                    <p className="line-clamp-3 text-[11px] leading-snug text-body">{post.body || post.name || "Community update"}</p>
                   </div>
                 )}
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 to-transparent px-1.5 pb-1.5 pt-6 text-[10px] font-medium text-white">

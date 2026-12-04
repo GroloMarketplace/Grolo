@@ -5,7 +5,7 @@ import { useProfileMode } from "../context/ProfileModeContext";
 import { useSellerSettings } from "../context/SellerSettingsContext";
 import { useAuthPrompt } from "../context/AuthPromptContext";
 
-const ACTION_CLASS = "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E6ECE8] bg-[#F8FAF8] text-[#1F5A45] shadow-[0_2px_8px_rgba(31,90,69,0.08)] transition-colors hover:bg-[#EEF5F0] active:bg-[#E5F0E8]";
+const ACTION_CLASS = "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-brand-soft text-brand shadow-[0_2px_8px_rgba(31,90,69,0.08)] transition-colors hover:bg-brand-soft active:bg-line";
 
 function HeaderAction({ label, onClick, children, className = "" }) {
   return <button type="button" onClick={onClick} aria-label={label} className={`${ACTION_CLASS} ${className}`}>{children}</button>;
@@ -25,9 +25,9 @@ export default function Header({ title, titleContent, onBack, onMenu, right, pos
       : <span className="h-10 w-10 shrink-0" aria-hidden="true" />;
 
   return (
-    <header className="grid h-16 grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-2 border-b border-[#E6ECE8] bg-white px-4">
+    <header className="grid h-16 grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-2 border-b border-line bg-surface px-4">
       <div>{leftAction}</div>
-      {(title || titleContent) && <div className={`min-w-0 whitespace-nowrap text-center text-[19px] font-semibold tracking-[-0.3px] text-[#1F2D27] ${titleContent ? "overflow-visible" : "overflow-hidden"}`}>{titleContent ?? title}</div>}
+      {(title || titleContent) && <div className={`min-w-0 whitespace-nowrap text-center text-[19px] font-semibold tracking-[-0.3px] text-ink ${titleContent ? "overflow-visible" : "overflow-hidden"}`}>{titleContent ?? title}</div>}
       {!title && !titleContent && <div aria-hidden="true" />}
       <div className="flex items-center justify-end gap-2">
         {postButton}

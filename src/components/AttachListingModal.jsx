@@ -9,11 +9,11 @@ export default function AttachListingModal({ listings, selectedListingId, select
 
   return createPortal(
     <div className="fixed inset-0 z-[1000] flex items-end justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="attach-listing-title">
-      <section className="flex max-h-[75dvh] min-h-0 w-full max-w-[420px] flex-col rounded-2xl bg-white px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-5 shadow-2xl">
+      <section className="flex max-h-[75dvh] min-h-0 w-full max-w-[420px] flex-col rounded-2xl bg-surface px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-5 shadow-2xl">
         <h2 id="attach-listing-title" className="text-[18px] font-semibold">Attach Listing</h2>
         <div className="mt-4 min-h-0 flex-1 overflow-y-auto no-scrollbar">
           {listings.length === 0 ? (
-            <p className="py-8 text-center text-[14px] text-[#828282]">You don't have any listings yet.</p>
+            <p className="py-8 text-center text-[14px] text-soft">You don't have any listings yet.</p>
           ) : (
             <div className="flex flex-col gap-2">
               {listings.map((listing) => {
@@ -23,15 +23,15 @@ export default function AttachListingModal({ listings, selectedListingId, select
                     key={listing.id}
                     type="button"
                     onClick={() => setPendingIds((current) => checked ? current.filter((id) => id !== listing.id) : [...current, listing.id])}
-                    className={`flex items-center gap-3 rounded-lg border p-3 text-left ${checked ? "border-brand bg-[#F5FFF6]" : "border-[#E6E6E6]"}`}
+                    className={`flex items-center gap-3 rounded-lg border p-3 text-left ${checked ? "border-brand bg-brand-soft" : "border-line"}`}
                   >
-                    <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${checked ? "border-brand bg-brand" : "border-[#828282]"}`}>
+                    <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${checked ? "border-brand bg-brand" : "border-line"}`}>
                       {checked && <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.5 3.5 6.5-8" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
                     </span>
                     {listing.image && <img src={listing.image} alt={listing.name} className="h-10 w-10 rounded-lg object-cover" />}
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[14px] font-medium">{listing.name}</p>
-                      <p className="text-[12px] text-brand">{formatListingPrice(listing)}</p>
+                      <p className="text-[12px] text-price">{formatListingPrice(listing)}</p>
                       <TradeBadge listing={listing} compact className="mt-1" />
                     </div>
                   </button>
@@ -41,7 +41,7 @@ export default function AttachListingModal({ listings, selectedListingId, select
           )}
         </div>
         <div className="mt-5 flex shrink-0 gap-3">
-          <button type="button" onClick={onClose} className="flex-1 rounded-lg border border-[#E6E6E6] py-3 text-[14px] font-medium">Cancel</button>
+          <button type="button" onClick={onClose} className="flex-1 rounded-lg border border-line py-3 text-[14px] font-medium">Cancel</button>
           <button
             type="button"
             disabled={!pendingListings.length}

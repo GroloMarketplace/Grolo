@@ -21,14 +21,14 @@ function AuthPromptModal({ feature, onSignIn, onCreateAccount, onDismiss }) {
       onClick={onDismiss}
     >
       <section
-        className="w-full max-w-[360px] rounded-2xl bg-white p-5 shadow-2xl"
+        className="w-full max-w-[360px] rounded-2xl bg-surface p-5 shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <h2 id="auth-prompt-title" className="text-[20px] font-semibold">Sign in to continue</h2>
-        <p className="mt-3 text-[14px] leading-[150%] text-[#4F4F4F]">
+        <p className="mt-3 text-[14px] leading-[150%] text-body">
           {feature ? `Create an account to ${feature}. With an account you can also:` : "Create an account to:"}
         </p>
-        <ul className="mt-2 list-disc pl-5 text-[14px] leading-[160%] text-[#4F4F4F]">
+        <ul className="mt-2 list-disc pl-5 text-[14px] leading-[160%] text-body">
           {ACCOUNT_FEATURES.map((item) => <li key={item}>{item}</li>)}
         </ul>
         <div className="mt-6 flex flex-col gap-2">
@@ -49,7 +49,7 @@ function AuthPromptModal({ feature, onSignIn, onCreateAccount, onDismiss }) {
           <button
             type="button"
             onClick={onDismiss}
-            className="w-full py-2 text-[13px] font-medium text-[#828282]"
+            className="w-full py-2 text-[13px] font-medium text-soft"
           >
             Maybe later
           </button>

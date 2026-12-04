@@ -53,7 +53,7 @@ export default function ThreadedComments({
   return (
     <>
       <div className="flex flex-col gap-5">
-        {displayComments.length === 0 ? <p className="text-[14px] text-[#828282]">{emptyMessage}</p> : displayComments.map((comment) => (
+        {displayComments.length === 0 ? <p className="text-[14px] text-soft">{emptyMessage}</p> : displayComments.map((comment) => (
           <CommentBranch
             key={comment.id}
             comment={comment}
@@ -65,9 +65,9 @@ export default function ThreadedComments({
           />
         ))}
       </div>
-      <form onSubmit={handleSubmit} className="shrink-0 border-t border-[#E6E6E6] bg-white px-4 py-3">
-        {replyTo && <div className="mb-2 flex items-center justify-between gap-3 text-[12px] text-[#828282]">
-          <span>Replying to <span className="font-medium text-black">{replyTo.username}</span><br /><span className="text-black">“{replyTo.text}”</span></span>
+      <form onSubmit={handleSubmit} className="shrink-0 border-t border-line bg-surface px-4 py-3">
+        {replyTo && <div className="mb-2 flex items-center justify-between gap-3 text-[12px] text-soft">
+          <span>Replying to <span className="font-medium text-ink">{replyTo.username}</span><br /><span className="text-ink">“{replyTo.text}”</span></span>
           <button type="button" onClick={() => { setReplyTo(null); onReplyChange?.(null); }} className="shrink-0 font-medium text-brand">Cancel</button>
         </div>}
         <div className="flex items-center gap-2">
@@ -77,7 +77,7 @@ export default function ThreadedComments({
             value={text}
             onChange={(event) => setText(event.target.value)}
             placeholder={replyTo ? "Type your reply..." : "Add a comment..."}
-            className="min-w-0 flex-1 rounded-full bg-[#F5F5F5] px-4 py-2.5 text-[14px] outline-none focus:ring-1 focus:ring-brand"
+            className="min-w-0 flex-1 rounded-full bg-subtle px-4 py-2.5 text-[14px] outline-none focus:ring-1 focus:ring-brand"
           />
           <button type="submit" className="text-[14px] font-semibold text-brand">Send</button>
         </div>
@@ -94,12 +94,12 @@ function CommentBranch({ comment, depth, highlightedCommentId, commentRefs, onRe
   return (
     <div ref={(element) => { commentRefs.current[comment.id] = element; }} className={`w-full rounded-lg p-2 ${highlighted ? "bg-brand/15" : ""}`}>
       <div className="grid w-full grid-cols-[minmax(0,1fr)_2.5rem] gap-2">
-        <div className={`${depth ? "border-l border-[#E6E6E6] pl-3" : ""} flex min-w-0 gap-3`} style={depth ? { marginLeft: `${depth * 32}px` } : undefined}>
+        <div className={`${depth ? "border-l border-line pl-3" : ""} flex min-w-0 gap-3`} style={depth ? { marginLeft: `${depth * 32}px` } : undefined}>
           <img src={comment.avatar} alt={comment.username} className="h-8 w-8 shrink-0 rounded-full object-cover" />
           <div className="min-w-0 flex-1">
-            <div className="flex items-baseline gap-2"><span className="text-[14px] font-semibold">{comment.username}</span><OfficialBadge accountId={comment.authorId} className="self-center" /><span className="text-[12px] text-[#828282]">{comment.timestamp}</span></div>
+            <div className="flex items-baseline gap-2"><span className="text-[14px] font-semibold">{comment.username}</span><OfficialBadge accountId={comment.authorId} className="self-center" /><span className="text-[12px] text-soft">{comment.timestamp}</span></div>
             <p className="mt-1 whitespace-pre-wrap text-[14px] leading-[140%]">{comment.text}</p>
-            <button type="button" onClick={() => onReply(comment)} className="mt-2 inline-flex items-center gap-1 text-[12px] text-[#828282]"><OutlineIcon name="reply" size={14} />Reply</button>
+            <button type="button" onClick={() => onReply(comment)} className="mt-2 inline-flex items-center gap-1 text-[12px] text-soft"><OutlineIcon name="reply" size={14} />Reply</button>
           </div>
         </div>
         <div className="flex justify-center">
@@ -113,7 +113,7 @@ function CommentBranch({ comment, depth, highlightedCommentId, commentRefs, onRe
               setLiked(liked);
               setLikes((value) => value + (nextLiked ? -1 : 1));
             }
-          }} className={`flex min-h-8 min-w-8 flex-col items-center justify-center text-[19px] leading-none transition-transform active:scale-125 ${liked ? "text-brand" : "text-[#828282]"}`}>
+          }} className={`flex min-h-8 min-w-8 flex-col items-center justify-center text-[19px] leading-none transition-transform active:scale-125 ${liked ? "text-brand" : "text-soft"}`}>
             <HeartIcon filled={liked} />
             {likes > 0 && <span className="mt-0.5 text-[11px] leading-none">{likes}</span>}
           </button>

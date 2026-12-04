@@ -105,15 +105,15 @@ export default function OrderTracking() {
     <MobileScreenLayout>
       <Header title="Order Details" onBack={() => navigate(-1)} />
       <div className="flex-1 overflow-y-auto no-scrollbar px-4 py-5">
-        <div className={`mb-4 rounded-lg p-3 text-[14px] font-medium ${isCancelled ? "bg-[#FFF1F0] text-[#B42318]" : "bg-[#F5F5F5] text-[#4F4F4F]"}`}>
+        <div className={`mb-4 rounded-lg p-3 text-[14px] font-medium ${isCancelled ? "bg-danger-soft text-danger-ink" : "bg-subtle text-body"}`}>
           Current Status: {currentStatus}
         </div>
-        <section className="rounded-lg border border-[#E6E6E6] p-4">
+        <section className="rounded-lg border border-line p-4">
           <div className="flex items-center justify-between gap-3">
             <h1 className="text-[18px] font-semibold">Order Summary</h1>
             <div className="flex flex-col items-end gap-1">
-              <span className="text-[12px] text-[#828282]">{order?.id ?? id}</span>
-              <span className="text-[12px] font-medium text-[#4F4F4F]">Current Status: {currentStatus}</span>
+              <span className="text-[12px] text-soft">{order?.id ?? id}</span>
+              <span className="text-[12px] font-medium text-body">Current Status: {currentStatus}</span>
             </div>
           </div>
           <div className="mt-4 flex flex-col gap-2 text-[14px]">
@@ -135,14 +135,14 @@ export default function OrderTracking() {
               return (
                 <div key={label} className="flex gap-3">
                   <div className="flex w-6 shrink-0 flex-col items-center">
-                    <div className={`flex h-6 w-6 items-center justify-center rounded-full border ${completed || current ? "border-brand" : "border-[#D9D9D9]"} ${completed ? "bg-brand text-white" : current ? "bg-brand" : "bg-white"}`}>
-                      {completed ? "✓" : current ? <span className="h-2.5 w-2.5 rounded-full bg-white" /> : null}
+                    <div className={`flex h-6 w-6 items-center justify-center rounded-full border ${completed || current ? "border-brand" : "border-line"} ${completed ? "bg-brand text-white" : current ? "bg-brand" : "bg-surface"}`}>
+                      {completed ? "✓" : current ? <span className="h-2.5 w-2.5 rounded-full bg-surface" /> : null}
                     </div>
-                    {index < steps.length - 1 && <div className={`h-12 w-0.5 ${index < currentIndex ? "bg-brand" : "bg-[#D9D9D9]"}`} />}
+                    {index < steps.length - 1 && <div className={`h-12 w-0.5 ${index < currentIndex ? "bg-brand" : "bg-line"}`} />}
                   </div>
                   <div className="pb-5">
-                    <div className={`text-[14px] font-semibold ${completed || current ? "text-brand" : "text-black/50"}`}>{label}</div>
-                    <p className="mt-0.5 text-[13px] text-[#828282]">{description}</p>
+                    <div className={`text-[14px] font-semibold ${completed || current ? "text-brand" : "text-ink/50"}`}>{label}</div>
+                    <p className="mt-0.5 text-[13px] text-soft">{description}</p>
                   </div>
                 </div>
               );
@@ -151,26 +151,26 @@ export default function OrderTracking() {
         </section>}
 
         {needsChangeSection && (
-          <section className="mt-1 border-t border-[#E6E6E6] pt-4">
+          <section className="mt-1 border-t border-line pt-4">
             <h2 className="text-[16px] font-semibold">Need to make a change?</h2>
-            <p className="mt-1 text-[13px] text-[#828282]">Please contact the seller directly to discuss modifications to your order.</p>
+            <p className="mt-1 text-[13px] text-soft">Please contact the seller directly to discuss modifications to your order.</p>
           </section>
         )}
 
-        {cancellationSuccess && <div className="rounded-lg bg-[#F5FFF6] p-3 text-[14px] font-medium text-[#02542D]">✅ Order cancelled successfully</div>}
+        {cancellationSuccess && <div className="rounded-lg bg-brand-soft p-3 text-[14px] font-medium text-positive-ink">✅ Order cancelled successfully</div>}
 
         {isCancelled && (
-          <section className="mt-1 border-t border-[#E6E6E6] pt-4">
-            <div className="text-[16px] font-semibold text-[#B42318]">❌ Cancelled</div>
-            <p className="mt-1 text-[13px] text-[#828282]">This order has been cancelled.</p>
+          <section className="mt-1 border-t border-line pt-4">
+            <div className="text-[16px] font-semibold text-danger-ink">❌ Cancelled</div>
+            <p className="mt-1 text-[13px] text-soft">This order has been cancelled.</p>
           </section>
         )}
 
         {isReadyForPickup && (
-          <section className="mt-2 rounded-lg bg-[#F5FFF6] p-4">
+          <section className="mt-2 rounded-lg bg-brand-soft p-4">
             <h2 className="text-[18px] font-semibold">Pickup Information</h2>
-            <div className="mt-3 text-[14px]"><div className="font-medium">Pickup Location</div><div className="mt-1 flex items-center gap-1 text-[#4F4F4F]"><OutlineIcon name="home" size={15} className="text-brand" /> {settings.pickupLocation}</div></div>
-            <div className="mt-3 text-[14px]"><div className="font-medium">Pickup Notes</div><div className="mt-1 text-[#4F4F4F]">{settings.pickupNotes || "Text when arriving"}</div></div>
+            <div className="mt-3 text-[14px]"><div className="font-medium">Pickup Location</div><div className="mt-1 flex items-center gap-1 text-body"><OutlineIcon name="home" size={15} className="text-brand" /> {settings.pickupLocation}</div></div>
+            <div className="mt-3 text-[14px]"><div className="font-medium">Pickup Notes</div><div className="mt-1 text-body">{settings.pickupNotes || "Text when arriving"}</div></div>
             <button type="button" onClick={() => setShowMapSheet(true)} className="mt-3 text-[14px] font-medium text-brand">View on Map <span aria-hidden="true">›</span></button>
           </section>
         )}
@@ -197,7 +197,7 @@ export default function OrderTracking() {
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") setShowCancelModal(true);
               }}
-              className="cursor-pointer text-[14px] font-medium text-[#B42318]"
+              className="cursor-pointer text-[14px] font-medium text-danger-ink"
             >
               Cancel Order
             </span>
@@ -207,11 +207,11 @@ export default function OrderTracking() {
       {showMapSheet && <MapOptionsSheet address={settings.pickupLocation} onClose={() => setShowMapSheet(false)} />}
       {showCancelModal && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/30 px-6">
-          <div className="w-full max-w-sm rounded-xl bg-white p-5 shadow-xl">
+          <div className="w-full max-w-sm rounded-xl bg-surface p-5 shadow-xl">
             <h2 className="text-[18px] font-semibold">Cancel Order?</h2>
-            <p className="mt-2 text-[14px] text-[#4F4F4F]">Are you sure you want to cancel this order?</p>
+            <p className="mt-2 text-[14px] text-body">Are you sure you want to cancel this order?</p>
             <div className="mt-5 flex gap-3">
-              <button type="button" onClick={() => setShowCancelModal(false)} className="flex-1 rounded-lg border border-[#E6E6E6] py-2.5 text-[14px] font-medium">Keep Order</button>
+              <button type="button" onClick={() => setShowCancelModal(false)} className="flex-1 rounded-lg border border-line py-2.5 text-[14px] font-medium">Keep Order</button>
               <button type="button" onClick={confirmCancellation} className="flex-1 rounded-lg bg-[#B42318] py-2.5 text-[14px] font-medium text-white">Cancel Order</button>
             </div>
           </div>
@@ -223,9 +223,9 @@ export default function OrderTracking() {
 
 function PaymentInstructions({ settings, order }) {
   return (
-    <section className="mt-4 rounded-lg bg-[#F5FFF6] p-4">
+    <section className="mt-4 rounded-lg bg-brand-soft p-4">
       <h2 className="text-[18px] font-semibold">Payment Instructions</h2>
-      <div className="mt-3 flex flex-col gap-1 text-[14px] text-[#4F4F4F]">
+      <div className="mt-3 flex flex-col gap-1 text-[14px] text-body">
         {settings.methods.includes("etransfer") && <div><span className="font-medium">E-Transfer Email:</span> {settings.eTransferEmail}</div>}
         {settings.methods.includes("cash") && <div>Cash · Pay at pickup</div>}
         {settings.methods.includes("creditdebit") && <div>Credit / Debit accepted</div>}
@@ -237,5 +237,5 @@ function PaymentInstructions({ settings, order }) {
 }
 
 function SummaryRow({ label, value }) {
-  return <div className="flex items-start justify-between gap-4"><span className="text-black/60">{label}</span><span className="text-right font-medium">{value}</span></div>;
+  return <div className="flex items-start justify-between gap-4"><span className="text-ink/60">{label}</span><span className="text-right font-medium">{value}</span></div>;
 }

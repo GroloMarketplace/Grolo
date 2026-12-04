@@ -143,13 +143,13 @@ export default function Search() {
 
   return (
     <MobileScreenLayout>
-      <div className="sticky top-0 bg-white z-10 flex items-center justify-center gap-8 px-4 py-2.5 border-b border-black/5 relative">
+      <div className="sticky top-0 bg-surface z-10 flex items-center justify-center gap-8 px-4 py-2.5 border-b border-black/5 relative">
         {TABS.map((t) => (
           <button
             key={t}
             onClick={() => { tabRef.current = t; setTab(t); writeNavigationState("search", { tab: t, query: queryRef.current, scrollTop: scrollRef.current?.scrollTop ?? 0 }); }}
             className={`text-[14px] font-semibold tracking-[-0.28px] relative ${
-              tab === t ? "text-brand" : "text-black/40"
+              tab === t ? "text-brand" : "text-ink/40"
             }`}
           >
             {t}
@@ -159,8 +159,8 @@ export default function Search() {
       </div>
 
       <div ref={scrollRef} className="overflow-y-auto flex-1 no-scrollbar">
-        <div className="bg-white py-3 border-b border-black/5">
-          <p className="px-4 pb-2 text-[12px] text-[#828282]">Nearby results first, within {discoveryRadiusLabel(buyerSettings.locationRadius ?? 25)}</p>
+        <div className="bg-surface py-3 border-b border-black/5">
+          <p className="px-4 pb-2 text-[12px] text-soft">Nearby results first, within {discoveryRadiusLabel(buyerSettings.locationRadius ?? 25)}</p>
           <SearchBar value={query} onChange={(event) => { queryRef.current = event.target.value; setQuery(event.target.value); }} />
         </div>
 
@@ -209,21 +209,21 @@ function SearchResults({ products, sellers, events, posts, blockedUserIds, query
   ];
   const hasResults = groups.some((group) => group.items.length > 0);
 
-  return <div className="flex flex-col gap-5 px-4 py-5"><button type="button" onClick={onBack} className="w-fit text-[14px] font-medium text-brand">← Back</button><div><h2 className="text-[20px] font-semibold">Search Results</h2><p className="mt-1 text-[13px] text-[#828282]">Results for “{query.trim()}”</p></div>{hasResults ? groups.filter((group) => group.items.length > 0).map((group) => <section key={group.title}><h3 className="mb-2 text-[15px] font-semibold">{group.title}</h3><div className="flex flex-col gap-2">{group.items.map(group.render)}</div></section>) : <div className="rounded-lg border border-[#E6E6E6] px-4 py-8 text-center text-[14px] text-[#828282]">No results found</div>}{hasMore && <button type="button" onClick={onLoadMore} disabled={loadingMore} className="w-full rounded-lg border border-brand py-3 text-[14px] font-medium text-brand disabled:opacity-50">{loadingMore ? "Loading…" : "Load more products"}</button>}</div>;
+  return <div className="flex flex-col gap-5 px-4 py-5"><button type="button" onClick={onBack} className="w-fit text-[14px] font-medium text-brand">← Back</button><div><h2 className="text-[20px] font-semibold">Search Results</h2><p className="mt-1 text-[13px] text-soft">Results for “{query.trim()}”</p></div>{hasResults ? groups.filter((group) => group.items.length > 0).map((group) => <section key={group.title}><h3 className="mb-2 text-[15px] font-semibold">{group.title}</h3><div className="flex flex-col gap-2">{group.items.map(group.render)}</div></section>) : <div className="rounded-lg border border-line px-4 py-8 text-center text-[14px] text-soft">No results found</div>}{hasMore && <button type="button" onClick={onLoadMore} disabled={loadingMore} className="w-full rounded-lg border border-brand py-3 text-[14px] font-medium text-brand disabled:opacity-50">{loadingMore ? "Loading…" : "Load more products"}</button>}</div>;
 }
 
 function ProductSearchRow({ product, onProduct }) {
   const openReviews = () => onProduct(product.id, `/product/${product.id}/reviews`);
   const reputationSnapshot = useReputationSnapshot(product.sellerId);
   return (
-    <div className="flex w-full items-center justify-between rounded-lg border border-[#E6E6E6] p-3 text-left">
+    <div className="flex w-full items-center justify-between rounded-lg border border-line p-3 text-left">
       <button type="button" onClick={() => onProduct(product.id)} className="min-w-0 flex-1 text-left">
         <ServiceCategoryLabel listing={product} className="block" />
         <div className="truncate text-[14px] font-medium">{product.name}</div>
-        <div className="mt-1 flex items-center gap-1 text-[12px] text-[#828282]">{product.shop}<OfficialBadge accountId={product.sellerId} /></div>
+        <div className="mt-1 flex items-center gap-1 text-[12px] text-soft">{product.shop}<OfficialBadge accountId={product.sellerId} /></div>
         <CompactReputationHeader snapshot={reputationSnapshot} audience="seller" className="mt-1 max-w-full" />
         <DistanceLabel content={product} className="mt-1 block" />
-        <div className="mt-1 text-[14px] font-semibold text-brand">{formatListingPrice(product)}</div>
+        <div className="mt-1 text-[14px] font-semibold text-price">{formatListingPrice(product)}</div>
         <TradeBadge listing={product} compact className="mt-1" />
       </button>
       <ReviewSummary product={product} onClick={openReviews} />
@@ -236,10 +236,10 @@ function SellerResultRow({ seller, onClick }) {
   const isOfficial = useOfficialAccountCheck();
   const officialAccount = isOfficial(seller) || isOfficial(seller.id);
   return (
-    <button type="button" onClick={onClick} className="flex w-full items-center justify-between rounded-lg border border-[#E6E6E6] p-3 text-left hover:bg-[#F5FFF6]">
+    <button type="button" onClick={onClick} className="flex w-full items-center justify-between rounded-lg border border-line p-3 text-left hover:bg-brand-soft">
       <div className="min-w-0">
         <div className="flex items-center gap-1 truncate text-[14px] font-medium">{seller.name}<OfficialBadge accountId={seller.id} /></div>
-        {!officialAccount && <div className="mt-1 truncate text-[12px] text-[#828282]">{formatLocation(seller)}</div>}
+        {!officialAccount && <div className="mt-1 truncate text-[12px] text-soft">{formatLocation(seller)}</div>}
         <CompactReputationHeader snapshot={reputationSnapshot} audience="seller" className="mt-1 max-w-full" />
         <DistanceLabel content={seller} className="mt-1 block" />
       </div>
@@ -249,7 +249,7 @@ function SellerResultRow({ seller, onClick }) {
 }
 
 function ResultRow({ title, subtitle, content, onClick, officialAccountId }) {
-  return <button type="button" onClick={onClick} className="flex w-full items-center justify-between rounded-lg border border-[#E6E6E6] p-3 text-left hover:bg-[#F5FFF6]"><div className="min-w-0"><div className="flex items-center gap-1 truncate text-[14px] font-medium">{title}<OfficialBadge accountId={officialAccountId} /></div>{subtitle && <div className="mt-1 truncate text-[12px] text-[#828282]">{subtitle}</div>}{content && <DistanceLabel content={content} className="mt-1 block" />}</div><span className="ml-3 text-[20px] text-brand">›</span></button>;
+  return <button type="button" onClick={onClick} className="flex w-full items-center justify-between rounded-lg border border-line p-3 text-left hover:bg-brand-soft"><div className="min-w-0"><div className="flex items-center gap-1 truncate text-[14px] font-medium">{title}<OfficialBadge accountId={officialAccountId} /></div>{subtitle && <div className="mt-1 truncate text-[12px] text-soft">{subtitle}</div>}{content && <DistanceLabel content={content} className="mt-1 block" />}</div><span className="ml-3 text-[20px] text-brand">›</span></button>;
 }
 
 function History({ products, onProduct }) {
@@ -264,16 +264,16 @@ function History({ products, onProduct }) {
   return (
     <div className="flex flex-col gap-5 px-4 py-3">
       <HistoryGroup title="Recent Searches">
-        <p className="text-[14px] text-[#828282]">No recent searches yet</p>
+        <p className="text-[14px] text-soft">No recent searches yet</p>
       </HistoryGroup>
       <HistoryGroup title="Recently Viewed">
         <div className="-mx-4"><CarouselRow title="" products={products.slice(0, 4)} onProductClick={onProduct} /></div>
       </HistoryGroup>
       <HistoryGroup title="Saved Items">
         {!hasSavedItems ? (
-          <div className="rounded-lg border border-[#E6E6E6] px-4 py-6 text-center">
+          <div className="rounded-lg border border-line px-4 py-6 text-center">
             <p className="text-[16px] font-semibold">No saved items yet</p>
-            <p className="mt-1 text-[14px] text-[#828282]">Tap the heart icon on posts, events, or listings to save them here.</p>
+            <p className="mt-1 text-[14px] text-soft">Tap the heart icon on posts, events, or listings to save them here.</p>
           </div>
         ) : (
           <div className="flex flex-col gap-3">
@@ -304,16 +304,16 @@ function HistoryGroup({ title, children }) {
 
 function SavedHistoryCard({ item, onClick, listing }) {
   return (
-    <button type="button" onClick={onClick} className="flex w-full gap-3 rounded-lg border border-[#E6E6E6] p-3 text-left transition-colors hover:bg-[#F5FFF6]">
+    <button type="button" onClick={onClick} className="flex w-full gap-3 rounded-lg border border-line p-3 text-left transition-colors hover:bg-brand-soft">
       <div className="relative shrink-0">
-        {item.image ? <img src={item.image} alt="" className="h-16 w-16 rounded-lg object-cover" /> : <div className="h-16 w-16 rounded-lg bg-[#F5FFF6]" />}
+        {item.image ? <img src={item.image} alt="" className="h-16 w-16 rounded-lg object-cover" /> : <div className="h-16 w-16 rounded-lg bg-brand-soft" />}
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
         {listing && <ServiceCategoryLabel listing={item} />}
         {listing && <ServiceCategoryLabel listing={item} />}
-        <span className="text-[12px] text-[#828282]">{item.storeName || item.shop}</span>
+        <span className="text-[12px] text-soft">{item.storeName || item.shop}</span>
         <span className="text-[14px] font-semibold">{item.name || item.title}</span>
-        <span className="line-clamp-2 text-[12px] leading-[130%] text-[#828282]">{listing ? formatListingPrice(item) : item.description}</span>
+        <span className="line-clamp-2 text-[12px] leading-[130%] text-soft">{listing ? formatListingPrice(item) : item.description}</span>
       </div>
     </button>
   );
@@ -419,7 +419,7 @@ function CommunityTipsCarousel() {
       <div className="mb-3 flex items-center justify-between gap-3">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-brand">Grolo Tips</p>
-          <h2 className="mt-0.5 text-[16px] font-semibold tracking-[-0.32px] text-[#1F2D27]">Get the most out of your local community</h2>
+          <h2 className="mt-0.5 text-[16px] font-semibold tracking-[-0.32px] text-ink">Get the most out of your local community</h2>
         </div>
         <button type="button" onClick={() => navigate("/profile")} className="shrink-0 rounded-full bg-brand px-3.5 py-2 text-[12px] font-semibold text-white shadow-[0_3px_8px_rgba(9,136,99,0.16)] transition-colors hover:bg-brand-hover">
           Get Started
@@ -434,7 +434,7 @@ function CommunityTipsCarousel() {
               <div className="absolute inset-x-4 bottom-4 pr-4 text-white">
                 <p className="text-[16px] font-semibold leading-tight">{tip.title}</p>
                 <p className="mt-1 line-clamp-2 text-[11px] leading-[140%] text-white/90">{tip.description}</p>
-                <span className="mt-2 inline-flex rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-brand">{tip.cta}</span>
+                <span className="mt-2 inline-flex rounded-full bg-surface px-3 py-1 text-[11px] font-semibold text-brand">{tip.cta}</span>
               </div>
             </button>
           ))}
@@ -443,7 +443,7 @@ function CommunityTipsCarousel() {
       <div className="flex justify-center gap-1.5 py-2" aria-label="Community Tips slides">
         {COMMUNITY_TIPS.map((tip, index) => {
           const activeIndex = (current - 1 + COMMUNITY_TIPS.length) % COMMUNITY_TIPS.length;
-          return <button key={tip.id} type="button" onClick={() => { pausedRef.current = true; setCurrent(index + 1); window.setTimeout(() => { pausedRef.current = false; }, 350); }} aria-label={`Go to tip ${index + 1}`} aria-current={activeIndex === index ? "true" : undefined} className={`h-1.5 rounded-full transition-all ${activeIndex === index ? "w-4 bg-brand" : "w-1.5 bg-[#C8D8CE]"}`} />;
+          return <button key={tip.id} type="button" onClick={() => { pausedRef.current = true; setCurrent(index + 1); window.setTimeout(() => { pausedRef.current = false; }, 350); }} aria-label={`Go to tip ${index + 1}`} aria-current={activeIndex === index ? "true" : undefined} className={`h-1.5 rounded-full transition-all ${activeIndex === index ? "w-4 bg-brand" : "w-1.5 bg-line"}`} />;
         })}
       </div>
     </section>
@@ -457,11 +457,11 @@ function TradingSection({ products: allProducts, navigate, onProduct }) {
     <section className="py-2">
       <button type="button" onClick={() => navigate("/trading")} className="flex w-full items-center gap-2 px-4 py-2 text-left">
         <span className="text-[16px] font-semibold tracking-[-0.32px]">Trading</span>
-        <span aria-hidden="true" className="rounded-full bg-[#F5F5F5] p-0.5">
-          <svg width="14" height="14" viewBox="0 0 7 14" fill="none">
+        <span aria-hidden="true" className="rounded-full bg-subtle p-0.5">
+          <svg width="14" height="14" viewBox="0 0 7 14" fill="none" className="text-soft">
             <path
               d="M4.78 7 .79 3.01a.4.4 0 0 1 0-.55l.53-.53a.4.4 0 0 1 .55 0l4.73 4.73a.4.4 0 0 1 0 .55l-4.73 4.73a.4.4 0 0 1-.55 0l-.53-.53a.4.4 0 0 1 0-.55L4.78 7Z"
-              fill="black"
+              fill="currentColor"
             />
           </svg>
         </span>
@@ -471,7 +471,7 @@ function TradingSection({ products: allProducts, navigate, onProduct }) {
           <button key={product.id} type="button" onClick={() => onProduct(product.id)} className="w-[148px] shrink-0 text-left">
             <img src={product.image} alt={product.name} className="h-[108px] w-[148px] rounded-lg object-cover" />
             <span className="mt-2 block line-clamp-1 text-[14px] font-medium">{product.name}</span>
-            <span className="mt-0.5 block line-clamp-1 text-[12px] text-[#828282]">Looking for {product.desiredTradeItems}</span>
+            <span className="mt-0.5 block line-clamp-1 text-[12px] text-soft">Looking for {product.desiredTradeItems}</span>
           </button>
         ))}
       </div>
@@ -513,7 +513,7 @@ function CategoryRow({ categories, onCategory }) {
               onClick={() => onCategory?.(`/category/${encodeURIComponent(category.name)}`)}
               className="flex w-[76px] shrink-0 flex-col items-center gap-2"
             >
-              <span className="flex h-[76px] w-[76px] items-center justify-center rounded-full border border-[#DCEBE0] bg-[#F1F8F2] text-brand shadow-[0_3px_10px_rgba(9,136,99,0.08)]">
+              <span className="flex h-[76px] w-[76px] items-center justify-center rounded-full border border-brand/30 bg-brand-soft text-brand shadow-[0_3px_10px_rgba(9,136,99,0.08)]">
                 <Icon aria-hidden="true" className="h-8 w-8" strokeWidth={1.6} />
               </span>
               <span className="w-full truncate text-center text-[13px] font-medium">{category.name}</span>
@@ -549,7 +549,7 @@ function MyOrders() {
             </div>
 
             {sectionOrders.length === 0 ? (
-              <div className="px-4 py-3 text-[14px] text-[#828282]">
+              <div className="px-4 py-3 text-[14px] text-soft">
                 No orders here yet
               </div>
             ) : (
@@ -583,7 +583,7 @@ function MyOrders() {
                       }}
                       role="button"
                       tabIndex={0}
-                      className="rounded-lg border border-[#E6E6E6] p-3 cursor-pointer"
+                      className="rounded-lg border border-line p-3 cursor-pointer"
                     >
                       <div className="flex items-center gap-3 w-full text-left">
                         <img
@@ -595,20 +595,20 @@ function MyOrders() {
                           <div className="text-[14px] font-medium">
                             {product.name}
                           </div>
-                          <div className="text-[12px] text-[#828282]">
+                          <div className="text-[12px] text-soft">
                             {product.shop}
                           </div>
-                          <div className="text-[12px] text-[#828282]">
+                          <div className="text-[12px] text-soft">
                             {order.date}
                           </div>
                         </div>
                         <span
                           className={`text-[12px] font-medium px-2 py-1 rounded-full whitespace-nowrap ${
                             cancelled
-                              ? "bg-[#FFF1F0] text-[#B42318]"
+                              ? "bg-danger-soft text-danger-ink"
                               : completed
-                                ? "bg-[#CFF7D3] text-[#02542D]"
-                                : "bg-[#F5F5F5] text-[#828282]"
+                                ? "bg-positive-soft text-positive-ink"
+                                : "bg-subtle text-soft"
                           }`}
                         >
                           {cancelled ? "❌ Cancelled" : order.status}

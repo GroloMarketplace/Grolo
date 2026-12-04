@@ -84,7 +84,7 @@ function ProductSection({ title, products: sectionProducts, onProduct }) {
     <section>
       <h2 className="mb-3 text-[18px] font-semibold tracking-[-0.36px]">{title}</h2>
       {sectionProducts.length === 0 ? (
-        <div className="rounded-lg border border-[#E6E6E6] px-4 py-5 text-center text-[14px] text-[#828282]">
+        <div className="rounded-lg border border-line px-4 py-5 text-center text-[14px] text-soft">
           No products found in this category yet.
         </div>
       ) : (
@@ -120,7 +120,7 @@ function CategoryProductCard({ product, onProduct }) {
         <button
           type="button"
           onClick={() => navigate(`/seller/${product.sellerId}`)}
-          className="truncate text-left text-[12px] text-brand"
+          className="truncate text-left text-[12px] text-identity"
         >
           {seller?.name ?? product.shop}
         </button>
@@ -128,7 +128,7 @@ function CategoryProductCard({ product, onProduct }) {
         <Link to={`/product/${product.id}`} onClick={() => onProduct?.(product.id)} className="line-clamp-2 text-[14px] font-medium">
           {product.name}
         </Link>
-        <div className="flex items-center gap-1 text-[12px] text-[#828282]">
+        <div className="flex items-center gap-1 text-[12px] text-soft">
           <span className="text-brand">★</span>
           <span>{Number.isFinite(Number(product.rating)) && Number(product.rating) > 0 ? Number(product.rating).toFixed(1) : "New"}</span>
           {product.reviewCount && <span>({product.reviewCount})</span>}

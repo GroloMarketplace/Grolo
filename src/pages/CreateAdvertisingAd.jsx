@@ -13,7 +13,7 @@ const AD_TYPES = ["Store", "Product", "Event", "Promotion"];
 const BADGE_LABELS = ["New Listing", "Top Seller", "Featured", "Trending", "Community Spotlight"];
 
 function fieldClassName() {
-  return "w-full rounded-lg border border-[#E6E6E6] px-3 py-2.5 text-[14px] outline-none focus:border-brand";
+  return "w-full rounded-lg border border-line px-3 py-2.5 text-[14px] outline-none focus:border-brand";
 }
 
 function getDestinationRoute(type, destinationId) {
@@ -124,8 +124,8 @@ export default function CreateAdvertisingAd() {
       <Header title={editingAd ? "Edit Ad" : "Create Ad"} onBack={() => navigate("/my-shop/advertising")} />
       <div className="flex-1 overflow-y-auto no-scrollbar">
         <form onSubmit={handleSubmit} className="flex flex-col gap-5 px-4 py-5">
-          <div className="rounded-xl border border-[#DCEBE0] bg-[#F5FFF6] p-4 text-[13px] leading-[140%] text-[#4F4F4F]">
-            <p className="font-semibold text-[#1F2D27]">{COMMUNITY_SPOTLIGHT_PLAN.trialLabel} · {COMMUNITY_SPOTLIGHT_PLAN.priceLabel}</p>
+          <div className="rounded-xl border border-brand/30 bg-brand-soft p-4 text-[13px] leading-[140%] text-body">
+            <p className="font-semibold text-ink">{COMMUNITY_SPOTLIGHT_PLAN.trialLabel} · {COMMUNITY_SPOTLIGHT_PLAN.priceLabel}</p>
             <p className="mt-1">Get discovered by local shoppers. {COMMUNITY_SPOTLIGHT_PLAN.cancellationLabel}</p>
             <ul className="mt-3 grid gap-1 text-[12px]">
               {COMMUNITY_SPOTLIGHT_PLAN.benefits.slice(0, 3).map((benefit) => <li key={benefit} className="flex gap-2"><span aria-hidden="true" className="font-semibold text-brand">✓</span><span>{benefit}</span></li>)}
@@ -139,7 +139,7 @@ export default function CreateAdvertisingAd() {
             <textarea required value={formData.description} onChange={(event) => updateField("description", event.target.value)} placeholder="Tell local shoppers what makes this special" rows="3" className={fieldClassName()} />
           </FormField>
           <FormField label="Upload image">
-            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImageUpload} className="w-full text-[13px] text-[#828282] file:mr-3 file:rounded-lg file:border-0 file:bg-[#CFF7D3] file:px-3 file:py-2 file:text-[13px] file:font-medium file:text-[#02542D]" />
+            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImageUpload} className="w-full text-[13px] text-soft file:mr-3 file:rounded-lg file:border-0 file:bg-positive-soft file:px-3 file:py-2 file:text-[13px] file:font-medium file:text-positive-ink" />
             {imageError && <p role="alert" className="mt-2 text-[12px] text-red-600">{imageError}</p>}
           </FormField>
           <FormField label="Ad type">
@@ -151,7 +151,7 @@ export default function CreateAdvertisingAd() {
             <select value={formData.badgeLabel ?? "Featured"} onChange={(event) => updateField("badgeLabel", event.target.value)} className={fieldClassName()}>
               {BADGE_LABELS.map((label) => <option key={label}>{label}</option>)}
             </select>
-            <p className="mt-1 text-[12px] text-[#828282]">Paid placements may show this badge on listing images.</p>
+            <p className="mt-1 text-[12px] text-soft">Paid placements may show this badge on listing images.</p>
           </FormField>
           <FormField label="Select destination">
             <select
@@ -164,7 +164,7 @@ export default function CreateAdvertisingAd() {
             >
               {destinations.map((destination) => <option key={destination.id} value={destination.id}>{destination.label}</option>)}
             </select>
-            <p className="mt-1 text-[12px] text-[#828282]">Opens: {formData.destinationType}</p>
+            <p className="mt-1 text-[12px] text-soft">Opens: {formData.destinationType}</p>
           </FormField>
           <div className="flex gap-3">
             <FormField label="Start date" className="flex-1">
@@ -174,14 +174,14 @@ export default function CreateAdvertisingAd() {
               <input required type="date" value={formData.endsAt} onChange={(event) => updateField("endsAt", event.target.value)} className={fieldClassName()} />
             </FormField>
           </div>
-          <p className="-mt-3 text-[12px] text-[#828282]">Each promotion may run for up to 14 days.</p>
-          {formError && <div role="alert" className="rounded-lg bg-[#FFF4E5] px-3 py-3 text-[13px] text-[#8A4B08]"><p>{formError}</p>{activeCampaign && <div className="mt-3 flex flex-col gap-2"><button type="button" onClick={() => navigate(`/my-shop/advertising/create?adId=${activeCampaign.id}`)} className="rounded-lg bg-brand px-3 py-2 text-[13px] font-semibold text-white">Edit Current Campaign</button><button type="button" onClick={() => { cancelAd(activeCampaign.id); setActiveCampaign(null); setFormError(""); }} className="rounded-lg border border-brand px-3 py-2 text-[13px] font-semibold text-brand">Cancel Current Campaign</button></div>}</div>}
+          <p className="-mt-3 text-[12px] text-soft">Each promotion may run for up to 14 days.</p>
+          {formError && <div role="alert" className="rounded-lg bg-warning-soft px-3 py-3 text-[13px] text-[#8A4B08]"><p>{formError}</p>{activeCampaign && <div className="mt-3 flex flex-col gap-2"><button type="button" onClick={() => navigate(`/my-shop/advertising/create?adId=${activeCampaign.id}`)} className="rounded-lg bg-brand px-3 py-2 text-[13px] font-semibold text-white">Edit Current Campaign</button><button type="button" onClick={() => { cancelAd(activeCampaign.id); setActiveCampaign(null); setFormError(""); }} className="rounded-lg border border-brand px-3 py-2 text-[13px] font-semibold text-brand">Cancel Current Campaign</button></div>}</div>}
 
-          <section className="rounded-lg border border-[#E6E6E6] p-3">
+          <section className="rounded-lg border border-line p-3">
             <h2 className="text-[16px] font-semibold">Preview ad</h2>
-            <div className="mt-3 overflow-hidden rounded-lg border border-[#E6E6E6]">
+            <div className="mt-3 overflow-hidden rounded-lg border border-line">
               <img src={formData.image} alt="Ad preview" className="h-[136px] w-full object-cover" />
-              <div className="p-3"><p className="text-[16px] font-semibold">{formData.title || "Your ad title"}</p><p className="mt-1 text-[13px] text-[#828282]">{formData.description || "Your ad description"}</p></div>
+              <div className="p-3"><p className="text-[16px] font-semibold">{formData.title || "Your ad title"}</p><p className="mt-1 text-[13px] text-soft">{formData.description || "Your ad description"}</p></div>
             </div>
           </section>
 

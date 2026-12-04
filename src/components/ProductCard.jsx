@@ -53,24 +53,24 @@ export default function ProductCard({ product, onClick }) {
           className="w-[148px] h-[148px] rounded-lg object-cover"
         />
         {pricing.promotion && <PromotionBadge promotion={pricing.promotion} className="absolute left-2 top-2" />}
-        {vacationMode && <span className="absolute bottom-2 left-2 rounded-full bg-white/90 px-2 py-1 text-[10px] font-medium text-[#4F4F4F]">Temporarily Closed</span>}
+        {vacationMode && <span className="absolute bottom-2 left-2 rounded-full bg-surface/90 px-2 py-1 text-[10px] font-medium text-body">Temporarily Closed</span>}
       </div>
       <div className="flex flex-col gap-0.5">
         <ServiceCategoryLabel listing={product} />
-        <div className="text-[12px] text-black/50 line-clamp-2">
+        <div className="text-[12px] text-ink/50 line-clamp-2">
           {product.shop}
         </div>
         <DistanceLabel content={product} />
         <FoundingMemberBadge sellerId={product.sellerId} compact />
-        <div className="text-[14px] text-black line-clamp-2">
+        <div className="text-[14px] text-ink line-clamp-2">
           {product.name}
         </div>
         {pricing.promotion && hasDiscount ? (
           <div className="flex items-baseline gap-2 text-[16px] font-medium">
-            <span className="text-black">${discountedPrice.toFixed(2)}</span>
-            <span className="text-[12px] text-black/50 line-through">${originalPrice.toFixed(2)}</span>
+            <span className="text-ink">${discountedPrice.toFixed(2)}</span>
+            <span className="text-[12px] text-ink/50 line-through">${originalPrice.toFixed(2)}</span>
           </div>
-        ) : <div className="text-[16px] font-medium text-black">{formatListingPrice(product)}</div>}
+        ) : <div className="text-[16px] font-medium text-ink">{formatListingPrice(product)}</div>}
         <TradeBadge listing={product} compact />
       </div>
     </Link>

@@ -26,11 +26,11 @@ export default class AppErrorBoundary extends Component {
     const componentStack = this.state.errorInfo?.componentStack ?? "No component stack available";
     const component = componentStack.match(/at (\w+)/)?.[1] ?? "Unavailable";
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F5FFF6] p-6 text-center">
-        <div className="max-w-xl rounded-lg border border-red-200 bg-white p-6 shadow-sm">
-          <h1 className="text-[20px] font-semibold text-[#2C2C2C]">{label} Failed</h1>
+      <main className="flex min-h-screen items-center justify-center bg-brand-soft p-6 text-center">
+        <div className="max-w-xl rounded-lg border border-red-200 bg-surface p-6 shadow-sm">
+          <h1 className="text-[20px] font-semibold text-brand">{label} Failed</h1>
           <div className="mt-4 space-y-2 text-left text-[13px]"><p><strong>Error:</strong> <span className="text-red-600">{message}</span></p><p><strong>File:</strong> {location.file}</p><p><strong>Line:</strong> {location.line}{location.column !== "Unavailable" ? `:${location.column}` : ""}</p><p><strong>Component:</strong> {component}</p></div>
-          <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap text-left text-[11px] text-[#828282]">{componentStack}</pre>
+          <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap text-left text-[11px] text-soft">{componentStack}</pre>
           <button type="button" onClick={() => window.location.reload()} className="mt-5 rounded-lg bg-brand px-5 py-2.5 text-[14px] font-medium text-white">Reload Grolo</button>
         </div>
       </main>

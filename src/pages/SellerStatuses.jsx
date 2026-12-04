@@ -50,22 +50,22 @@ export default function SellerStatuses() {
     <MobileScreenLayout>
       <Header title="Seller Statuses" onBack={() => navigate(-1)} />
       <div className="flex-1 overflow-y-auto no-scrollbar p-4">
-        <div className="rounded-lg bg-[#F5FFF6] p-4">
+        <div className="rounded-lg bg-brand-soft p-4">
           <h1 className="text-[22px] font-semibold">Your seller progression</h1>
-          <p className="mt-2 text-[14px] leading-[140%] text-[#4F4F4F]">Seller statuses help customers understand your experience and reliability in the local marketplace.</p>
+          <p className="mt-2 text-[14px] leading-[140%] text-body">Seller statuses help customers understand your experience and reliability in the local marketplace.</p>
         </div>
         <div className="mt-5 flex flex-col gap-3">
           {SELLER_STATUSES.map((status) => {
             const earned = earnedCodes.has(status.code);
             const current = status.code === currentCode;
             return (
-              <section key={status.code} className={`rounded-lg border p-4 ${current ? "border-brand bg-[#F5FFF6]" : "border-[#E6E6E6] bg-white"}`}>
+              <section key={status.code} className={`rounded-lg border p-4 ${current ? "border-brand bg-brand-soft" : "border-line bg-surface"}`}>
                 <div className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white"><GroloStatusIcon name={status.icon} /></div>
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface"><GroloStatusIcon name={status.icon} /></div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2"><h2 className="text-[16px] font-semibold">{status.name}</h2>{current && <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] font-semibold text-white">Current status</span>}{earned && !current && <span className="rounded-full bg-[#E8F5EA] px-2 py-0.5 text-[10px] font-semibold text-brand">Earned</span>}{status.future && <span className="rounded-full bg-[#F5F5F5] px-2 py-0.5 text-[10px] font-semibold text-[#828282]">Coming soon</span>}</div>
-                    <p className="mt-2 text-[14px] leading-[140%] text-[#4F4F4F]">{status.description}</p>
-                    <div className="mt-3"><h3 className="text-[12px] font-semibold uppercase tracking-[0.3px] text-brand">Qualification requirements</h3><ul className="mt-1 list-disc pl-4 text-[13px] leading-[150%] text-[#4F4F4F]">{status.requirements.map((requirement) => <li key={requirement}>{requirement}</li>)}</ul></div>
+                    <div className="flex flex-wrap items-center gap-2"><h2 className="text-[16px] font-semibold">{status.name}</h2>{current && <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] font-semibold text-white">Current status</span>}{earned && !current && <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-semibold text-brand">Earned</span>}{status.future && <span className="rounded-full bg-subtle px-2 py-0.5 text-[10px] font-semibold text-soft">Coming soon</span>}</div>
+                    <p className="mt-2 text-[14px] leading-[140%] text-body">{status.description}</p>
+                    <div className="mt-3"><h3 className="text-[12px] font-semibold uppercase tracking-[0.3px] text-brand">Qualification requirements</h3><ul className="mt-1 list-disc pl-4 text-[13px] leading-[150%] text-body">{status.requirements.map((requirement) => <li key={requirement}>{requirement}</li>)}</ul></div>
                   </div>
                 </div>
               </section>

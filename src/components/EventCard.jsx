@@ -12,8 +12,8 @@ import { formatLocation } from "../data/locations";
 
 const BADGE_STYLES = {
   Today: "bg-brand text-white",
-  Upcoming: "bg-[#CFF7D3] text-[#02542D]",
-  Past: "bg-[#F5F5F5] text-[#828282]",
+  Upcoming: "bg-positive-soft text-positive-ink",
+  Past: "bg-subtle text-soft",
 };
 
 export default function EventCard({ event, showStore }) {
@@ -23,7 +23,7 @@ export default function EventCard({ event, showStore }) {
   return (
     <button
       onClick={() => navigate(`/event/${event.id}`)}
-      className="w-full text-left rounded-lg border border-[#E6E6E6] overflow-hidden"
+      className="w-full text-left rounded-lg border border-line overflow-hidden"
     >
       <div className="relative">
         <img
@@ -39,22 +39,22 @@ export default function EventCard({ event, showStore }) {
         <div className="flex items-center gap-2 min-w-0">
           <span className="min-w-0 truncate text-[14px] font-semibold">{event.title}</span>
         </div>
-        <span className="text-[12px] text-brand font-medium">
+        <span className="text-[12px] text-soft font-medium">
           {event.type}
         </span>
         {showStore && (
-          <span className="flex items-center gap-1 text-[12px] text-[#828282]">
+          <span className="flex items-center gap-1 text-[12px] text-soft">
             {sellers[event.sellerId]?.name}
             <OfficialBadge accountId={event.sellerId} className="scale-75" />
           </span>
         )}
         <DistanceLabel content={event} />
-        <span className="text-[12px] text-[#828282]">
+        <span className="text-[12px] text-soft">
           {formatEventDate(event.date)} • {formatEventTime(event.startTime)} –{" "}
           {formatEventTime(event.endTime)}
         </span>
         <EventAttendanceCount eventId={event.id} />
-        <span className="text-[12px] text-[#828282]">{formatLocation(event)}</span>
+        <span className="text-[12px] text-soft">{formatLocation(event)}</span>
         <p className="whitespace-pre-wrap text-[14px] mt-1 leading-[140%] line-clamp-2">
           {event.description}
         </p>

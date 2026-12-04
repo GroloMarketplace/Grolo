@@ -40,13 +40,13 @@ export default function BuyerReviewCard({ review, navigate }) {
       <div className="min-w-0 flex-1">
         <div className="text-[15px] tracking-[1px] text-[#D7A84B]" aria-label={`${review.rating} out of 5 stars`}>{"★".repeat(review.rating)}{"☆".repeat(Math.max(5 - review.rating, 0))}</div>
         <h3 className="mt-1 truncate text-[15px] font-semibold">{target.title}</h3>
-        <p className="mt-0.5 text-[13px] text-[#828282]">{target.subtitle}</p>
-        <p className="mt-2 whitespace-pre-wrap text-[14px] leading-[140%] text-[#4F4F4F]">“{review.text}”</p>
-        <p className="mt-2 text-[12px] text-[#828282]">{submittedDate}</p>
+        <p className="mt-0.5 text-[13px] text-soft">{target.subtitle}</p>
+        <p className="mt-2 whitespace-pre-wrap text-[14px] leading-[140%] text-body">“{review.text}”</p>
+        <p className="mt-2 text-[12px] text-soft">{submittedDate}</p>
       </div>
     </>
   );
 
   const reportAction = <TrustSafetyActions contentType="review" contentId={review.databaseId ?? review.id ?? review.review_id} reportedUserId={review.reviewerId ?? review.reviewer_id} compact />;
-  return target.path ? <article className="flex w-full items-start gap-3 rounded-lg border border-[#E6E6E6] p-3"><button type="button" onClick={() => navigate(target.path)} className="flex min-w-0 flex-1 gap-3 text-left transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">{card}</button>{reportAction}</article> : <article className="flex w-full items-start gap-3 rounded-lg border border-[#E6E6E6] p-3"><div className="min-w-0 flex-1">{card}</div>{reportAction}</article>;
+  return target.path ? <article className="flex w-full items-start gap-3 rounded-lg border border-line p-3"><button type="button" onClick={() => navigate(target.path)} className="flex min-w-0 flex-1 gap-3 text-left transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">{card}</button>{reportAction}</article> : <article className="flex w-full items-start gap-3 rounded-lg border border-line p-3"><div className="min-w-0 flex-1">{card}</div>{reportAction}</article>;
 }

@@ -48,7 +48,7 @@ export default function PhotoManager({ photos, onChange, label = "Photos" }) {
     <div>
       <div className="flex items-center justify-between mb-2">
         <label className="text-[14px] font-medium">{label}</label>
-        <span className="text-[12px] text-[#828282]">
+        <span className="text-[12px] text-soft">
           {photos.length}/{MAX_PHOTOS}
         </span>
       </div>
@@ -66,14 +66,14 @@ export default function PhotoManager({ photos, onChange, label = "Photos" }) {
         type="button"
         onClick={() => fileInput.current?.click()}
         disabled={full || uploading}
-        className="w-full px-4 py-8 rounded-lg border-2 border-dashed border-[#E6E6E6] flex flex-col items-center justify-center gap-2 bg-[#F5F5F5] disabled:opacity-50"
+        className="w-full px-4 py-8 rounded-lg border-2 border-dashed border-line flex flex-col items-center justify-center gap-2 bg-subtle disabled:opacity-50"
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#828282" strokeWidth="2">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-soft">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" strokeLinecap="round" strokeLinejoin="round" />
           <polyline points="17 8 12 3 7 8" strokeLinecap="round" strokeLinejoin="round" />
           <line x1="12" y1="3" x2="12" y2="15" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <span className="text-[14px] text-[#828282]">
+        <span className="text-[14px] text-soft">
           {uploading ? "Uploading photos…" : full ? `Photo limit reached (${MAX_PHOTOS})` : "Upload photos"}
         </span>
       </button>
@@ -81,13 +81,13 @@ export default function PhotoManager({ photos, onChange, label = "Photos" }) {
 
       {photos.length > 0 && (
         <div className="flex flex-col gap-2 mt-3">
-          <p className="text-[12px] text-[#828282]">
+          <p className="text-[12px] text-soft">
             The first photo is the cover image.
           </p>
           {photos.map((photo, index) => (
             <div
               key={photo}
-              className="flex items-center gap-3 rounded-lg border border-[#E6E6E6] p-2"
+              className="flex items-center gap-3 rounded-lg border border-line p-2"
             >
               <div className="relative shrink-0">
                 <img
@@ -96,14 +96,14 @@ export default function PhotoManager({ photos, onChange, label = "Photos" }) {
                   className="w-16 h-16 rounded-lg object-cover"
                 />
                 {index === 0 && (
-                  <span className="absolute left-1 top-1 px-1.5 py-0.5 rounded-full bg-[#CFF7D3] text-[#02542D] text-[10px] font-medium">
+                  <span className="absolute left-1 top-1 px-1.5 py-0.5 rounded-full bg-positive-soft text-positive-ink text-[10px] font-medium">
                     Cover
                   </span>
                 )}
               </div>
 
               <div className="flex-1 flex flex-col gap-1">
-                <span className="text-[12px] text-[#828282]">
+                <span className="text-[12px] text-soft">
                   Photo {index + 1}
                 </span>
                 {index !== 0 && (
@@ -123,10 +123,10 @@ export default function PhotoManager({ photos, onChange, label = "Photos" }) {
                   aria-label="Move photo up"
                   onClick={() => move(index, index - 1)}
                   disabled={index === 0}
-                  className="w-8 h-8 rounded-lg border border-[#E6E6E6] flex items-center justify-center disabled:opacity-40"
+                  className="w-8 h-8 rounded-lg border border-line flex items-center justify-center disabled:opacity-40"
                 >
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M4 10l4-4 4 4" stroke="#1E1E1E" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-ink">
+                    <path d="M4 10l4-4 4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </button>
                 <button
@@ -134,20 +134,20 @@ export default function PhotoManager({ photos, onChange, label = "Photos" }) {
                   aria-label="Move photo down"
                   onClick={() => move(index, index + 1)}
                   disabled={index === photos.length - 1}
-                  className="w-8 h-8 rounded-lg border border-[#E6E6E6] flex items-center justify-center disabled:opacity-40"
+                  className="w-8 h-8 rounded-lg border border-line flex items-center justify-center disabled:opacity-40"
                 >
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M4 6l4 4 4-4" stroke="#1E1E1E" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-ink">
+                    <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </button>
                 <button
                   type="button"
                   aria-label="Remove photo"
                   onClick={() => remove(index)}
-                  className="w-8 h-8 rounded-lg border border-[#E6E6E6] flex items-center justify-center"
+                  className="w-8 h-8 rounded-lg border border-line flex items-center justify-center"
                 >
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M4 4l8 8M12 4l-8 8" stroke="#1E1E1E" strokeWidth="1.6" strokeLinecap="round" />
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-ink">
+                    <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>
                 </button>
               </div>

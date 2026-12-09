@@ -6,22 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Grolo</title>
     <script>
-      // Restore the path saved by 404.html before React Router initializes.
+      // Restore the path carried by 404.html's ?redirect= query before
+      // React Router initializes.
       (function () {
         try {
-          var redirect = sessionStorage.getItem("redirect");
-          if (redirect) {
-            sessionStorage.removeItem("redirect");
+          var redirect = new URLSearchParams(location.search).get("redirect");
+          if (redirect && redirect.indexOf("/") === 0) {
             history.replaceState(null, "", redirect);
-            return;
-          }
-        } catch (e) {}
-        // Fallback: path may arrive in the query string when sessionStorage
-        // is unavailable (privacy modes, in-app browsers).
-        try {
-          var fallback = new URLSearchParams(location.search).get("redirect");
-          if (fallback && fallback.indexOf("/") === 0) {
-            history.replaceState(null, "", fallback);
           }
         } catch (e) {}
       })();

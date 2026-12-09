@@ -5,18 +5,14 @@
     <title>Grolo</title>
     <script>
       // GitHub Pages serves this file for any path that doesn't map to a
-      // real file. Save the requested path, then load the app shell at the
-      // site root so relative "./assets/" URLs resolve. The path is passed
-      // in the query string as a fallback for browsers where sessionStorage
-      // is unavailable — a blank page must never be left behind.
+      // real file. Load the app shell at the site root, carrying the
+      // original path in ?redirect= for index.html to restore.
+      // The destination always carries the path in ?redirect= so it is a
+      // unique cache key — a stale cached copy of "/" (older index.html
+      // with relative "./assets/" URLs) can never be reused for deep links.
       (function () {
         var fullPath = location.pathname + location.search + location.hash;
-        var stored = false;
-        try {
-          sessionStorage.setItem("redirect", fullPath);
-          stored = true;
-        } catch (e) {}
-        location.replace(stored ? "/" : "/?redirect=" + encodeURIComponent(fullPath));
+        location.replace("/?redirect=" + encodeURIComponent(fullPath));
       })();
     </script>
   </head>

@@ -8,33 +8,50 @@ import {
 } from "../lib/api/entities";
 import { getMarketplaceDiscovery, getMapLocations } from "../lib/api/discovery";
 
-function useResolved(load, key) {
-  const [value, setValue] = useState(null);
+function useResolvedState(load, key, label) {
+  const [state, setState] = useState({ data: null, status: key ? "loading" : "idle", error: null });
   const loadRef = useRef(load);
   loadRef.current = load;
 
   useEffect(() => {
     let cancelled = false;
-    setValue(null);
-    if (!key) return () => { cancelled = true; };
+    if (!key) {
+      setState({ data: null, status: "idle", error: null });
+      return () => { cancelled = true; };
+    }
+    setState({ data: null, status: "loading", error: null });
 
-    Promise.resolve(loadRef.current())
+    Promise.resolve()
+      .then(() => loadRef.current())
       .then((nextValue) => {
-        if (!cancelled) setValue(nextValue);
+        if (cancelled) return;
+        console.info(`[EntityResolution] ${label} resolved`, { key, found: nextValue != null });
+        setState({ data: nextValue, status: "resolved", error: null });
       })
       .catch((error) => {
+        if (cancelled) return;
+        console.error(`[EntityResolution] ${label} lookup failed`, { key, error });
+        setState({ data: null, status: "error", error });
       });
 
     return () => {
       cancelled = true;
     };
-  }, [key]);
+  }, [key, label]);
 
-  return value;
+  return state;
+}
+
+function useResolved(load, key) {
+  return useResolvedState(load, key, "entity").data;
 }
 
 export function useResolvedSeller(sellerId) {
   return useResolved(() => getSellerProfileById(sellerId), sellerId);
+}
+
+export function useResolvedSellerState(sellerId) {
+  return useResolvedState(() => getSellerProfileById(sellerId), sellerId, "seller");
 }
 
 export function useResolvedListingWithSeller(listing) {

@@ -35,7 +35,7 @@ import TrustSafetyActions from "../components/TrustSafetyActions";
 import UnavailableAccount from "../components/UnavailableAccount";
 import { useBlockedAccount } from "../hooks/useBlockedAccount";
 import { useTrustSafety } from "../context/TrustSafetyContext";
-import { useResolvedSeller } from "../hooks/useEntityResolution";
+import { useResolvedSellerState } from "../hooks/useEntityResolution";
 import { contentTimestamp } from "../utils/feedRanking";
 import { useEngagement } from "../context/EngagementContext";
 import BusinessLinks from "../components/BusinessLinks";
@@ -57,8 +57,18 @@ export default function SellerProfile() {
   const { getSellerProfile } = useSellerSettings();
   const { listings } = useListings();
   const [profileListings, setProfileListings] = useState(null);
-  const resolvedSeller = useResolvedSeller(sellerId);
-  const seller = resolvedSeller ?? sellers[sellerId] ?? { id: sellerId, name: "Seller" };
+  const sellerResolution = useResolvedSellerState(sellerId);
+  const resolvedSeller = sellerResolution.data;
+  const legacySellerEntry = sellers[sellerId];
+  const seller = resolvedSeller ?? legacySellerEntry ?? { id: sellerId, name: "Seller" };
+  const sellerLoading = sellerResolution.status === "loading" && !legacySellerEntry;
+  const sellerNotFound = (sellerResolution.status === "resolved" || sellerResolution.status === "error") && !resolvedSeller && !legacySellerEntry;
+  useEffect(() => {
+    console.info("[SellerProfile] route parameter", { sellerId });
+  }, [sellerId]);
+  useEffect(() => {
+    if (sellerNotFound) console.warn("[SellerProfile] seller not found", { sellerId, status: sellerResolution.status, error: sellerResolution.error });
+  }, [sellerNotFound, sellerId, sellerResolution.status, sellerResolution.error]);
   const profileSellerId = isCanonicalSellerId(resolvedSeller?.id)
     ? resolvedSeller.id
     : isCanonicalSellerId(sellerId) ? sellerId : null;
@@ -122,6 +132,30 @@ export default function SellerProfile() {
       tabScroll?.removeEventListener("scroll", saveState);
     };
   }, [activeTab, seller.id]);
+
+  if (sellerLoading) {
+    return (
+      <MobileScreenLayout>
+        <Header onBack={() => navigate(-1)} />
+        <div className="flex flex-1 items-center justify-center">
+          <p className="text-[14px] text-soft">Loading profile…</p>
+        </div>
+      </MobileScreenLayout>
+    );
+  }
+
+  if (sellerNotFound) {
+    return (
+      <MobileScreenLayout>
+        <Header onBack={() => navigate(-1)} />
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
+          <p className="text-[18px] font-semibold">Seller Not Found</p>
+          <p className="text-[13px] text-soft">This seller profile isn&apos;t available. The link may be incorrect or the account may no longer exist.</p>
+          <button type="button" onClick={() => navigate("/")} className="mt-2 rounded-lg bg-brand px-5 py-2.5 text-[14px] font-medium text-white">Back to Home</button>
+        </div>
+      </MobileScreenLayout>
+    );
+  }
 
   if (blocked) return <UnavailableAccount onBack={() => navigate(-1)} message={String(lastBlockedUserId) === String(seller.id) ? "Account blocked successfully." : undefined} />;
 

@@ -8,11 +8,22 @@
     <script>
       // Restore the path saved by 404.html before React Router initializes.
       (function () {
-        var redirect = sessionStorage.getItem("redirect");
-        if (redirect) {
-          sessionStorage.removeItem("redirect");
-          history.replaceState(null, "", redirect);
-        }
+        try {
+          var redirect = sessionStorage.getItem("redirect");
+          if (redirect) {
+            sessionStorage.removeItem("redirect");
+            history.replaceState(null, "", redirect);
+            return;
+          }
+        } catch (e) {}
+        // Fallback: path may arrive in the query string when sessionStorage
+        // is unavailable (privacy modes, in-app browsers).
+        try {
+          var fallback = new URLSearchParams(location.search).get("redirect");
+          if (fallback && fallback.indexOf("/") === 0) {
+            history.replaceState(null, "", fallback);
+          }
+        } catch (e) {}
       })();
     </script>
     <script>

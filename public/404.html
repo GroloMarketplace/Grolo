@@ -5,16 +5,19 @@
     <title>Grolo</title>
     <script>
       // GitHub Pages serves this file for any path that doesn't map to a
-      // real file. Save the requested path, then walk up one directory at
-      // a time until the site root serves index.html, where the stored
-      // path is restored for React Router. The path is only stored once
-      // so nested redirects don't overwrite the original URL.
-      if (!sessionStorage.getItem("redirect")) {
-        sessionStorage.setItem("redirect", location.pathname + location.search + location.hash);
-      }
-      var path = location.pathname.replace(/\/+$/, "");
-      var parent = path.replace(/\/[^/]*$/, "/");
-      location.replace(parent || "/");
+      // real file. Save the requested path, then load the app shell at the
+      // site root so relative "./assets/" URLs resolve. The path is passed
+      // in the query string as a fallback for browsers where sessionStorage
+      // is unavailable — a blank page must never be left behind.
+      (function () {
+        var fullPath = location.pathname + location.search + location.hash;
+        var stored = false;
+        try {
+          sessionStorage.setItem("redirect", fullPath);
+          stored = true;
+        } catch (e) {}
+        location.replace(stored ? "/" : "/?redirect=" + encodeURIComponent(fullPath));
+      })();
     </script>
   </head>
   <body></body>

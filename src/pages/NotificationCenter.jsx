@@ -47,6 +47,8 @@ function activityCopy(notification) {
   if (notification.type === "order_ready_for_pickup") return notification.message || "Your order is ready for pickup.";
   if (notification.type === "order_completed") return notification.message || "Your order has been completed.";
   if (notification.type === "order_status") return notification.title || `${person} updated an order`;
+  if (notification.type === "organizer_verification_request") return "New organizer verification request received.";
+  if (notification.type?.startsWith("market_application")) return notification.message || "Market application update.";
   return notification.title || "New community activity";
 }
 
@@ -57,10 +59,14 @@ function notificationActions(notification) {
   if (notification.type === "new_message" || notification.type === "message_received") return [{ label: "Reply", path: notification.relatedId ? `/messages/${notification.relatedId}` : "/messages" }];
   if (["event_attendance", "event_rsvp"].includes(notification.type)) return [{ label: "View Event", path: notification.relatedId ? `/event/${notification.relatedId}` : null }];
   if (["order_received", "order_created", "order_status", "order_preparing", "order_ready_for_pickup", "order_completed"].includes(notification.type)) return [{ label: "View Order", path: notification.relatedId ? `/orders/${encodeURIComponent(notification.relatedId)}` : "/orders" }];
+  if (notification.type === "organizer_verification_request") return [{ label: "Review Request", path: "/admin/verification-requests" }];
   return [];
 }
 
 function notificationPath(notification) {
+  if (notification.type === "organizer_verification_request") return "/admin/verification-requests";
+  if (notification.type === "market_application_received") return notification.relatedId ? `/markets/${notification.relatedId}/applications` : "/markets";
+  if (notification.type?.startsWith("market_application_")) return "/my-market-applications";
   if (!notification.relatedId) return null;
   if (["order_received", "order_created", "order_status", "order_preparing", "order_ready_for_pickup", "order_completed"].includes(notification.type)) return `/orders/${encodeURIComponent(notification.relatedId)}`;
   if (notification.type === "review_received") return `/my-shop/reviews`;

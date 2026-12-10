@@ -61,6 +61,26 @@ alter table profiles add column if not exists onboarding_completed boolean not n
 alter table profiles add column if not exists accepted_terms boolean not null default false;
 alter table profiles add column if not exists accepted_terms_at timestamptz;
 alter table profiles add column if not exists is_official boolean not null default false;
+alter table profiles add column if not exists organizer_enabled boolean not null default false;
+alter table profiles add column if not exists organizer_organization_name text;
+alter table profiles add column if not exists organizer_name text;
+alter table profiles add column if not exists organizer_contact_email text;
+alter table profiles add column if not exists organizer_url text;
+alter table profiles add column if not exists verification_status text not null default 'unverified';
+alter table profiles add column if not exists verification_submitted_at timestamptz;
+alter table profiles add column if not exists verified_at timestamptz;
+alter table profiles add column if not exists verified_by uuid references auth.users(id) on delete set null;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint where conname = 'profiles_verification_status_check'
+  ) then
+    alter table profiles
+      add constraint profiles_verification_status_check
+      check (verification_status in ('unverified', 'pending', 'verified'));
+  end if;
+end $$;
 
 alter table profiles enable row level security;
 

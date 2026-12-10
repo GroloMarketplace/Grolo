@@ -24,6 +24,7 @@ import LocationAutocomplete from "../components/LocationAutocomplete";
 import { SaveButton, SaveToast, useSaveFeedback } from "../components/SaveFeedback";
 import { requestNativePushPermission } from "../lib/pushNotifications";
 import { useTheme } from "../context/ThemeContext";
+import { OrganizerActivationCard } from "./OrganizerHub";
 
 const SELLER_ID = "current-user";
 const seller = { rating: 0 };
@@ -39,7 +40,8 @@ function SellerAccountSettings() {
   const routeLocation = useLocation();
   const { isSidebarOpen, closeSidebar } = useSidebar();
   const { sellerOrders } = useOrders();
-  const { user } = useAuth();
+  const { user, profile: authProfile } = useAuth();
+  const showOrganizerHub = !(authProfile?.organizer_enabled && authProfile?.verification_status === "verified");
   const reputationSnapshot = useReputationSnapshot(user?.id ?? "current-user");
   const { getFollowerCount } = useFollow();
   const { getPaymentMethods, updatePaymentMethods, updateFulfillment } = usePaymentMethods();
@@ -186,14 +188,14 @@ function SellerAccountSettings() {
           <div className="flex flex-col gap-5 pb-6">
             <Section title="Store Profile">
               <div className="flex items-center gap-4">
-                <img src={avatar} alt={name} className="h-20 w-20 rounded-full object-cover" />
+                {avatar ? <img src={avatar} alt={name} className="h-20 w-20 rounded-full object-cover" /> : <div className="h-20 w-20 rounded-full bg-brand-soft" />}
                 <div className="flex flex-col gap-2">
                   <span className="text-[14px] font-medium">Profile Picture</span>
                   <div className="text-[11px] leading-[140%] text-soft">Recommended: 800 × 800 px<br />Automatically optimized · Up to 10 MB source<br />JPG, PNG, WEBP</div><FileButton label="Change Profile Picture" accept="image/jpeg,image/png,image/webp" onChange={(event) => handleFile(event, setAvatar, "avatar")} />{uploadProgress?.kind === "avatar" && <UploadProgress {...uploadProgress} />}
                 </div>
               </div>
               <div className="mt-4 flex items-center gap-3">
-                <img src={banner} alt="Store banner" className="h-20 flex-1 rounded-lg object-cover" />
+                {banner ? <img src={banner} alt="Store banner" className="h-20 flex-1 rounded-lg object-cover" /> : <div className="h-20 flex-1 rounded-lg bg-brand-soft" />}
                 <div className="flex flex-col items-start gap-2"><div className="text-[11px] leading-[140%] text-soft">Recommended Banner Size<br /><span className="font-medium text-body">1500 × 500 px</span><br />Maximum Size: 5 MB<br />JPG, PNG, WEBP<br />Choose a wide image that represents your business.</div><FileButton label="Upload / Change Store Banner" accept="image/jpeg,image/png,image/webp" onChange={(event) => handleFile(event, setBanner, "banner")} />{uploadProgress?.kind === "banner" && <UploadProgress {...uploadProgress} />}</div>
               </div>
               {uploadWarning && <p className="mt-3 text-[12px] text-amber-700">{uploadWarning}</p>}
@@ -257,6 +259,10 @@ function SellerAccountSettings() {
               <PushPermissionButton status={pushPermissionStatus} onStatusChange={setPushPermissionStatus} />
             </Section>
 
+            {showOrganizerHub && <Section title="Organizer Hub">
+              <OrganizerActivationCard compact />
+            </Section>}
+
             <AppearanceSection />
 
             <div className="flex flex-col gap-2">
@@ -274,7 +280,8 @@ function SellerAccountSettings() {
 function BuyerAccountSettings() {
   const navigate = useNavigate();
   const { canSeller } = useProfileMode();
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+  const showOrganizerHub = !(profile?.organizer_enabled && profile?.verification_status === "verified");
   const { isSidebarOpen, closeSidebar } = useSidebar();
   const { settings, updateSettings, refreshLocation } = useBuyerSettings();
   const [displayName, setDisplayName] = useState(settings.displayName);
@@ -346,7 +353,7 @@ function BuyerAccountSettings() {
           <div className="flex flex-col gap-5 pb-6">
             <Section title="Profile">
               <div className="flex items-center gap-4">
-                <img src={avatar} alt={displayName} className="h-20 w-20 rounded-full object-cover" />
+                {avatar ? <img src={avatar} alt={displayName} className="h-20 w-20 rounded-full object-cover" /> : <div className="h-20 w-20 rounded-full bg-brand-soft" />}
                 <div className="flex flex-col gap-2"><span className="text-[14px] font-medium">Profile Picture</span><FileButton label="Change Profile Picture" accept="image/*" onChange={handleFile} />{profileUploadProgress && <UploadProgress {...profileUploadProgress} />}</div>
               </div>
             </Section>
@@ -414,6 +421,10 @@ function BuyerAccountSettings() {
             <Section title="Privacy & Safety">
               <button type="button" onClick={() => navigate("/blocked-users")} className="flex w-full items-center justify-between rounded-lg bg-brand-soft p-3 text-left text-[14px] font-medium text-brand">Blocked Users <span aria-hidden="true">›</span></button>
             </Section>
+
+            {showOrganizerHub && <Section title="Organizer Hub">
+              <OrganizerActivationCard compact />
+            </Section>}
 
             <AppearanceSection />
 

@@ -75,6 +75,13 @@ export default function AdminModeration() {
     <MobileScreenLayout>
       <Header title="Trust & Safety" onBack={() => navigate("/shop")} />
       <div className="flex-1 overflow-y-auto px-4 py-5 no-scrollbar">
+        <button type="button" onClick={() => navigate("/admin/verification-requests")} className="mb-4 flex w-full items-center justify-between rounded-xl border border-line bg-surface p-4 text-left">
+          <span>
+            <span className="block text-[15px] font-semibold">Organizer Verification</span>
+            <span className="mt-0.5 block text-[12px] text-soft">Review pending market organizer requests</span>
+          </span>
+          <span aria-hidden="true" className="text-brand">›</span>
+        </button>
         {moderationNotifications.length > 0 && <section className="mb-5 rounded-xl border border-[#F3D38A] bg-warning-soft p-4">
           <div className="mb-3 flex items-center justify-between"><h2 className="text-[16px] font-semibold">Moderation notifications</h2><span className="text-[12px] text-soft">{moderationNotifications.filter((notification) => !notification.read).length} unread</span></div>
           <div className="flex flex-col gap-2">{moderationNotifications.map((notification) => <article key={notification.id} className={`rounded-lg border p-3 ${notification.read ? "border-line bg-surface" : "border-[#F3D38A] bg-warning-soft"}`}>

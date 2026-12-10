@@ -43,6 +43,7 @@ import { usePosts } from "../context/PostContext";
 import TradeBadge from "../components/TradeBadge";
 import PromotionBadge from "../components/PromotionBadge";
 import TrustSafetyActions from "../components/TrustSafetyActions";
+import ProfileAvatar from "../components/ProfileAvatar";
 import { useBuyerSettings } from "../context/BuyerSettingsContext";
 import { useNotifications } from "../context/NotificationContext";
 import { useTrustSafety } from "../context/TrustSafetyContext";
@@ -631,7 +632,7 @@ function ListingFeedCard({ product, onOpenDetail, onShare }) {
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <button type="button" onPointerDown={(event) => event.stopPropagation()} onClick={openStore} className="flex min-w-0 items-center gap-2 text-left">
-            <img src={seller?.avatar ?? ""} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" />
+            <ProfileAvatar profile={seller} size="w-8 h-8" className="shrink-0" />
             <span className="truncate text-[14px] font-semibold text-identity">{seller?.name ?? product.shop}</span>
             <OfficialBadge accountId={product.sellerId} />
           </button>
@@ -684,7 +685,7 @@ function PromotionFeedCard({ promotion, product, onOpenDetail, onShare }) {
     <article className="px-4 pt-3 pb-3">
       <div className="flex items-center justify-between gap-2">
         <button type="button" onClick={openSeller} className="flex min-w-0 items-center gap-2 text-left">
-          <img src={seller.avatar ?? ""} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" />
+          <ProfileAvatar profile={seller} size="w-8 h-8" className="shrink-0" />
           <span className="truncate text-[14px] font-semibold text-identity">{storeName}</span>
           <OfficialBadge accountId={promotion.sellerId} />
         </button>
@@ -808,11 +809,7 @@ function EventPost({ event, onOpenDetail, onComment, onShare }) {
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-3">
           <button onClick={openSeller} className="shrink-0">
-            <img
-              src={seller?.avatar}
-              alt={seller?.name}
-              className="w-8 h-8 rounded-full object-cover hover:opacity-80 transition-opacity"
-            />
+            <ProfileAvatar profile={seller} size="w-8 h-8" className="hover:opacity-80 transition-opacity" />
           </button>
           <div className="flex flex-col">
             <div className="flex min-w-0 max-w-full items-center gap-1 overflow-hidden whitespace-nowrap">
@@ -841,11 +838,13 @@ function EventPost({ event, onOpenDetail, onComment, onShare }) {
         onClick={openEvent}
         className="relative w-full aspect-square overflow-hidden mt-2"
       >
-        <img
-          src={event.image}
-          alt={event.title}
-          className="w-full h-full object-cover hover:opacity-90 transition-opacity"
-        />
+        {event.image
+          ? <img
+              src={event.image}
+              alt={event.title}
+              className="w-full h-full object-cover hover:opacity-90 transition-opacity"
+            />
+          : <div className="flex h-full w-full items-center justify-center bg-brand-soft text-brand"><Store aria-hidden="true" className="h-16 w-16" strokeWidth={1.3} /></div>}
         <span className="absolute right-2 top-2 rounded-full bg-positive-soft px-2 py-1 text-[12px] font-medium text-positive-ink shadow-sm">
           {eventStatus(event)}
         </span>
@@ -1039,11 +1038,7 @@ function Post({ post, stacked, onOpenDetail, onComment, onShare }) {
 
   const avatar = (
     <button onClick={handleSellerClick} className="shrink-0">
-      <img
-        src={postAvatar}
-        alt={post.name}
-        className="w-8 h-8 rounded-full object-cover hover:opacity-80 transition-opacity"
-      />
+      <ProfileAvatar profile={{ avatar: postAvatar, name: post.name }} size="w-8 h-8" className="hover:opacity-80 transition-opacity" />
     </button>
   );
 
@@ -1486,11 +1481,7 @@ export function Notifications() {
                   aria-label={`View ${n.name} profile`}
                   className="rounded-full disabled:cursor-default"
                 >
-                  <img
-                    src={n.avatar}
-                    alt={n.name}
-                    className="h-12 w-12 rounded-full object-cover transition-opacity hover:opacity-80"
-                  />
+                  <ProfileAvatar profile={{ avatar: n.avatar, name: n.name }} size="h-12 w-12" className="transition-opacity hover:opacity-80" />
                 </button>
                 <span className="pointer-events-none absolute left-0 top-8 h-1.5 w-1.5 rounded-full bg-brand" />
               </div>

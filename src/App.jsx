@@ -84,6 +84,16 @@ import FoundingMember from "./pages/FoundingMember";
 import TrustReputation from "./pages/TrustReputation";
 import SuspendedAccount from "./pages/SuspendedAccount";
 import BlockedUsers from "./pages/BlockedUsers";
+import OrganizerHub from "./pages/OrganizerHub";
+import OrganizerVerification from "./pages/OrganizerVerification";
+import VerificationRequests from "./pages/VerificationRequests";
+import AdminCentre from "./pages/AdminCentre";
+import Markets from "./pages/Markets";
+import MarketDetail from "./pages/MarketDetail";
+import MarketEditor from "./pages/MarketEditor";
+import VendorApplication from "./pages/VendorApplication";
+import MarketApplications from "./pages/MarketApplications";
+import MyMarketApplications from "./pages/MyMarketApplications";
 
 const Messages = lazy(() => import("./pages/Messages"));
 const Chat = lazy(() => import("./pages/Chat"));
@@ -355,7 +365,16 @@ export default function App() {
             </PhoneFrame>
           }
         />
+        <Route path="/admin-centre" element={<PhoneFrame><ProtectedRoute><AdminCentre /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/markets" element={<PhoneFrame><Markets /></PhoneFrame>} />
+        <Route path="/market/:marketId" element={<PhoneFrame><MarketDetail /></PhoneFrame>} />
+        <Route path="/markets/new" element={<PhoneFrame><ProtectedRoute><MarketEditor /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/markets/:marketId/edit" element={<PhoneFrame><ProtectedRoute><MarketEditor /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/market/:marketId/apply" element={<PhoneFrame><ProtectedRoute><VendorApplication /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/markets/:marketId/applications" element={<PhoneFrame><ProtectedRoute><MarketApplications /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/my-market-applications" element={<PhoneFrame><ProtectedRoute><MyMarketApplications /></ProtectedRoute></PhoneFrame>} />
         <Route path="/admin/moderation" element={<PhoneFrame><AdminRoute><AdminModeration /></AdminRoute></PhoneFrame>} />
+        <Route path="/admin/verification-requests" element={<PhoneFrame><AdminRoute><VerificationRequests /></AdminRoute></PhoneFrame>} />
         <Route
           path="/create-listing"
           element={
@@ -418,6 +437,8 @@ export default function App() {
             </PhoneFrame>
           }
         />
+        <Route path="/organizer-hub" element={<PhoneFrame><ProtectedRoute><OrganizerHub /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/organizer-verification" element={<PhoneFrame><ProtectedRoute><OrganizerVerification /></ProtectedRoute></PhoneFrame>} />
         <Route
           path="/account-settings"
           element={

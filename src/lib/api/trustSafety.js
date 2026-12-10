@@ -118,6 +118,16 @@ export async function markModerationNotificationRead(notificationId) {
   if (error) throw error;
 }
 
+export async function getOpenReportsCount() {
+  requireSupabase();
+  const { count, error } = await supabase
+    .from("reports")
+    .select("id", { count: "exact", head: true })
+    .eq("status", "Open");
+  if (error) throw error;
+  return count ?? 0;
+}
+
 export async function getAdminReports({ status, limit = 30, offset = 0 } = {}) {
   requireSupabase();
   let query = supabase

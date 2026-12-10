@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/check-env.mjs",
     "build": "vite build",
     "lint": "oxlint",
     "test": "node --test tests/launch-workflows.test.js",

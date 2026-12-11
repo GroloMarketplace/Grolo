@@ -13,17 +13,22 @@ function projectReferenceFromUrl(url) {
 
 export const supabaseProjectUrl = supabaseUrl ?? null;
 export const supabaseProjectReference = projectReferenceFromUrl(supabaseUrl);
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
+
 export const supabaseEnvironmentDiagnostics = {
   mode: import.meta.env.MODE ?? null,
   projectUrl: supabaseProjectUrl,
   projectReference: supabaseProjectReference,
   anonKeyConfigured: Boolean(supabaseAnonKey),
+  anonKeyPrefix: supabaseAnonKey ? supabaseAnonKey.slice(0, 20) : null,
+  anonKeyLength: supabaseAnonKey ? supabaseAnonKey.length : 0,
+  isSupabaseConfigured,
 };
 
-export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
-
-
 if (!isSupabaseConfigured) {
+  console.error("[supabaseClient] Supabase is NOT configured", supabaseEnvironmentDiagnostics);
+} else {
+  console.log("[supabaseClient] Supabase configured", supabaseEnvironmentDiagnostics);
 }
 
 async function fetchWithSupabaseDiagnostics(input, init) {

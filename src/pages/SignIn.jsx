@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import { isSupabaseConfigured } from "../lib/supabaseClient";
+import { isSupabaseConfigured, supabaseEnvironmentDiagnostics } from "../lib/supabaseClient";
 import MobileScreenLayout from "../components/MobileScreenLayout";
 import groloLogo from "../assets/grolo-app-icon.png";
 
@@ -78,7 +78,7 @@ export default function SignIn() {
     setError("");
     if (!normalizedEmail || !isValidEmail(normalizedEmail)) { setError("Enter a valid email address."); return; }
     if (forgot) {
-      try { setStatus("sending"); await sendPasswordReset(normalizedEmail); setStatus("sent"); } catch (err) { setError(err.message || "Unable to send the reset email."); setStatus("idle"); }
+      try { setStatus("sending"); await sendPasswordReset(normalizedEmail); setStatus("sent"); } catch (err) { setError((err.message || "Unable to send the reset email.") + (isSupabaseConfigured ? "" : ` Diagnostics: ${JSON.stringify(supabaseEnvironmentDiagnostics)}`)); setStatus("idle"); }
       return;
     }
     const passwordError = validatePassword(password);
@@ -86,7 +86,7 @@ export default function SignIn() {
     if (signup && !name.trim()) { setError("Name is required."); return; }
     if (signup && password !== confirmPassword) { setError("Passwords do not match."); return; }
     if (signup && !termsAccepted) { setError("You must agree to the Terms of Use, Privacy Policy, and Community Guidelines to continue."); return; }
-    if (!isSupabaseConfigured) { setError("Authentication is currently unavailable. Please try again later."); return; }
+    if (!isSupabaseConfigured) { setError(`Authentication is currently unavailable. Diagnostics: ${JSON.stringify(supabaseEnvironmentDiagnostics)}`); return; }
     try {
       setStatus("working");
       if (signup) {

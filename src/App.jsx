@@ -94,6 +94,10 @@ import MarketEditor from "./pages/MarketEditor";
 import VendorApplication from "./pages/VendorApplication";
 import MarketApplications from "./pages/MarketApplications";
 import MyMarketApplications from "./pages/MyMarketApplications";
+import VendorCommunity from "./pages/VendorCommunity";
+import VendorCommunityMembers from "./pages/VendorCommunityMembers";
+import MyVendorCommunities from "./pages/MyVendorCommunities";
+import MarketGroupChat from "./pages/MarketGroupChat";
 
 const Messages = lazy(() => import("./pages/Messages"));
 const Chat = lazy(() => import("./pages/Chat"));
@@ -101,6 +105,7 @@ const Checkout = lazy(() => import("./pages/Checkout"));
 const OrderConfirmation = lazy(() => import("./pages/OrderConfirmation"));
 const ShopHome = lazy(() => import("./pages/ShopHome"));
 const Analytics = lazy(() => import("./pages/Analytics"));
+const Insights = lazy(() => import("./pages/Insights"));
 const AdminModeration = lazy(() => import("./pages/AdminModeration"));
 const StoreCheckout = lazy(() => import("./pages/StoreCheckout"));
 const CreateListing = lazy(() => import("./pages/CreateListing"));
@@ -365,6 +370,16 @@ export default function App() {
             </PhoneFrame>
           }
         />
+        <Route
+          path="/insights"
+          element={
+            <PhoneFrame>
+              <ProtectedRoute sellerOnly>
+                <Insights />
+              </ProtectedRoute>
+            </PhoneFrame>
+          }
+        />
         <Route path="/admin-centre" element={<PhoneFrame><ProtectedRoute><AdminCentre /></ProtectedRoute></PhoneFrame>} />
         <Route path="/markets" element={<PhoneFrame><Markets /></PhoneFrame>} />
         <Route path="/market/:marketId" element={<PhoneFrame><MarketDetail /></PhoneFrame>} />
@@ -373,6 +388,10 @@ export default function App() {
         <Route path="/market/:marketId/apply" element={<PhoneFrame><ProtectedRoute><VendorApplication /></ProtectedRoute></PhoneFrame>} />
         <Route path="/markets/:marketId/applications" element={<PhoneFrame><ProtectedRoute><MarketApplications /></ProtectedRoute></PhoneFrame>} />
         <Route path="/my-market-applications" element={<PhoneFrame><ProtectedRoute><MyMarketApplications /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/vendor-community/:communityId" element={<PhoneFrame><ProtectedRoute><VendorCommunity /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/vendor-community/:communityId/members" element={<PhoneFrame><ProtectedRoute><VendorCommunityMembers /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/my-vendor-communities" element={<PhoneFrame><ProtectedRoute><MyVendorCommunities /></ProtectedRoute></PhoneFrame>} />
+        <Route path="/market-chat/:communityId" element={<PhoneFrame><ProtectedRoute><MarketGroupChat /></ProtectedRoute></PhoneFrame>} />
         <Route path="/admin/moderation" element={<PhoneFrame><AdminRoute><AdminModeration /></AdminRoute></PhoneFrame>} />
         <Route path="/admin/verification-requests" element={<PhoneFrame><AdminRoute><VerificationRequests /></AdminRoute></PhoneFrame>} />
         <Route

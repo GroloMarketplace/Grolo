@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Settings } from "lucide-react";
 import Header from "../components/Header";
@@ -48,6 +48,9 @@ function activityCopy(notification) {
   if (notification.type === "order_completed") return notification.message || "Your order has been completed.";
   if (notification.type === "order_status") return notification.title || `${person} updated an order`;
   if (notification.type === "organizer_verification_request") return "New organizer verification request received.";
+  if (notification.type === "market_announcement") return "New market announcement.";
+  if (notification.type === "market_resource") return "New market resource available.";
+  if (notification.type === "booth_assignment") return "Your booth assignment has been updated.";
   if (notification.type?.startsWith("market_application")) return notification.message || "Market application update.";
   return notification.title || "New community activity";
 }
@@ -60,13 +63,22 @@ function notificationActions(notification) {
   if (["event_attendance", "event_rsvp"].includes(notification.type)) return [{ label: "View Event", path: notification.relatedId ? `/event/${notification.relatedId}` : null }];
   if (["order_received", "order_created", "order_status", "order_preparing", "order_ready_for_pickup", "order_completed"].includes(notification.type)) return [{ label: "View Order", path: notification.relatedId ? `/orders/${encodeURIComponent(notification.relatedId)}` : "/orders" }];
   if (notification.type === "organizer_verification_request") return [{ label: "Review Request", path: "/admin/verification-requests" }];
+  if (notification.type === "market_announcement") return [{ label: "View Community", path: notification.relatedId ? `/vendor-community/${notification.relatedId}` : "/my-vendor-communities" }];
+  if (notification.type === "market_resource") return [{ label: "View Resources", path: notification.relatedId ? `/vendor-community/${notification.relatedId}?section=resources` : "/my-vendor-communities" }];
+  if (notification.type === "booth_assignment") return [{ label: "View Community", path: notification.relatedId ? `/vendor-community/${notification.relatedId}` : "/my-vendor-communities" }];
+  if (notification.type === "market_application_payment_required") return [{ label: "Pay Now", path: notification.relatedId ? `/market/${notification.relatedId}` : "/my-vendor-communities" }];
+  if (notification.type === "market_application_paid") return [{ label: "View Community", path: "/my-vendor-communities" }];
   return [];
 }
 
 function notificationPath(notification) {
   if (notification.type === "organizer_verification_request") return "/admin/verification-requests";
+  if (notification.type === "market_announcement") return notification.relatedId ? `/vendor-community/${notification.relatedId}` : "/my-vendor-communities";
+  if (notification.type === "market_resource") return notification.relatedId ? `/vendor-community/${notification.relatedId}?section=resources` : "/my-vendor-communities";
+  if (notification.type === "booth_assignment") return notification.relatedId ? `/vendor-community/${notification.relatedId}` : "/my-vendor-communities";
   if (notification.type === "market_application_received") return notification.relatedId ? `/markets/${notification.relatedId}/applications` : "/markets";
-  if (notification.type?.startsWith("market_application_")) return "/my-market-applications";
+  if (notification.type === "market_application_payment_required") return notification.relatedId ? `/market/${notification.relatedId}` : "/my-vendor-communities";
+  if (notification.type?.startsWith("market_application_")) return "/my-vendor-communities";
   if (!notification.relatedId) return null;
   if (["order_received", "order_created", "order_status", "order_preparing", "order_ready_for_pickup", "order_completed"].includes(notification.type)) return `/orders/${encodeURIComponent(notification.relatedId)}`;
   if (notification.type === "review_received") return `/my-shop/reviews`;
@@ -86,6 +98,24 @@ export default function NotificationCenter() {
   const { confirmAttendance } = useEvents();
   const [attendanceResponses, setAttendanceResponses] = useState({});
   const [attendanceErrors, setAttendanceErrors] = useState({});
+  const [autoReadIds, setAutoReadIds] = useState(null);
+  const markReadRef = useRef(markRead);
+  markReadRef.current = markRead;
+
+  // Snapshot the notifications visible when the page opens, then mark them
+  // read after 5 seconds. Notifications arriving afterward stay unread.
+  useEffect(() => {
+    if (loading || autoReadIds !== null) return;
+    setAutoReadIds(notifications.filter((notification) => !notification.read && !notification.isRead).map((notification) => notification.id));
+  }, [loading, notifications, autoReadIds]);
+
+  useEffect(() => {
+    if (!autoReadIds?.length) return undefined;
+    const timer = window.setTimeout(() => {
+      autoReadIds.forEach((id) => markReadRef.current(id));
+    }, 5000);
+    return () => window.clearTimeout(timer);
+  }, [autoReadIds]);
   const chronologicalNotifications = useMemo(
     () => [...notifications].sort((first, second) => new Date(second.created_at).getTime() - new Date(first.created_at).getTime()),
     [notifications],

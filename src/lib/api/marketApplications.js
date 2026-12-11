@@ -12,7 +12,21 @@ export const APPLICATION_STATUS_LABELS = {
   withdrawn: "Withdrawn",
 };
 
+export const PAYMENT_STATUS_LABELS = {
+  not_required: "No fee",
+  unpaid: "Payment Required",
+  paid: "Paid",
+  refunded: "Refunded",
+};
+
 export const ACTIVE_APPLICATION_STATUSES = ["pending", "approved", "waitlisted"];
+
+// A vendor is an official participant only once approved AND paid
+// (or the market has no fee). Community membership mirrors this rule.
+export function isVendorParticipant(application) {
+  return application?.status === "approved"
+    && ["paid", "not_required"].includes(application.paymentStatus ?? "not_required");
+}
 
 export function applicationFromRow(row) {
   if (!row) return null;
@@ -21,16 +35,21 @@ export function applicationFromRow(row) {
     marketId: row.market_id,
     vendorId: row.vendor_id,
     status: row.status ?? "pending",
+    paymentStatus: row.payment_status ?? "not_required",
+    paidAt: row.paid_at ?? null,
     category: row.category ?? "",
     message: row.application_message ?? "",
     organizerNotes: row.organizer_notes ?? "",
+    contactEmail: row.contact_email ?? "",
+    approvedAt: row.approved_at ?? null,
     marketTitle: row.markets?.title ?? row.market_title ?? "",
+    marketBoothFee: row.markets?.booth_fee ?? null,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
 }
 
-const APPLICATION_SELECT = "*, markets(title)";
+const APPLICATION_SELECT = "*, markets(title, booth_fee)";
 
 export async function getMarketApplications(marketId) {
   requireSupabase();
@@ -66,13 +85,14 @@ export async function getMyApplicationForMarket(marketId, vendorId) {
   return applicationFromRow(data);
 }
 
-export async function submitMarketApplication({ marketId, category, message, notes }) {
+export async function submitMarketApplication({ marketId, category, message, notes, contactEmail }) {
   requireSupabase();
   const { data, error } = await supabase.rpc("submit_market_application", {
     p_market_id: marketId,
     p_category: category ?? "",
     p_message: message ?? "",
     p_notes: notes ?? null,
+    p_contact_email: contactEmail ?? null,
   });
   if (error) throw error;
   return applicationFromRow(data);
@@ -85,12 +105,33 @@ export async function withdrawMarketApplication(applicationId) {
   return applicationFromRow(data);
 }
 
+export async function updateVendorRosterNote(applicationId, notes) {
+  requireSupabase();
+  const { data, error } = await supabase.rpc("update_vendor_roster_note", {
+    p_application_id: applicationId,
+    p_notes: notes ?? "",
+  });
+  if (error) throw error;
+  return applicationFromRow(data);
+}
+
 export async function reviewMarketApplication(applicationId, status, notes = null) {
   requireSupabase();
   const { data, error } = await supabase.rpc("review_market_application", {
     p_application_id: applicationId,
     p_status: status,
     p_notes: notes,
+  });
+  if (error) throw error;
+  return applicationFromRow(data);
+}
+
+// Records vendor fee payment (organizer for offline payments today; a future
+// Stripe Connect webhook will call the same RPC via the service role).
+export async function recordMarketApplicationPayment(applicationId) {
+  requireSupabase();
+  const { data, error } = await supabase.rpc("record_market_application_payment", {
+    p_application_id: applicationId,
   });
   if (error) throw error;
   return applicationFromRow(data);

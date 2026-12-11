@@ -19,6 +19,8 @@ export default function VendorApplication() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [category, setCategory] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [emailTouched, setEmailTouched] = useState(false);
   const [message, setMessage] = useState("");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -44,6 +46,10 @@ export default function VendorApplication() {
     return () => { cancelled = true; };
   }, [marketId, user?.id]);
 
+  useEffect(() => {
+    if (!emailTouched) setContactEmail(sellerProfile.email || user?.email || "");
+  }, [sellerProfile.email, user?.email, emailTouched]);
+
   const activeApplication = existing && ACTIVE_APPLICATION_STATUSES.includes(existing.status) ? existing : null;
   const socialLinks = [sellerProfile.website, sellerProfile.instagram, sellerProfile.facebook, sellerProfile.tiktok, sellerProfile.youtube, sellerProfile.etsy].filter(Boolean);
 
@@ -51,10 +57,12 @@ export default function VendorApplication() {
     event.preventDefault();
     setError("");
     if (!category) return setError("Select a product category.");
+    if (!contactEmail.trim()) return setError("Enter a contact email so the organizer can reach you.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail.trim())) return setError("Please enter a valid contact email.");
     if (!message.trim()) return setError("Tell the organizer why you'd be a good fit for this market.");
     setSubmitting(true);
     try {
-      await submitMarketApplication({ marketId, category, message: message.trim(), notes: notes.trim() || null });
+      await submitMarketApplication({ marketId, category, message: message.trim(), notes: notes.trim() || null, contactEmail: contactEmail.trim() });
       navigate("/my-market-applications");
     } catch (submitError) {
       setError(submitError?.message || "Your application could not be submitted.");
@@ -120,6 +128,17 @@ export default function VendorApplication() {
                       ))}
                     </div>
                   </div>
+                  <label className="flex flex-col gap-2 text-[14px] font-medium">
+                    Contact Email *
+                    <input
+                      type="email"
+                      value={contactEmail}
+                      onChange={(event) => { setEmailTouched(true); setContactEmail(event.target.value); }}
+                      placeholder="you@example.com"
+                      className="rounded-lg border border-line px-3 py-3 text-[14px] font-normal outline-none focus:border-brand"
+                    />
+                    <span className="text-[11px] font-normal text-soft">This email will be shared with market organizers for market communications.</span>
+                  </label>
                   <label className="flex flex-col gap-2 text-[14px] font-medium">
                     Why would you be a good fit for this market?
                     <textarea value={message} onChange={(event) => setMessage(event.target.value)} rows={4} placeholder="Tell the organizer about your products and why they belong at this market." className="resize-none rounded-lg border border-line px-3 py-3 text-[14px] font-normal outline-none focus:border-brand" />

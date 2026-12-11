@@ -6,7 +6,8 @@ import { useBuyerSettings } from "../context/BuyerSettingsContext";
 import { useSellerSettings } from "../context/SellerSettingsContext";
 import ProfileAvatar from "./ProfileAvatar";
 import { useAdminPendingCount } from "../hooks/useAdminPendingCount";
-import { useOrganizerPendingCount } from "../hooks/useOrganizerPendingCount";
+import { useMyVendorCommunityCount } from "../hooks/useMyVendorCommunityCount";
+import { useCommunityUnreadCounts } from "../hooks/useCommunityUnreadCounts";
 
 export default function Sidebar({ isOpen, onClose, mode = "seller" }) {
   const navigate = useNavigate();
@@ -14,7 +15,8 @@ export default function Sidebar({ isOpen, onClose, mode = "seller" }) {
   const [deleteText, setDeleteText] = useState("");
   const { signOut, profile } = useAuth();
   const { total: adminPendingCount } = useAdminPendingCount();
-  const { total: organizerPendingCount } = useOrganizerPendingCount();
+  const vendorCommunityCount = useMyVendorCommunityCount();
+  const { total: unreadCommunityContent } = useCommunityUnreadCounts();
   const { canSeller, setProfileMode } = useProfileMode();
   const { settings: buyerSettings } = useBuyerSettings();
   const { getSellerProfile } = useSellerSettings();
@@ -27,20 +29,16 @@ export default function Sidebar({ isOpen, onClose, mode = "seller" }) {
 
   const sellerItems = [
     ["Store Orders", "/my-shop/orders"],
-    ["Analytics", "/analytics"],
-    ["Performance", "/profit"],
-    ["Markets", "/markets"],
-    ["My Market Applications", "/my-market-applications"],
+    ["Insights", "/insights"],
+    ["Find Markets", "/markets"],
   ];
   const buyerItems = [
     ["Saved Items", "/saved"],
     ["Community Impact", "/community-impact"],
-    ["Markets", "/markets"],
-    ["My Market Applications", "/my-market-applications"],
+    ["Find Markets", "/markets"],
   ];
-  const isVerifiedOrganizer = Boolean(profile?.organizer_enabled && profile?.verification_status === "verified");
   const items = mode === "buyer" ? [...buyerItems] : [...sellerItems];
-  if (isVerifiedOrganizer) items.push(["Organizer Hub", "/organizer-hub", organizerPendingCount]);
+  if (vendorCommunityCount > 0) items.push(["My Vendor Communities", "/my-vendor-communities", unreadCommunityContent]);
   if (profile?.is_admin) items.push(["Admin Centre", "/admin-centre", adminPendingCount]);
   items.push(["Account Settings", "/account-settings"]);
 
@@ -48,21 +46,23 @@ export default function Sidebar({ isOpen, onClose, mode = "seller" }) {
     <>
       {isOpen && <div className="absolute inset-0 z-40 h-full bg-black/50" onClick={onClose} />}
       <div className={`absolute bottom-0 left-0 top-0 z-50 h-full w-64 transform bg-surface shadow-lg transition-transform duration-300 ease-in-out ${isOpen ? "translate-x-0" : "-translate-x-full"}`}>
-        <div className="p-4">
-          <div className="mb-6 flex items-center gap-3 border-b border-line pb-4">
+        <div className="flex h-full flex-col p-4">
+          <div className="mb-6 flex shrink-0 items-center gap-3 border-b border-line pb-4">
             <ProfileAvatar profile={{ avatar, name: mode === "buyer" ? "Buyer Profile" : "My Shop" }} size="h-12 w-12" />
             <div><div className="text-[16px] font-semibold">{mode === "buyer" ? "Buyer Profile" : "My Shop"}</div><div className="text-[12px] text-soft">{mode === "buyer" ? "Buyer Account" : "Seller Account"}</div></div>
           </div>
-          <h2 className="mb-6 text-xl font-semibold">Menu</h2>
-          <nav className="flex flex-col gap-2">
-            {items.map(([label, path, badgeCount]) => <button key={label} onClick={() => handleMenuClick(() => navigate(path, mode === "seller" ? { state: { fromSellerMenu: true } } : undefined))} className="flex items-center justify-between rounded-lg px-4 py-3 text-left transition-colors duration-200 hover:bg-brand hover:text-white">{label}{badgeCount > 0 && <span className="rounded-full bg-red-500 px-2 py-0.5 text-[11px] font-semibold text-white">{badgeCount > 99 ? "99+" : badgeCount}</span>}</button>)}
-            {mode === "buyer" && (canSeller ? <button onClick={() => handleMenuClick(() => { setProfileMode("seller"); navigate("/shop"); })} className="rounded-lg px-4 py-3 text-left transition-colors duration-200 hover:bg-brand hover:text-white">Switch to Seller Profile</button> : <button onClick={() => handleMenuClick(() => navigate("/open-store"))} className="rounded-lg bg-brand px-4 py-3 text-left font-medium text-white transition-colors duration-200 hover:bg-brand-hover">Open a Store</button>)}
-            <button onClick={() => handleMenuClick(() => { signOut(); navigate("/signin"); })} className="rounded-lg px-4 py-3 text-left transition-colors duration-200 hover:bg-brand hover:text-white">Logout</button>
-            <button type="button" onClick={() => handleMenuClick(() => { setDeleteText(""); setDeleteStep(1); })} className="mt-3 flex items-center gap-3 border-t border-line px-4 pt-4 text-left text-red-600 hover:text-red-700">
+          <h2 className="mb-6 shrink-0 text-xl font-semibold">Menu</h2>
+          <nav className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto no-scrollbar">
+            {items.map(([label, path, badgeCount]) => <button key={label} onClick={() => handleMenuClick(() => navigate(path, mode === "seller" ? { state: { fromSellerMenu: true } } : undefined))} className="flex shrink-0 items-center justify-between rounded-lg px-4 py-3 text-left transition-colors duration-200 hover:bg-brand hover:text-white">{label}{badgeCount > 0 && <span className="rounded-full bg-red-500 px-2 py-0.5 text-[11px] font-semibold text-white">{badgeCount > 99 ? "99+" : badgeCount}</span>}</button>)}
+            {mode === "buyer" && (canSeller ? <button onClick={() => handleMenuClick(() => { setProfileMode("seller"); navigate("/shop"); })} className="shrink-0 rounded-lg px-4 py-3 text-left transition-colors duration-200 hover:bg-brand hover:text-white">Switch to Seller Profile</button> : <button onClick={() => handleMenuClick(() => navigate("/open-store"))} className="shrink-0 rounded-lg bg-brand px-4 py-3 text-left font-medium text-white transition-colors duration-200 hover:bg-brand-hover">Open a Store</button>)}
+          </nav>
+          <div className="mt-3 shrink-0 border-t border-line pt-3">
+            <button onClick={() => handleMenuClick(() => { signOut(); navigate("/signin"); })} className="w-full rounded-lg px-4 py-3 text-left transition-colors duration-200 hover:bg-brand hover:text-white">Logout</button>
+            <button type="button" onClick={() => handleMenuClick(() => { setDeleteText(""); setDeleteStep(1); })} className="mt-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-red-600 hover:text-red-700">
               <TrashIcon />
               <span>Delete Account</span>
             </button>
-          </nav>
+          </div>
         </div>
       </div>
       {deleteStep > 0 && <DeleteAccountModal step={deleteStep} confirmation={deleteText} onConfirmationChange={setDeleteText} onClose={() => setDeleteStep(0)} onContinue={() => setDeleteStep(2)} onDelete={async () => { localStorage.clear(); sessionStorage.setItem("grolo-account-deleted", "true"); await signOut(); window.location.assign("/signin"); }} />}

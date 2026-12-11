@@ -13,7 +13,7 @@ import { useReputationSnapshot } from "../hooks/useReputationRead";
 const TABS = ["Overview", "Orders", "Community", "Products"];
 const SELLER_ID = "current-user";
 
-export default function Profit() {
+export default function Profit({ embedded = false }) {
   const [tab, setTab] = useState("Overview");
   const navigate = useNavigate();
   const { sellerOrders } = useOrders();
@@ -45,26 +45,24 @@ export default function Profit() {
   const topProduct = useMemo(() => getTopProduct(orders, sellerProducts), [orders, sellerProducts]);
   const averageFulfillmentTime = "2.4 days";
 
-  return (
-    <MobileScreenLayout>
-      <Header title="Performance" onBack={() => navigate("/shop", { state: { openSellerMenu: true } })} />
-      <div className="flex-1 overflow-y-auto no-scrollbar px-4 py-4">
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-          {TABS.map((item) => (
-            <button
-              key={item}
-              type="button"
-              onClick={() => setTab(item)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-[14px] font-medium ${
-                tab === item ? "bg-brand text-white" : "bg-subtle text-ink"
-              }`}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
+  const body = (
+    <>
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        {TABS.map((item) => (
+          <button
+            key={item}
+            type="button"
+            onClick={() => setTab(item)}
+            className={`shrink-0 rounded-full px-3.5 py-1.5 text-[14px] font-medium ${
+              tab === item ? "bg-brand text-white" : "bg-subtle text-ink"
+            }`}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
 
-        {tab === "Overview" && (
+      {tab === "Overview" && (
           <OverviewTab
             orders={orders}
             productsSold={productsSold}
@@ -90,6 +88,16 @@ export default function Profit() {
           />
         )}
         {tab === "Products" && <ProductsTab topProduct={topProduct} products={sellerProducts} />}
+    </>
+  );
+
+  if (embedded) return <div className="px-4 py-4">{body}</div>;
+
+  return (
+    <MobileScreenLayout>
+      <Header title="Performance" onBack={() => navigate("/shop", { state: { openSellerMenu: true } })} />
+      <div className="flex-1 overflow-y-auto no-scrollbar px-4 py-4">
+        {body}
       </div>
     </MobileScreenLayout>
   );

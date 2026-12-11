@@ -34,6 +34,8 @@ export function marketFromRow(row) {
     endDate: row.end_date ?? "",
     applicationDeadline: row.application_deadline ?? "",
     vendorCapacity: row.vendor_capacity ?? null,
+    boothFee: row.booth_fee ?? 0,
+    paymentInstructions: row.payment_instructions ?? "",
     acceptedCategories: Array.isArray(row.accepted_categories) ? row.accepted_categories : [],
     status: row.status ?? "draft",
     createdAt: row.created_at,
@@ -106,6 +108,8 @@ function marketToRow(input) {
     end_date: input.endDate || null,
     application_deadline: input.applicationDeadline || null,
     vendor_capacity: input.vendorCapacity == null || input.vendorCapacity === "" ? null : Number(input.vendorCapacity),
+    booth_fee: input.boothFee == null || input.boothFee === "" ? 0 : Number(input.boothFee),
+    payment_instructions: input.paymentInstructions?.trim() || null,
     accepted_categories: Array.isArray(input.acceptedCategories) ? input.acceptedCategories : [],
     status: input.status ?? "draft",
   };

@@ -36,7 +36,6 @@ export function OrganizerStatusCard() {
 
 const FUTURE_FEATURES = [
   "Review Vendor Applications",
-  "Vendor Communities",
   "Vendor Payments",
 ];
 
@@ -190,6 +189,18 @@ export default function OrganizerHub() {
           )}
 
           {enabled && <MyMarketsSection />}
+
+          {enabled && (
+            <section className="rounded-lg border border-line bg-surface p-4">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-[17px] font-semibold">Vendor Communities</h2>
+                  <p className="mt-1 text-[13px] text-soft">Share announcements with the approved vendors in your markets.</p>
+                </div>
+                <button type="button" onClick={() => navigate("/my-vendor-communities")} className="shrink-0 rounded-lg bg-brand px-4 py-2 text-[13px] font-medium text-white">Open</button>
+              </div>
+            </section>
+          )}
 
           <section className="rounded-lg border border-line bg-surface p-4">
             <h2 className="mb-3 text-[17px] font-semibold">Coming Soon</h2>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Users } from "lucide-react";
 import SearchBar from "../components/SearchBar";
 import { sortConversations, useMessages } from "../context/MessageContext";
 import { useOrders } from "../context/OrderContext";
@@ -18,6 +19,9 @@ import { formatMessageTimestamp } from "../utils/messageTimestamp";
 import { formatLocation } from "../data/locations";
 import { useAuth } from "../context/AuthContext";
 import { useTrustSafety } from "../context/TrustSafetyContext";
+import { isSupabaseConfigured, supabase } from "../lib/supabaseClient";
+import { useMyVendorCommunityCount } from "../hooks/useMyVendorCommunityCount";
+import { getMyMarketGroups } from "../lib/api/marketGroupChat";
 
 const TAB_NAMES = ["All", "Selling", "Buying", "Trading", "Orders"];
 
@@ -40,6 +44,35 @@ function latestMessageForConversation(conversation) {
   }, null);
 }
 
+function conversationActivityTime(conversation) {
+  const latest = latestMessageForConversation(conversation);
+  const value = latest?.createdAt ?? latest?.created_at ?? latest?.timestamp
+    ?? conversation.updated_at ?? conversation.updatedAt ?? conversation.timestamp ?? conversation.createdAt;
+  const time = new Date(value).getTime();
+  return Number.isNaN(time) ? 0 : time;
+}
+
+function MarketGroupRow({ group, navigate }) {
+  return (
+    <button
+      type="button"
+      onClick={() => navigate(`/market-chat/${group.id}`)}
+      className={`flex items-center gap-3 border-b border-black/5 px-4 py-3 text-left ${group.unreadCount > 0 ? "bg-brand-soft" : "bg-surface"}`}
+    >
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand"><Users className="h-5 w-5" strokeWidth={1.5} /></div>
+      <div className="min-w-0 flex-1">
+        <p className={`truncate text-[15px] ${group.unreadCount > 0 ? "font-bold" : "font-semibold"} text-ink`}>{group.name}</p>
+        <p className="mt-0.5 text-[12px] text-soft">{group.memberCount} {group.memberCount === 1 ? "member" : "members"} · Market Group</p>
+        <p className="mt-1 line-clamp-1 text-[13px] text-soft">{group.lastMessage || "No messages yet"}</p>
+      </div>
+      <div className="flex shrink-0 flex-col items-end gap-2">
+        <span className="text-[11px] text-soft">{group.lastMessageAt ? formatMessageTimestamp(group.lastMessageAt) : ""}</span>
+        {group.unreadCount > 0 && <span aria-label="Unread messages" className="flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#C85A3F] px-1.5 text-[10px] font-bold leading-5 text-white">{group.unreadCount}</span>}
+      </div>
+    </button>
+  );
+}
+
 export default function Messages() {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -56,7 +89,40 @@ export default function Messages() {
   const { profileMode } = useProfileMode();
   const { getSellerProfile } = useSellerSettings();
   const { settings: buyerProfile } = useBuyerSettings();
-  const tabNames = profileMode === "buyer" ? TAB_NAMES.filter((tabName) => tabName !== "Selling") : TAB_NAMES;
+  const vendorCommunityCount = useMyVendorCommunityCount();
+  const hasMarketGroups = vendorCommunityCount > 0;
+  const [marketGroups, setMarketGroups] = useState([]);
+  const baseTabNames = profileMode === "buyer" ? TAB_NAMES.filter((tabName) => tabName !== "Selling") : TAB_NAMES;
+  const tabNames = hasMarketGroups ? [...baseTabNames, "Market Groups"] : baseTabNames;
+
+  useEffect(() => {
+    if (!user?.id || !hasMarketGroups || !isSupabaseConfigured) {
+      setMarketGroups([]);
+      return undefined;
+    }
+    let cancelled = false;
+    const load = () => {
+      getMyMarketGroups(user.id)
+        .then((rows) => { if (!cancelled) setMarketGroups(rows); })
+        .catch(() => {});
+    };
+    load();
+    const channel = supabase
+      .channel(`messages-market-groups:${user.id}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "market_group_messages" }, load)
+      .on("postgres_changes", { event: "*", schema: "public", table: "market_group_reads", filter: `user_id=eq.${user.id}` }, load)
+      .on("postgres_changes", { event: "*", schema: "public", table: "market_community_members", filter: `user_id=eq.${user.id}` }, load)
+      .subscribe();
+    return () => { cancelled = true; channel.unsubscribe(); };
+  }, [user?.id, hasMarketGroups]);
+
+  useEffect(() => {
+    if (!tabNames.includes(tab)) {
+      tabRef.current = "All";
+      setTab("All");
+      saveMessagesState("All");
+    }
+  }, [tabNames, tab]);
 
   useEffect(() => {
     if (profileMode === "buyer" && tab === "Selling") {
@@ -90,14 +156,28 @@ export default function Messages() {
 
   useEffect(() => {
   }, [filteredMessages, safeMessages, sortedMessages, tab]);
+  const marketGroupUnreadTotal = marketGroups.reduce((count, group) => count + (group.unreadCount ?? 0), 0);
   const unreadCountFor = (tabName) => {
+    if (tabName === "Market Groups") {
+      return marketGroupUnreadTotal;
+    }
     const tabMessages = tabName === "All"
       ? visibleMessages
       : tabName === "Trading"
         ? visibleMessages.filter(isTradeConversation)
         : visibleMessages.filter((m) => !isTradeConversation(m) && m.category === tabName);
-    return tabMessages.reduce((count, message) => count + unreadMessageCount(message), 0);
+    const conversationUnread = tabMessages.reduce((count, message) => count + unreadMessageCount(message), 0);
+    return tabName === "All" ? conversationUnread + marketGroupUnreadTotal : conversationUnread;
   };
+
+  // "All" represents every conversation: 1:1 conversations plus market group
+  // chats, interleaved by most recent activity.
+  const allActivityItems = tab === "All"
+    ? [
+        ...filteredMessages.map((item) => ({ kind: "conversation", item, time: conversationActivityTime(item) })),
+        ...marketGroups.map((item) => ({ kind: "group", item, time: item.lastMessageAt ? new Date(item.lastMessageAt).getTime() : 0 })),
+      ].sort((a, b) => b.time - a.time)
+    : [];
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
@@ -127,7 +207,40 @@ export default function Messages() {
 
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-0 pb-24 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         <div className="flex flex-col">
-        {filteredMessages.length === 0 ? (
+        {tab === "Market Groups" ? (
+          marketGroups.length === 0 ? (
+            <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
+              <h2 className="text-[18px] font-semibold">Market Groups</h2>
+              <p className="mt-2 text-[14px] text-soft">No market groups yet.</p>
+              <p className="mt-1 text-[13px] text-soft">Group chats appear here when you're an approved vendor or organizer of a market.</p>
+            </div>
+          ) : (
+            marketGroups.map((group) => <MarketGroupRow key={group.id} group={group} navigate={navigate} />)
+          )
+        ) : tab === "All" ? (
+          allActivityItems.length === 0 ? (
+            <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
+              <h2 className="text-[18px] font-semibold">Messages</h2>
+              <p className="mt-2 text-[14px] text-soft">No conversations yet.</p>
+              <p className="mt-1 text-[13px] text-soft">Connect with local buyers and sellers to start chatting.</p>
+              <button type="button" onClick={() => navigate("/")} className="mt-4 rounded-lg bg-brand px-4 py-2.5 text-[13px] font-medium text-white">Explore Community</button>
+            </div>
+          ) : (
+            allActivityItems.map(({ kind, item }) => kind === "group" ? (
+              <MarketGroupRow key={`group-${item.id}`} group={item} navigate={navigate} />
+            ) : (
+              <MessageRow
+                key={item.id}
+                message={item}
+                orders={orders}
+                navigate={navigate}
+                getSellerProfile={getSellerProfile}
+                buyerProfile={buyerProfile}
+                listings={listings}
+              />
+            ))
+          )
+        ) : filteredMessages.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
             <h2 className="text-[18px] font-semibold">Messages</h2>
             <p className="mt-2 text-[14px] text-soft">No conversations yet.</p>

@@ -61,7 +61,7 @@ function ChartCard({ title, daily, field, color, format = number }) {
   );
 }
 
-export default function Analytics() {
+export default function Analytics({ embedded = false }) {
   const [periodDays, setPeriodDays] = useState(30);
   const [analytics, setAnalytics] = useState(() => emptyAnalytics(30));
   const [loading, setLoading] = useState(true);
@@ -121,21 +121,18 @@ export default function Analytics() {
   const daily = analytics.daily ?? [];
   const hasActivity = daily.some((item) => Number(item.views) || Number(item.favorites) || Number(item.orders) || Number(item.revenue));
 
-  return (
-    <MobileScreenLayout>
-      <div className="flex min-h-full flex-col">
-        <Header title="Analytics" onBack={() => navigate("/shop", { state: { openSellerMenu: true } })} />
-        <div className="flex-1 overflow-y-auto no-scrollbar pb-6">
-          <div className="flex gap-2 overflow-x-auto px-4 py-4 no-scrollbar">
-            {FILTER_OPTIONS.map((option) => (
-              <button key={option.value} type="button" onClick={() => setPeriodDays(option.value)} className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-medium ${periodDays === option.value ? "bg-brand text-white" : "bg-subtle text-ink"}`}>
-                {option.label}
-              </button>
-            ))}
-          </div>
-          {loading && <p className="px-4 py-10 text-center text-[14px] text-soft">Loading analytics...</p>}
-          {error && <div role="alert" className="mx-4 mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-[13px] text-red-700">{error}</div>}
-          {!loading && !error && (
+  const body = (
+    <>
+      <div className="flex gap-2 overflow-x-auto px-4 py-4 no-scrollbar">
+        {FILTER_OPTIONS.map((option) => (
+          <button key={option.value} type="button" onClick={() => setPeriodDays(option.value)} className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-medium ${periodDays === option.value ? "bg-brand text-white" : "bg-subtle text-ink"}`}>
+            {option.label}
+          </button>
+        ))}
+      </div>
+      {loading && <p className="px-4 py-10 text-center text-[14px] text-soft">Loading analytics...</p>}
+      {error && <div role="alert" className="mx-4 mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-[13px] text-red-700">{error}</div>}
+      {!loading && !error && (
             <>
               <section className="mb-5 px-4">
                 <h2 className="mb-3 text-[16px] font-semibold">Store</h2>
@@ -179,6 +176,17 @@ export default function Analytics() {
               <ChartCard title="Revenue Over Time" daily={daily} field="revenue" color="#4ECDC4" format={money} />
             </>
           )}
+    </>
+  );
+
+  if (embedded) return <div>{body}</div>;
+
+  return (
+    <MobileScreenLayout>
+      <div className="flex min-h-full flex-col">
+        <Header title="Analytics" onBack={() => navigate("/shop", { state: { openSellerMenu: true } })} />
+        <div className="flex-1 overflow-y-auto no-scrollbar pb-6">
+          {body}
         </div>
       </div>
     </MobileScreenLayout>

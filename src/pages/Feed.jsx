@@ -55,13 +55,15 @@ import { promotionMatchesListing, promotedContentImage } from "../utils/promotio
 import { promotionUrgencyLabel, usePromotions } from "../context/PromotionContext";
 import OfficialBadge from "../components/OfficialBadge";
 import { useOfficialAccountCheck } from "../hooks/useOfficialAccount";
+import UpcomingMarketsSection from "../components/UpcomingMarketsSection";
+import Markets from "./Markets";
 
 function withinRadiusOrOfficial(content, sellerId, location, radius, isOfficial) {
   return isOfficial(sellerId) || isWithinDiscoveryRadius(content, location, radius);
 }
 
 const TABS = ["Following", "Your Community"];
-const COMMUNITY_FILTERS = ["For You", "Posts", "Events", "Listings"];
+const COMMUNITY_FILTERS = ["For You", "Listings", "Events", "Markets"];
 
 function imageReferenceMatches(first, second) {
   if (!first || !second) return true;
@@ -396,13 +398,30 @@ function feedItemContent(item) {
   return item.post ?? item.event ?? item.product ?? item.promotion ?? {};
 }
 
+const QUICK_RADIUS_OPTIONS = [5, 10, 25, 50, 100, Infinity];
+
 function CommunityFeed({ filter, followedSellers, followedSellerIds, interactedSellerIds, savedItems, onFilterChange, onOpenDetail, onComment, onShare, location, radius, hiddenContentIds, blockedUserIds }) {
   const { upcomingEvents } = useEvents();
   const { listings } = useListings();
   const { posts } = usePosts();
   const { getEngagement } = useEngagement();
   const { activePromotions } = usePromotions();
+  const { updateSettings } = useBuyerSettings();
   const [touchStart, setTouchStart] = useState(null);
+  const [radiusSaving, setRadiusSaving] = useState(false);
+
+  const changeRadius = async (event) => {
+    const value = event.target.value === "Infinity" ? Infinity : Number(event.target.value);
+    if (value === radius || radiusSaving) return;
+    setRadiusSaving(true);
+    try {
+      await updateSettings({ locationRadius: value });
+    } catch (radiusError) {
+      console.error("Unable to update discovery radius", radiusError);
+    } finally {
+      setRadiusSaving(false);
+    }
+  };
   const isOfficial = useOfficialAccountCheck();
   const visibleAccount = (accountId) => !blockedUserIds.has(String(accountId));
   const events = upcomingEvents().filter((event) => visibleAccount(event.sellerId) && (isOfficial(event.sellerId) || eventMatchesDiscoveryRadius(event, location, radius)));
@@ -469,14 +488,33 @@ function CommunityFeed({ filter, followedSellers, followedSellerIds, interactedS
       </div>
       <div className="flex flex-col">
         <div className="px-4 py-3 border-b border-line">
-          <p className="text-[12px] text-soft">Showing results within {discoveryRadiusLabel(radius)}</p>
+          <div className="flex items-center gap-1.5 text-[12px] text-soft">
+            <span>Showing results within</span>
+            <select
+              value={String(radius)}
+              onChange={changeRadius}
+              disabled={radiusSaving}
+              aria-label="Discovery radius"
+              className="cursor-pointer appearance-none rounded-md bg-transparent py-0.5 pl-1 pr-4 text-[12px] font-medium text-brand outline-none focus:ring-1 focus:ring-brand disabled:opacity-50"
+              style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E\")", backgroundRepeat: "no-repeat", backgroundPosition: "right center" }}
+            >
+              {QUICK_RADIUS_OPTIONS.map((option) => (
+                <option key={String(option)} value={String(option)}>{discoveryRadiusLabel(option)}</option>
+              ))}
+            </select>
+          </div>
           <CommunityImpactCard />
         </div>
-        {items.map((item, index) => (
-          <div key={item.id} className={index > 0 ? "border-t border-line" : ""}>
-            {renderCommunityItem(item, onOpenDetail, onComment, onShare)}
-          </div>
-        ))}
+        {filter === "For You" && <UpcomingMarketsSection location={location} radius={radius} />}
+        {filter === "Markets" ? (
+          <Markets embedded />
+        ) : (
+          items.map((item, index) => (
+            <div key={item.id} className={index > 0 ? "border-t border-line" : ""}>
+              {renderCommunityItem(item, onOpenDetail, onComment, onShare)}
+            </div>
+          ))
+        )}
       </div>
     </div>
   );

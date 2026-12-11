@@ -209,7 +209,7 @@ export default function MarketEditor() {
               </label>
               <label className="flex flex-col gap-2 text-[14px] font-medium">
                 Payment Instructions
-                <textarea value={form.paymentInstructions} onChange={setField("paymentInstructions")} rows={3} placeholder="e.g. Pay by e-transfer to events@market.ca or at the info booth on market day." className="rounded-lg border border-line px-3 py-3 text-[14px] font-normal outline-none focus:border-brand" />
+                <textarea value={form.paymentInstructions} onChange={setField("paymentInstructions")} rows={3} placeholder="Optional payment information for approved vendors." className="rounded-lg border border-line px-3 py-3 text-[14px] font-normal outline-none focus:border-brand" />
                 <span className="text-[11px] font-normal text-soft">Shown to approved vendors who owe the booth fee. Online checkout is coming soon.</span>
               </label>
             </div>

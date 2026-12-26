@@ -281,6 +281,9 @@ export async function updateListing(listingId, updates, sellerId) {
     ...rowForListing(merged, sellerId ?? existing.seller_id),
     updated_at: new Date().toISOString(),
   };
+  if (updates?.quantityAvailable === undefined) {
+    delete payload.inventory_quantity;
+  }
   const { data, error } = await supabase
     .from("listings")
     .update(payload)

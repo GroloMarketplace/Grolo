@@ -49,6 +49,8 @@ export default function EditListing() {
   const [serviceArea, setServiceArea] = useState("");
   const [photos, setPhotos] = useState([]);
   const [quantityAvailable, setQuantityAvailable] = useState(0);
+  const [quantityAvailableEdited, setQuantityAvailableEdited] = useState(false);
+  const [variantsEdited, setVariantsEdited] = useState(false);
   const [variants, setVariants] = useState([]);
   const [availableForOrders, setAvailableForOrders] = useState(true);
   const [saveError, setSaveError] = useState("");
@@ -75,6 +77,8 @@ export default function EditListing() {
     setServiceAreaRadius(product.serviceAreaRadius ?? "");
     setPhotos(product.images?.length ? product.images : product.image ? [product.image] : []);
     setQuantityAvailable(product.quantityAvailable ?? 0);
+    setQuantityAvailableEdited(false);
+    setVariantsEdited(false);
     setVariants(Array.isArray(product.variants) ? product.variants.map((variant) => ({ name: variant.name ?? "", price: variant.price ?? "" })) : []);
     setAvailableForOrders(product.availableForOrders !== false);
   }, [product]);
@@ -94,6 +98,7 @@ export default function EditListing() {
       }
     }
     const hasVariants = variants.length > 0;
+    const inventoryEdited = isService || quantityAvailableEdited || variantsEdited;
     const normalizedQuantity = !hasVariants && Number.isInteger(Number(quantityAvailable)) && Number(quantityAvailable) >= 0
       ? Number(quantityAvailable)
       : 0;
@@ -109,7 +114,7 @@ export default function EditListing() {
         status: isService ? (serviceStatus === "Archived" ? "Archived" : "Active") : listingStatus === "Archived" ? "Archived" : "Active",
         price: isService ? price : Number(price),
         serviceStatus: isService ? serviceStatus : undefined,
-        quantityAvailable: isService ? 0 : normalizedQuantity,
+        ...(inventoryEdited ? { quantityAvailable: isService ? 0 : normalizedQuantity } : {}),
         availableForOrders: isService ? true : (hasVariants ? availableForOrders : true),
         variants: isService ? [] : variants.map((variant) => ({ name: variant.name.trim(), price: Number(variant.price) })),
         serviceArea: isService ? serviceArea : undefined,
@@ -180,9 +185,9 @@ export default function EditListing() {
         {category !== "Services" && <>
           {variants.length === 0 && <div className="mb-4">
             <label className="text-[14px] font-semibold mb-2 block">Quantity Available</label>
-            <input type="number" value={quantityAvailable} onChange={(e) => setQuantityAvailable(e.target.value === "" ? "" : Number(e.target.value))} className="w-full p-3 border border-line rounded-lg text-[14px] outline-none" min="0" step="1" required />
+            <input type="number" value={quantityAvailable} onChange={(e) => { setQuantityAvailable(e.target.value === "" ? "" : Number(e.target.value)); setQuantityAvailableEdited(true); }} className="w-full p-3 border border-line rounded-lg text-[14px] outline-none" min="0" step="1" required />
           </div>}
-          <VariantEditor variants={variants} onChange={setVariants} />
+          <VariantEditor variants={variants} onChange={(nextVariants) => { setVariants(nextVariants); setVariantsEdited(true); }} />
           {variants.length > 0 && <div className="mb-4 rounded-lg border border-line p-3">
             <p className="text-[14px] font-medium">Availability</p>
             <label className="mt-2 flex items-center gap-3 text-[14px]"><input type="checkbox" checked={availableForOrders} onChange={(event) => setAvailableForOrders(event.target.checked)} /> Available for Orders</label>

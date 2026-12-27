@@ -149,6 +149,7 @@ export function MessageProvider({ children }) {
 
   useEffect(() => {
     let cancelled = false;
+    let inFlight = false;
     setMessages([]);
 
 
@@ -161,6 +162,8 @@ export function MessageProvider({ children }) {
     }
 
     const loadSupabaseMessages = async () => {
+      if (cancelled || inFlight) return;
+      inFlight = true;
       try {
         const conversations = await getConversations(user.id);
         const hydratedConversations = await Promise.all(conversations.map(async (conversation) => {
@@ -202,6 +205,8 @@ export function MessageProvider({ children }) {
       } catch (error) {
         if (cancelled) return;
         setMessages([]);
+      } finally {
+        inFlight = false;
       }
     };
 

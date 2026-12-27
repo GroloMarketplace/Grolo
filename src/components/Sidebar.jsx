@@ -46,7 +46,7 @@ export default function Sidebar({ isOpen, onClose, mode = "seller" }) {
     <>
       {isOpen && <div className="absolute inset-0 z-40 h-full bg-black/50" onClick={onClose} />}
       <div className={`absolute bottom-0 left-0 top-0 z-50 h-full w-64 transform bg-surface shadow-lg transition-transform duration-300 ease-in-out ${isOpen ? "translate-x-0" : "-translate-x-full"}`}>
-        <div className="flex h-full flex-col p-4">
+        <div className="flex h-full flex-col overflow-y-auto overscroll-contain p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
           <div className="mb-6 flex shrink-0 items-center gap-3 border-b border-line pb-4">
             <ProfileAvatar profile={{ avatar, name: mode === "buyer" ? "Buyer Profile" : "My Shop" }} size="h-12 w-12" />
             <div><div className="text-[16px] font-semibold">{mode === "buyer" ? "Buyer Profile" : "My Shop"}</div><div className="text-[12px] text-soft">{mode === "buyer" ? "Buyer Account" : "Seller Account"}</div></div>

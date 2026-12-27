@@ -8,7 +8,8 @@ import ImageGallery from "../components/ImageGallery";
 import PromotionBadge from "../components/PromotionBadge";
 import { usePromotions } from "../context/PromotionContext";
 import { useFavorites } from "../hooks/useFavorites";
-import { useReviews } from "../context/ReviewContext";
+import { isEditableReview, useReviews } from "../context/ReviewContext";
+import { useAuth } from "../context/AuthContext";
 import { usePaymentMethods } from "../context/PaymentMethodsContext";
 import { useCart } from "../context/CartContext";
 import OutlineIcon from "../components/OutlineIcon";
@@ -77,6 +78,7 @@ export default function ProductDetail() {
   const hasDiscount = Number.isFinite(discountedPrice) && Number.isFinite(originalPrice) && discountedPrice < originalPrice;
   const promotion = pricing.promotion;
   const { reviewsForProduct, productRating, canReviewProduct } = useReviews();
+  const { user } = useAuth();
   const { average, count } = productRating(product.id);
   const productReviewList = reviewsForProduct(product.id);
 
@@ -355,7 +357,18 @@ export default function ProductDetail() {
               key={review.id}
               className="rounded-lg border border-line p-6 flex flex-col gap-6"
             >
-              <StarRating rating={review.rating} size={20} />
+              <div className="flex items-center justify-between">
+                <StarRating rating={review.rating} size={20} />
+                {isEditableReview(review, user?.id) && (
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/edit-review/${review.databaseId ?? review.id}`, { state: { review } })}
+                    className="text-[14px] font-medium text-brand"
+                  >
+                    Edit
+                  </button>
+                )}
+              </div>
               <div className="flex flex-col gap-1">
                 <p className="whitespace-pre-wrap text-[16px]">{review.text}</p>
               </div>

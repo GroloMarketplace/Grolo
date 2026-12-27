@@ -4,7 +4,7 @@ import Header from "../components/Header";
 import MobileScreenLayout from "../components/MobileScreenLayout";
 import OutlineIcon from "../components/OutlineIcon";
 import { useListings } from "../context/ListingContext";
-import { useReviews } from "../context/ReviewContext";
+import { isEditableReview, useReviews } from "../context/ReviewContext";
 import { useOrders } from "../context/OrderContext";
 import { useAuth } from "../context/AuthContext";
 import { readNavigationState, writeNavigationState } from "../hooks/navigationState";
@@ -32,7 +32,7 @@ export default function Orders() {
   const navigate = useNavigate();
   const scrollRef = useRef(null);
   const savedOrdersState = readNavigationState("orders", { scrollTop: 0 });
-  const { hasReviewedProduct } = useReviews();
+  const { hasReviewedProduct, submittedReviews } = useReviews();
   const { user } = useAuth();
   const { buyerOrders } = useOrders();
   const { listings } = useListings();
@@ -78,7 +78,10 @@ export default function Orders() {
                     // since removed — an order should never disappear from the buyer's list.
                     const product = listings.find((item) => item.id === order.productId)
                       ?? { id: order.productId, name: "Listing unavailable", shop: "", image: "" };
-                    return <OrderRow key={order.id} order={order} product={product} reviewed={hasReviewedProduct(order.productId)} navigate={navigate} />;
+                    const ownReview = submittedReviews.find((review) => (
+                      review.productId === order.productId && isEditableReview(review, user?.id)
+                    ));
+                    return <OrderRow key={order.id} order={order} product={product} reviewed={hasReviewedProduct(order.productId)} review={ownReview} navigate={navigate} />;
                   })}
                 </div>
               )}
@@ -90,7 +93,7 @@ export default function Orders() {
   );
 }
 
-function OrderRow({ order, product, reviewed, navigate }) {
+function OrderRow({ order, product, reviewed, review, navigate }) {
   const isCompleted = order.status === "Completed";
   const isCancelled = order.status === "Cancelled";
   const statusPresentation = orderStatusPresentation(order.status);
@@ -118,6 +121,7 @@ function OrderRow({ order, product, reviewed, navigate }) {
       </div>
       {isCompleted && !reviewed && <button onClick={(event) => { event.stopPropagation(); navigate(`/leave-review/${product.id}`); }} className="mt-3 w-full rounded-lg bg-brand py-2.5 text-[14px] font-medium text-white">Leave Review</button>}
       {isCompleted && reviewed && <button onClick={(event) => { event.stopPropagation(); navigate(`/product/${product.id}/reviews`); }} className="mt-3 w-full rounded-lg border border-brand py-2.5 text-[14px] font-medium text-brand">View Your Review</button>}
+      {isCompleted && reviewed && review && <button onClick={(event) => { event.stopPropagation(); navigate(`/edit-review/${review.databaseId ?? review.id}`, { state: { review } }); }} className="mt-3 w-full rounded-lg border border-brand py-2.5 text-[14px] font-medium text-brand">Edit Review</button>}
     </div>
   );
 }

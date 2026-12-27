@@ -1,26 +1,70 @@
-import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import Header from "../components/Header";
 import MobileScreenLayout from "../components/MobileScreenLayout";
 import StarRating from "../components/StarRating";
 import { products, sellers } from "../data/mockData";
-import { useReviews } from "../context/ReviewContext";
+import { useAuth } from "../context/AuthContext";
+import { isEditableReview, useReviews } from "../context/ReviewContext";
 import { useListings } from "../context/ListingContext";
+import { isTemporaryImageSource, removeImage, uploadImage } from "../lib/imageStorage";
 
 export default function LeaveReview() {
-  const { productId } = useParams();
+  const { productId, reviewId } = useParams();
+  const location = useLocation();
   const navigate = useNavigate();
   const fileInput = useRef(null);
-  const { addReview, completedOrderForProduct, hasReviewedProduct } = useReviews();
+  const { user } = useAuth();
+  const { addReview, updateReview, submittedReviews, completedOrderForProduct, hasReviewedProduct } = useReviews();
   const { listings } = useListings();
+
+  const isEditing = Boolean(reviewId);
+  const editingReview = useMemo(() => {
+    if (!isEditing) return null;
+    const matches = (review) => String(review?.databaseId ?? review?.id) === String(reviewId);
+    const fromState = location.state?.review;
+    if (fromState && matches(fromState)) return fromState;
+    return submittedReviews.find(matches);
+  }, [isEditing, reviewId, location.state, submittedReviews]);
 
   const [rating, setRating] = useState(0);
   const [text, setText] = useState("");
   const [photos, setPhotos] = useState([]);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [prefilled, setPrefilled] = useState(false);
+  const [waitedForReview, setWaitedForReview] = useState(false);
+  const photosRef = useRef(photos);
+  photosRef.current = photos;
 
-  const product = products.find((item) => [item.id, item.databaseId, item.legacyId].filter(Boolean).map(String).includes(String(productId)))
-    ?? listings.find((item) => [item.id, item.databaseId, item.legacyId].filter(Boolean).map(String).includes(String(productId)));
+  useEffect(() => {
+    return () => {
+      photosRef.current.forEach(({ previewUrl }) => URL.revokeObjectURL(previewUrl));
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isEditing) return undefined;
+    const timer = setTimeout(() => setWaitedForReview(true), 2000);
+    return () => clearTimeout(timer);
+  }, [isEditing]);
+
+  useEffect(() => {
+    if (!isEditing || prefilled || !editingReview) return;
+    setRating(Number(editingReview.rating) || 0);
+    setText(editingReview.text ?? editingReview.body ?? "");
+    setPhotos(
+      (Array.isArray(editingReview.photos) ? editingReview.photos : [])
+        .filter((url) => typeof url === "string" && /^https:\/\//i.test(url) && !isTemporaryImageSource(url))
+        .map((url) => ({ previewUrl: url, existingUrl: url })),
+    );
+    setPrefilled(true);
+  }, [isEditing, prefilled, editingReview]);
+
+  const resolvedProductId = isEditing ? editingReview?.productId ?? productId : productId;
+  const product = products.find((item) => [item.id, item.databaseId, item.legacyId].filter(Boolean).map(String).includes(String(resolvedProductId)))
+    ?? listings.find((item) => [item.id, item.databaseId, item.legacyId].filter(Boolean).map(String).includes(String(resolvedProductId)));
   const seller = product
     ? sellers[product.sellerId] ??
       Object.values(sellers).find((s) => s.name === product.shop)
@@ -28,6 +72,8 @@ export default function LeaveReview() {
   const completedOrder = completedOrderForProduct(productId);
   const purchased = Boolean(completedOrder);
   const alreadyReviewed = hasReviewedProduct(productId);
+  const isOwnReview = Boolean(editingReview) && String(editingReview.reviewerId ?? editingReview.buyerId ?? "") === String(user?.id ?? "");
+  const canEdit = isEditableReview(editingReview, user?.id);
 
   useEffect(() => {
   }, [alreadyReviewed, completedOrder, productId, purchased]);
@@ -36,32 +82,71 @@ export default function LeaveReview() {
     const files = Array.from(event.target.files ?? []);
     setPhotos((prev) => [
       ...prev,
-      ...files.map((file) => URL.createObjectURL(file)),
+      ...files.map((file) => ({ file, previewUrl: URL.createObjectURL(file) })),
     ]);
     event.target.value = "";
   };
 
-  const removePhoto = (url) => {
-    URL.revokeObjectURL(url);
-    setPhotos((prev) => prev.filter((p) => p !== url));
+  const removePhoto = (previewUrl) => {
+    URL.revokeObjectURL(previewUrl);
+    setPhotos((prev) => prev.filter((p) => p.previewUrl !== previewUrl));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    addReview({
-      productId: product.id,
-      sellerId: seller?.id ?? product.sellerId,
-      rating,
-      text: text.trim(),
-      photos,
-    });
-    setSubmitted(true);
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const uploadedUrls = await Promise.all(
+        photos.map(async (photo) => {
+          if (photo.existingUrl) return photo.existingUrl;
+          const { url } = await uploadImage(photo.file, { userId: user?.id, kind: "review", folder: "reviews" });
+          return url;
+        }),
+      );
+      if (isEditing) {
+        const updatedReview = await updateReview(editingReview, {
+          rating,
+          text: text.trim(),
+          photos: uploadedUrls,
+        });
+        if (!updatedReview) {
+          setSubmitError("We couldn't save your changes. Please try again.");
+          return;
+        }
+        const removedUrls = (Array.isArray(editingReview.photos) ? editingReview.photos : [])
+          .filter((url) => typeof url === "string" && !isTemporaryImageSource(url) && !uploadedUrls.includes(url));
+        removedUrls.forEach((url) => {
+          removeImage(url, user?.id).catch(() => {});
+        });
+      } else {
+        const createdReview = await addReview({
+          productId: product.id,
+          sellerId: seller?.id ?? product.sellerId,
+          rating,
+          text: text.trim(),
+          photos: uploadedUrls,
+        });
+        if (!createdReview) {
+          setSubmitError("We couldn't save your review. Please try again.");
+          return;
+        }
+      }
+      photos.forEach(({ previewUrl }) => URL.revokeObjectURL(previewUrl));
+      setSubmitted(true);
+    } catch (error) {
+      console.error("Review submission failed", error);
+      setSubmitError(error?.message || "We couldn't submit your review. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
     return (
       <MobileScreenLayout>
-        <Header title="Leave a Review" />
+        <Header title={isEditing ? "Edit Review" : "Leave a Review"} />
         <div className="overflow-y-auto flex-1 no-scrollbar px-6 py-12 flex flex-col items-center text-center">
           <div className="w-20 h-20 rounded-full bg-brand flex items-center justify-center mb-6">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
@@ -78,7 +163,9 @@ export default function LeaveReview() {
             Thanks for supporting local!
           </h1>
           <p className="text-[14px] text-ink/70 mb-8">
-            Your review has been added to {product.name} and {product.shop}.
+            {isEditing
+              ? "Your review has been updated."
+              : `Your review has been added to ${product.name} and ${product.shop}.`}
           </p>
           <button
             onClick={() => navigate(`/product/${product.id}`, { replace: true })}
@@ -91,15 +178,32 @@ export default function LeaveReview() {
     );
   }
 
-  if (!product || !purchased || alreadyReviewed) {
+  if (isEditing && !editingReview && !waitedForReview) {
     return (
       <MobileScreenLayout>
-        <Header title="Leave a Review" onBack={() => navigate(-1)} />
+        <Header title="Edit Review" onBack={() => navigate(-1)} />
+        <div className="overflow-y-auto flex-1 no-scrollbar px-4 py-8 text-center">
+          <p className="text-[14px] text-soft">Loading your review...</p>
+        </div>
+      </MobileScreenLayout>
+    );
+  }
+
+  if (!product || (isEditing ? !canEdit : !purchased || alreadyReviewed)) {
+    return (
+      <MobileScreenLayout>
+        <Header title={isEditing ? "Edit Review" : "Leave a Review"} onBack={() => navigate(-1)} />
         <div className="overflow-y-auto flex-1 no-scrollbar px-4 py-8 text-center">
           <p className="text-[14px] text-soft">
-            {alreadyReviewed
-              ? "You have already reviewed this product."
-              : "You can only review products from completed purchases."}
+            {isEditing
+              ? !editingReview
+                ? "We couldn't find this review."
+                : !isOwnReview
+                  ? "You can only edit reviews you submitted."
+                  : "This review can no longer be edited."
+              : alreadyReviewed
+                ? "You have already reviewed this product."
+                : "You can only review products from completed purchases."}
           </p>
         </div>
       </MobileScreenLayout>
@@ -108,7 +212,7 @@ export default function LeaveReview() {
 
   return (
     <MobileScreenLayout>
-      <Header title="Leave a Review" onBack={() => navigate(-1)} />
+      <Header title={isEditing ? "Edit Review" : "Leave a Review"} onBack={() => navigate(-1)} />
       <form
         onSubmit={handleSubmit}
         className="overflow-y-auto flex-1 no-scrollbar px-4 py-4 flex flex-col gap-6"
@@ -173,17 +277,17 @@ export default function LeaveReview() {
 
           {photos.length > 0 && (
             <div className="flex gap-2 mt-3 overflow-x-auto no-scrollbar">
-              {photos.map((url) => (
-                <div key={url} className="relative shrink-0">
+              {photos.map(({ previewUrl }) => (
+                <div key={previewUrl} className="relative shrink-0">
                   <img
-                    src={url}
+                    src={previewUrl}
                     alt="Review photo preview"
                     className="w-20 h-20 rounded-lg object-cover"
                   />
                   <button
                     type="button"
                     aria-label="Remove photo"
-                    onClick={() => removePhoto(url)}
+                    onClick={() => removePhoto(previewUrl)}
                     className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#2C2C2C] text-white text-[12px] leading-none flex items-center justify-center"
                   >
                     ×
@@ -195,12 +299,15 @@ export default function LeaveReview() {
         </div>
 
         {/* Submit */}
+        {submitError && (
+          <p className="text-[14px] text-red-600">{submitError}</p>
+        )}
         <button
           type="submit"
-          disabled={rating === 0}
+          disabled={rating === 0 || submitting}
           className="w-full bg-brand text-white py-3 rounded-lg font-medium text-[16px] disabled:opacity-50"
         >
-          Submit Review
+          {submitting ? "Submitting..." : isEditing ? "Save Changes" : "Submit Review"}
         </button>
       </form>
     </MobileScreenLayout>

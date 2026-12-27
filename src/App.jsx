@@ -321,6 +321,16 @@ export default function App() {
             </PhoneFrame>
           }
         />
+        <Route
+          path="/edit-review/:reviewId"
+          element={
+            <PhoneFrame hideTabBar>
+              <ProtectedRoute>
+                <LeaveReview />
+              </ProtectedRoute>
+            </PhoneFrame>
+          }
+        />
         <Route path="/seller/:sellerId" element={<PhoneFrame><AppErrorBoundary label="Seller Profile"><SellerProfile /></AppErrorBoundary></PhoneFrame>} />
         <Route path="/seller/:sellerId/category/:categoryName" element={<PhoneFrame><StoreCategory /></PhoneFrame>} />
         <Route path="/category/:categoryName" element={<PhoneFrame><Category /></PhoneFrame>} />

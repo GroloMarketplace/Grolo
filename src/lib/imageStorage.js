@@ -8,6 +8,7 @@ const IMAGE_LIMITS = {
   avatar: 10 * 1024 * 1024,
   banner: 5 * 1024 * 1024,
   listing: 5 * 1024 * 1024,
+  review: 5 * 1024 * 1024,
   event: 5 * 1024 * 1024,
   post: 5 * 1024 * 1024,
   promotion: 5 * 1024 * 1024,

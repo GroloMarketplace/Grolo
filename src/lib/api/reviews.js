@@ -433,6 +433,38 @@ export async function createReviewInDatabase(review, { reviewerId, reviewType, r
   };
 }
 
+export async function updateReviewInDatabase(review, { rating, title, body, criteria, photos } = {}) {
+  requireSupabase();
+  const authenticatedUserId = await getAuthenticatedUserId();
+  const reviewId = canonicalOrNull(review?.databaseId ?? review?.id ?? review?.review_id);
+  if (!reviewId) throw new Error("Review could not be found. Please try again.");
+  const { data, error } = await supabase.rpc("update_review", {
+    p_review_id: reviewId,
+    p_rating: rating == null ? null : Number(rating),
+    p_title: title ?? null,
+    p_body: body ?? null,
+    p_criteria: criteria ?? null,
+    p_photos: Array.isArray(photos) ? photos : null,
+  });
+  if (error) throw error;
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row?.id) throw new Error("Review was not updated. Please try again.");
+  const mapped = databaseReviewToLegacyReview(row);
+  return {
+    ...mapped,
+    productId: review?.productId ?? mapped?.productId,
+    listingId: review?.listingId ?? mapped?.listingId,
+    sellerId: review?.sellerId ?? mapped?.sellerId,
+    reviewer: review?.reviewer ?? mapped?.reviewer,
+    reviewerId: mapped?.reviewerId ?? review?.reviewerId ?? authenticatedUserId,
+    buyerId: review?.buyerId ?? mapped?.buyerId ?? authenticatedUserId,
+    orderId: review?.orderId ?? mapped?.orderId,
+    orderItemId: review?.orderItemId ?? mapped?.orderItemId,
+    reviewType: mapped?.reviewType ?? review?.reviewType,
+    avatar: review?.avatar ?? mapped?.avatar,
+  };
+}
+
 async function getReviewsByType(reviewType, filterColumn, filterValue) {
   requireSupabase();
   if (!REVIEW_TYPES.has(reviewType)) throw new Error("Review type is invalid.");

@@ -8,6 +8,7 @@ import { useOrders } from "./OrderContext";
 import { useAuth } from "./AuthContext";
 import {
   createReviewInDatabase,
+  updateReviewInDatabase,
   getProductRatingAggregates,
   getProductReviews,
   getSellerRatingAggregates,
@@ -70,6 +71,16 @@ function belongsToBuyer(review, aliases) {
     .some((value) => aliases.has(String(value).trim().toLowerCase()));
 }
 
+export function isEditableReview(review, userId) {
+  return Boolean(review)
+    && String(review.reviewerId ?? review.buyerId ?? "") === String(userId ?? "")
+    && (review.status ?? "published") === "published"
+    && review.public !== false
+    && !review.deleted
+    && !review.draft
+    && !review.private;
+}
+
 function isCompletedOrderStatus(status) {
   return ["completed", "complete", "completed_pickup", "picked_up", "fulfilled"].includes(
     String(status ?? "").trim().toLowerCase().replace(/[\s-]+/g, "_"),
@@ -83,6 +94,24 @@ function orderMatchesProduct(order, productId) {
     .filter(Boolean)
     .map(String);
   return orderIds.some((id) => targetIds.has(id));
+}
+
+function buildAggregateMaps(productRowsAggregate, sellerRowsAggregate, reviews) {
+  const productMap = new Map();
+  productRowsAggregate.forEach((aggregate) => {
+    productMap.set(aggregate.listing_id, aggregate);
+    reviews
+      .filter((review) => review.listing_id === aggregate.listing_id)
+      .forEach((review) => productMap.set(review.productId, aggregate));
+  });
+  const sellerMap = new Map();
+  sellerRowsAggregate.forEach((aggregate) => {
+    sellerMap.set(aggregate.reviewee_id, aggregate);
+    reviews
+      .filter((review) => review.reviewee_id === aggregate.reviewee_id || review.sellerId === aggregate.reviewee_id)
+      .forEach((review) => sellerMap.set(review.sellerId, aggregate));
+  });
+  return { productMap, sellerMap };
 }
 
 function averageWith(baseRating, baseCount, addedRatings) {
@@ -121,20 +150,7 @@ export function ReviewProvider({ children }) {
         Promise.all([getProductRatingAggregates(), getSellerRatingAggregates()])
           .then(([productRowsAggregate, sellerRowsAggregate]) => {
             if (cancelled) return;
-            const productMap = new Map();
-            productRowsAggregate.forEach((aggregate) => {
-              productMap.set(aggregate.listing_id, aggregate);
-              remoteReviews
-                .filter((review) => review.listing_id === aggregate.listing_id)
-                .forEach((review) => productMap.set(review.productId, aggregate));
-            });
-            const sellerMap = new Map();
-            sellerRowsAggregate.forEach((aggregate) => {
-              sellerMap.set(aggregate.reviewee_id, aggregate);
-              remoteReviews
-                .filter((review) => review.reviewee_id === aggregate.reviewee_id || review.sellerId === aggregate.reviewee_id)
-                .forEach((review) => sellerMap.set(review.sellerId, aggregate));
-            });
+            const { productMap, sellerMap } = buildAggregateMaps(productRowsAggregate, sellerRowsAggregate, remoteReviews);
             setProductAggregates(productMap);
             setSellerAggregates(sellerMap);
           })
@@ -285,6 +301,42 @@ export function ReviewProvider({ children }) {
     });
   }, [completedOrderForProduct, identity, user?.id]);
 
+  const updateReview = useCallback((existingReview, { rating, title, text, criteria, photos } = {}) => {
+    if (!existingReview || !user?.id || !isSupabaseConfigured) {
+      return Promise.resolve(null);
+    }
+    return updateReviewInDatabase(existingReview, {
+      rating,
+      title,
+      body: text ?? existingReview?.body ?? existingReview?.text,
+      criteria,
+      photos,
+    }).then((updatedReview) => {
+      const definedFields = Object.fromEntries(
+        Object.entries(updatedReview).filter(([, value]) => value !== undefined),
+      );
+      setSubmittedReviews((prev) => {
+        const next = prev.map((item) => (
+          String(item.databaseId ?? item.id) === String(updatedReview.databaseId ?? updatedReview.id)
+            ? { ...item, ...definedFields }
+            : item
+        ));
+        Promise.all([getProductRatingAggregates(), getSellerRatingAggregates()])
+          .then(([productRowsAggregate, sellerRowsAggregate]) => {
+            const { productMap, sellerMap } = buildAggregateMaps(productRowsAggregate, sellerRowsAggregate, next);
+            setProductAggregates(productMap);
+            setSellerAggregates(sellerMap);
+          })
+          .catch(() => {});
+        return next;
+      });
+      window.dispatchEvent(new Event("listing-statistics-changed"));
+      return updatedReview;
+    }).catch((error) => {
+      return null;
+    });
+  }, [user?.id]);
+
   const value = {
     reviews: allReviews,
     submittedReviews,
@@ -298,6 +350,7 @@ export function ReviewProvider({ children }) {
     hasReviewedProduct,
     canReviewProduct,
     addReview,
+    updateReview,
   };
 
   return (

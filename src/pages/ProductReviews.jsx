@@ -5,7 +5,8 @@ import MobileScreenLayout from "../components/MobileScreenLayout";
 import StarRating from "../components/StarRating";
 import TrustSafetyActions from "../components/TrustSafetyActions";
 import { products } from "../data/mockData";
-import { useReviews } from "../context/ReviewContext";
+import { isEditableReview, useReviews } from "../context/ReviewContext";
+import { useAuth } from "../context/AuthContext";
 
 const filters = ["All Reviews", "5 Stars", "4 Stars", "3 Stars", "2 Stars", "1 Star"];
 const sortOptions = ["Most Recent", "Oldest", "Highest Rating", "Lowest Rating"];
@@ -115,6 +116,8 @@ export default function ProductReviews() {
 }
 
 export function ReviewCard({ review }) {
+  const navigate = useNavigate();
+  const { user } = useAuth();
   return (
     <div className="p-4 border-b border-line">
       <div className="flex items-start gap-3">
@@ -129,7 +132,18 @@ export function ReviewCard({ review }) {
               <span className="text-[14px] font-semibold">{review.reviewer}</span>
               <StarRating rating={review.rating} />
             </div>
-            <span className="text-[12px] text-soft">{review.date}</span>
+            <div className="flex items-center gap-2">
+              {isEditableReview(review, user?.id) && (
+                <button
+                  type="button"
+                  onClick={() => navigate(`/edit-review/${review.databaseId ?? review.id}`, { state: { review } })}
+                  className="text-[12px] font-medium text-brand"
+                >
+                  Edit
+                </button>
+              )}
+              <span className="text-[12px] text-soft">{review.date}</span>
+            </div>
           </div>
 
           <p className="whitespace-pre-wrap text-[14px] mt-2 leading-[140%]">{review.text}</p>
